@@ -29,6 +29,8 @@ type Props = {
   showMobileTabBar: boolean;
   hasHiNaesin: boolean;
   hasMiddleNaesin: boolean;
+  track?: 'hi_naesin' | 'middle' | 'jr' | null;
+  hasToefl?: boolean;
 };
 
 export default function ProtectedLayoutClient({
@@ -44,6 +46,8 @@ export default function ProtectedLayoutClient({
   showMobileTabBar,
   hasHiNaesin,
   hasMiddleNaesin,
+  track = null,
+  hasToefl = false,
 }: Props) {
   const pathname = usePathname();
   const examRoute = isExamRoute(pathname);
@@ -87,7 +91,7 @@ export default function ProtectedLayoutClient({
           ].join(' ')}
         >
           <div className="flex-1 min-h-0 overflow-hidden">
-            <SidebarClient key={role} role={role} permissions={permissions} program={program} hasHiNaesin={hasHiNaesin} hasMiddleNaesin={hasMiddleNaesin} collapsed={collapsed} />
+            <SidebarClient key={role} role={role} permissions={permissions} program={program} track={track} hasToefl={hasToefl} hasHiNaesin={hasHiNaesin} hasMiddleNaesin={hasMiddleNaesin} collapsed={collapsed} />
           </div>
           {!collapsed && (
             <div className="shrink-0">

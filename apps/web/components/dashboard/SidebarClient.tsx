@@ -15,6 +15,7 @@ import {
 import { useLang } from '@/contexts/LangContext';
 import { normalizeRoutePath } from '@/lib/utils/examRoute';
 import { buildStaffMenu, isStaffRole, CONTENT_SECTIONS } from './staffNav';
+import { buildStudentMenu } from './studentNav';
 import { defaultPermissionsForRole } from '@/lib/auth/permissions';
 
 type Icon = React.ComponentType<LucideProps>;
@@ -23,7 +24,7 @@ type Role    = 'student' | 'teacher' | 'admin' | 'franchisee' | 'hq_staff';
 type Program = 'gap' | 'toefl' | 'lexiox' | null;
 // collapsed는 ProtectedLayoutClient가 소유한다 — 사이드바 하단 프로필 카드도
 // 같은 상태를 봐야 접혔을 때 서로 어긋나지 않는다.
-type Props   = { role: Role; /** 이 계정이 가진 권한 키 (없으면 역할 기본값) */ permissions?: string[]; program?: Program; hasHiNaesin?: boolean; hasMiddleNaesin?: boolean; collapsed: boolean };
+type Props   = { role: Role; /** 이 계정이 가진 권한 키 (없으면 역할 기본값) */ permissions?: string[]; program?: Program; /** 학생 트랙 (profiles.track) */ track?: 'hi_naesin' | 'middle' | 'jr' | null; /** TOEFL 병행 여부 (profiles.has_toefl) */ hasToefl?: boolean; hasHiNaesin?: boolean; hasMiddleNaesin?: boolean; collapsed: boolean };
 
 // ── Section type: all section keys used across roles ─────────────
 type NavSection =
@@ -37,6 +38,7 @@ type NavSection =
   | '내 학습' | '학습 콘텐츠'   // unassigned (legacy)
   | '오늘 운영' | '학생·반 관리' | '배정·시험 관리' | '수업 도구' | '본사'  // staff (admin/hq/franchisee/teacher)
   | '오늘' | '공부하기' | '시험·복습' | '연습·게임' | '내 기록'  // toefl / gap (재구성)
+  | '공부' | 'TOEFL' | '중학 내신'  // 학생 공용 메뉴 (studentNav.ts)
   // Shared
   | '설정';
 
@@ -71,6 +73,9 @@ const SECTION_EN: Record<NavSection, string> = {
   '시험·복습': 'Tests & Review',
   '연습·게임': 'Practice',
   '내 기록': 'My Records',
+  '공부': 'Study',
+  'TOEFL': 'TOEFL',
+  '중학 내신': 'Middle Naesin',
   '설정': 'Settings',
 };
 
@@ -127,6 +132,7 @@ function collapsedLabel(section: string) {
     '내 학습': '나', '학습 콘텐츠': '콘',
     '오늘 운영': '운', '학생·반 관리': '학', '배정·시험 관리': '배', '수업 도구': '도', '본사': '본',
     '오늘': '오', '공부하기': '공', '시험·복습': '시', '연습·게임': '연', '내 기록': '기',
+    '공부': '공', 'TOEFL': 'T', '중학 내신': '중',
     '설정': '설',
   };
   return map[section] ?? section.slice(0, 1);
@@ -167,6 +173,9 @@ const SECTION_THEME: Record<string, SectionTheme> = {
   '시험·복습':    { header: 'text-violet-600',  active: 'border-violet-400  bg-violet-50  text-violet-700',  hover: 'hover:bg-violet-50  hover:text-violet-900',  chevron: 'text-violet-300',  dot: 'bg-violet-400'  },
   '연습·게임':    { header: 'text-orange-500',  active: 'border-orange-400  bg-orange-50  text-orange-700',  hover: 'hover:bg-orange-50  hover:text-orange-900',  chevron: 'text-orange-300',  dot: 'bg-orange-400'  },
   '내 기록':      { header: 'text-teal-600',    active: 'border-teal-400    bg-teal-50    text-teal-700',    hover: 'hover:bg-teal-50    hover:text-teal-900',    chevron: 'text-teal-300',    dot: 'bg-teal-400'    },
+  '공부':         { header: 'text-blue-600',    active: 'border-blue-400    bg-blue-50    text-blue-700',    hover: 'hover:bg-blue-50    hover:text-blue-900',    chevron: 'text-blue-300',    dot: 'bg-blue-400'    },
+  'TOEFL':        { header: 'text-indigo-600',  active: 'border-indigo-400  bg-indigo-50  text-indigo-700',  hover: 'hover:bg-indigo-50  hover:text-indigo-900',  chevron: 'text-indigo-300',  dot: 'bg-indigo-400'  },
+  '중학 내신':    { header: 'text-emerald-600', active: 'border-emerald-400 bg-emerald-50 text-emerald-700', hover: 'hover:bg-emerald-50 hover:text-emerald-900', chevron: 'text-emerald-300', dot: 'bg-emerald-400' },
   '설정':         { header: 'text-neutral-500', active: 'border-neutral-400 bg-neutral-50 text-neutral-700', hover: 'hover:bg-neutral-50 hover:text-neutral-900', chevron: 'text-neutral-300', dot: 'bg-neutral-400' },
 };
 
@@ -210,7 +219,7 @@ const SKILL_DOT: Record<SkillColor, string> = {
 
 
 // ── Component ────────────────────────────────────────────────────
-export default function SidebarClient({ role, permissions, program = null, hasHiNaesin = false, hasMiddleNaesin = false, collapsed }: Props) {
+export default function SidebarClient({ role, permissions, program = null, track = null, hasToefl = false, hasHiNaesin = false, hasMiddleNaesin = false, collapsed }: Props) {
   const pathnameRaw = usePathname() || '/';
   const pathname    = normalizePath(pathnameRaw);
   const { lang }    = useLang();
@@ -336,130 +345,9 @@ export default function SidebarClient({ role, permissions, program = null, hasHi
       return buildStaffMenu(role, permissions ?? defaultPermissionsForRole(role)) as NavItem[];
     }
 
-    // ── Student: LEXiOX ───────────────────────────────────────
-    if (program === 'lexiox') {
-      return [
-        { section: '내 현황', href: '/student/home', label: '홈', icon: Home },
-        { section: '내 현황', href: '/student/schedule', label: '스케줄', icon: Calendar },
-
-        { section: 'Hi-내신', href: '/hi-naesin',        label: 'Hi-내신 드릴', icon: Target },
-        { section: 'Hi-내신', href: '/hi-naesin/passages', label: 'Reading', skill: 'reading' as SkillColor },
-        { section: 'Hi-내신', href: '/hi-naesin/stats',  label: 'Hi-내신 현황', icon: BarChart2 },
-        { section: 'Hi-내신', href: '/hi-naesin/review', label: '직전정리', icon: Zap },
-
-        { section: '내신' as NavSection, href: '/naesin/middle', label: '중학 내신 드릴', icon: GraduationCap },
-
-        { section: '학습', href: '/student/grammar', label: '문법', icon: BookText },
-        { section: '학습', href: '/updated-listening/study', label: 'Listening', skill: 'listening' as SkillColor },
-        { section: '학습', href: '/langgym', label: 'LXGym', icon: Gamepad2 },
-        { section: '학습', href: '/workout/games', label: '단어 게임', icon: Gamepad2 },
-
-        { section: '어휘', href: '/vocab/hub-new', label: '단어 학습', icon: Library },
-        { section: '어휘', href: '/vocab/test', label: '단어 시험', icon: FileCheck },
-        { section: '어휘', href: '/vocab/exams', label: '선생님 시험', icon: ClipboardList },
-
-        { section: '숙제', href: '/student/exams',    label: '예상문제', icon: CheckSquare },
-        { section: '숙제', href: '/student/homework', label: '내 숙제', icon: ClipboardCheck },
-        { section: '숙제', href: '/student/deepcheck', label: 'DeepCheck', icon: SearchCheck },
-        { section: '숙제', href: '/student/level-test', label: '레벨 테스트', icon: Gauge },
-        { section: '숙제', href: '/student/lectures', label: '강의', icon: Video },
-
-        { section: '설정', href: '/student/progress', label: '포인트 히스토리', icon: Trophy },
-        { section: '설정', href: '/student/perks',    label: 'Perk 샵', icon: Gift },
-        { section: '설정', href: '/settings',         label: '설정', icon: Settings },
-      ];
-    }
-
-    // ── Student: TOEFL / GAP ─────────────────────────────────
-    // 하루 흐름 기준: 오늘 할 것 → 공부 → 시험·복습 → 연습 → 내 기록
-    if (program === 'toefl' || program === 'gap') {
-      return [
-        { section: '오늘', href: '/student/home',     label: '홈',     icon: Home },
-        { section: '오늘', href: '/student/schedule', label: '스케줄', icon: Calendar },
-        { section: '오늘', href: '/student/homework', label: '내 숙제', icon: ClipboardCheck },
-
-        { section: '공부하기', href: '/vocab/hub-new',     label: '단어 학습', icon: Library },
-        { section: '공부하기', href: '/updated-reading',   label: 'Reading',   icon: BookOpen },
-        { section: '공부하기', href: '/updated-listening', label: 'Listening', icon: Headphones },
-        { section: '공부하기', href: '/speaking-2026',     label: 'Speaking',  icon: Mic },
-        { section: '공부하기', href: '/updated-writing',   label: 'Writing',   icon: PenLine },
-        { section: '공부하기', href: '/student/grammar',   label: '문법 레슨', icon: BookText },
-        { section: '공부하기', href: '/grammar-2026',      label: 'Lexiox Gram', icon: BookText },
-
-        // 예상문제·시험 목록·선생님 단어 시험·Daily Tests 는 "시험" 한 곳에서 (아직 안 본 개수도 표시)
-        { section: '시험·복습', href: '/student/test-center', label: '시험', icon: ClipboardList,
-          also: ['/student/exams', '/student/tests', '/student/daily-tests', '/vocab/exams'] },
-        { section: '시험·복습', href: '/vocab/test',          label: '단어 시험', icon: FileCheck },
-        { section: '시험·복습', href: '/student/review',      label: '복습', icon: RotateCcw },
-        { section: '시험·복습', href: '/student/deepcheck',   label: 'DeepCheck', icon: SearchCheck },
-
-        { section: '연습·게임', href: '/speaking-2026/drills',    label: 'Speaking 훈련', icon: Dumbbell },
-        { section: '연습·게임', href: '/speaking-2026/shadowing', label: '쉐도잉 게임',   icon: Repeat },
-        { section: '연습·게임', href: '/langgym',                 label: 'LXGym',         icon: Gamepad2 },
-        { section: '연습·게임', href: '/workout/games',           label: '단어 게임',     icon: Gamepad2, also: ['/workout/play'] },
-
-        { section: '내 기록', href: '/student',            label: '학습 현황', icon: LayoutDashboard },
-        { section: '내 기록', href: '/student/progress',   label: '진도 현황', icon: TrendingUp },
-        { section: '내 기록', href: '/student/level-test', label: '레벨 테스트', icon: Gauge },
-        { section: '내 기록', href: '/student/lectures',   label: '강의', icon: Video },
-
-        // program은 'toefl'이지만 Hi-내신 과제를 별도로 배정받은 경우 — program 필드
-        // 하나만으로는 복수 배정을 표현 못 해서, 실제 배정 데이터가 있을 때만 보여준다.
-        ...(hasHiNaesin ? [
-          { section: 'Hi-내신' as NavSection, href: '/hi-naesin',        label: 'Hi-내신 드릴', icon: Target },
-          { section: 'Hi-내신' as NavSection, href: '/hi-naesin/passages', label: 'Reading', skill: 'reading' as SkillColor },
-          { section: 'Hi-내신' as NavSection, href: '/hi-naesin/stats',  label: 'Hi-내신 현황', icon: BarChart2 },
-          { section: 'Hi-내신' as NavSection, href: '/hi-naesin/review', label: '직전정리', icon: Zap },
-        ] : []),
-
-        ...(hasMiddleNaesin ? [
-          { section: '내신' as NavSection, href: '/naesin/middle', label: '중학 내신 드릴', icon: GraduationCap },
-        ] : []),
-
-        { section: '설정', href: '/settings', label: '설정', icon: Settings },
-      ];
-    }
-
-    // ── Student: 미지정 (기존 계정 / 하위호환) ──────────────
-    return [
-      { section: '내 학습', href: '/student/home', label: '홈', icon: Home },
-      { section: '내 학습', href: '/student',           label: '대시보드', icon: LayoutDashboard },
-      { section: '내 학습', href: '/student/exams',     label: '예상문제', icon: CheckSquare },
-      { section: '내 학습', href: '/student/tests',     label: '시험 목록', icon: FileText },
-      { section: '내 학습', href: '/student/review',    label: '복습', icon: RotateCcw },
-      { section: '내 학습', href: '/student/progress',  label: '진도 현황', icon: TrendingUp },
-      { section: '내 학습', href: '/student/homework',  label: '숙제', icon: ClipboardCheck },
-      { section: '내 학습', href: '/student/deepcheck', label: 'DeepCheck', icon: SearchCheck },
-      { section: '내 학습', href: '/student/level-test', label: '레벨 테스트', icon: Gauge },
-      { section: '내 학습', href: '/student/lectures',  label: '강의', icon: Video },
-
-      { section: 'Updated TOEFL' as NavSection, href: '/updated-reading',        label: 'Reading',   icon: BookOpen },
-      { section: 'Updated TOEFL' as NavSection, href: '/updated-listening',      label: 'Listening', icon: Headphones },
-      { section: 'Updated TOEFL' as NavSection, href: '/speaking-2026',          label: 'Speaking',  icon: Mic },
-      { section: 'Updated TOEFL' as NavSection, href: '/updated-writing',        label: 'Writing',   icon: PenLine },
-      { section: 'Updated TOEFL' as NavSection, href: '/vocab/hub-new',              label: '단어 학습', icon: Library },
-      { section: 'Updated TOEFL' as NavSection, href: '/vocab/test',                 label: '단어 시험', icon: FileCheck },
-      { section: 'Updated TOEFL' as NavSection, href: '/vocab/exams', label: '선생님 시험', icon: ClipboardList },
-      { section: 'Updated TOEFL' as NavSection, href: '/grammar-2026',           label: 'Lexiox Gram', icon: BookText },
-      { section: 'Updated TOEFL' as NavSection, href: '/speaking-2026/drills',   label: 'Speaking 훈련', icon: Dumbbell },
-      { section: 'Updated TOEFL' as NavSection, href: '/speaking-2026/shadowing', label: '쉐도잉 게임', icon: Repeat },
-      { section: 'Updated TOEFL' as NavSection, href: '/langgym',                label: 'LXGym', icon: Gamepad2 },
-      { section: 'Updated TOEFL' as NavSection, href: '/workout/games',          label: '단어 게임', icon: Gamepad2 },
-
-      ...(hasHiNaesin ? [
-        { section: 'Hi-내신' as NavSection, href: '/hi-naesin',        label: 'Hi-내신 드릴', icon: Target },
-        { section: 'Hi-내신' as NavSection, href: '/hi-naesin/passages', label: 'Reading', skill: 'reading' as SkillColor },
-        { section: 'Hi-내신' as NavSection, href: '/hi-naesin/stats',  label: 'Hi-내신 현황', icon: BarChart2 },
-        { section: 'Hi-내신' as NavSection, href: '/hi-naesin/review', label: '직전정리', icon: Zap },
-      ] : []),
-
-      ...(hasMiddleNaesin ? [
-        { section: '내신' as NavSection, href: '/naesin/middle', label: '중학 내신 드릴', icon: GraduationCap },
-      ] : []),
-
-      { section: '설정', href: '/settings', label: '설정', icon: Settings },
-    ];
-  }, [role, permissions, program, hasHiNaesin, hasMiddleNaesin]);
+    // ── Student: 프로그램(TOEFL / Hi-내신 / 중학 / Jr.)으로 걸러서 만든 공용 메뉴 정의 ─────
+    return buildStudentMenu({ program, track, hasToefl, hasHiNaesin, hasMiddleNaesin }) as NavItem[];
+  }, [role, permissions, program, track, hasToefl, hasHiNaesin, hasMiddleNaesin]);
 
   // ── 현재 경로에 해당하는 메뉴 하나 결정 (가장 긴 일치) ───────────
   {

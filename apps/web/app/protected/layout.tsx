@@ -58,6 +58,23 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
   avatarUrl = profile?.avatar_url ?? null;
   fullName = profile?.full_name ?? null;
 
+  // 새 프로그램 구조(profiles.track / has_toefl). 마이그레이션(20261021000001) 적용 전이면 조회가 실패하므로
+  // 별도 쿼리로 읽고, 실패하면 무시한다 — 그때는 기존 program 필드와 배정 데이터로 메뉴를 만든다.
+  let track: 'hi_naesin' | 'middle' | 'jr' | null = null;
+  let hasToefl = false;
+  if (user && role === 'student') {
+    const { data: tp, error: tpErr } = await supabase
+      .from('profiles')
+      .select('track, has_toefl')
+      .eq('id', user.id)
+      .maybeSingle();
+    if (!tpErr && tp) {
+      const t = (tp as { track?: string | null }).track;
+      track = t === 'hi_naesin' || t === 'middle' || t === 'jr' ? t : null;
+      hasToefl = !!(tp as { has_toefl?: boolean | null }).has_toefl;
+    }
+  }
+
   const showMobileTabBar = role === 'student' && program === 'lexiox';
 
   // Super(admin) 계정의 "역할 미리보기": 본사직원/원장/선생님 화면을 로그아웃 없이 전환해서 본다.
@@ -108,6 +125,8 @@ export default async function ProtectedLayout({ children }: { children: ReactNod
         showMobileTabBar={showMobileTabBar}
         hasHiNaesin={hasHiNaesin}
         hasMiddleNaesin={hasMiddleNaesin}
+        track={track}
+        hasToefl={hasToefl}
       >
         {children}
       </ProtectedLayoutClient>
