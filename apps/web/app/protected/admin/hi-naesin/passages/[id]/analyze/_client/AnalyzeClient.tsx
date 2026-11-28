@@ -8,7 +8,7 @@ import {
   toggleLockAction,
 } from '../actions';
 import type {
-  GrammarItem, VocabItem, ConnectorItem, BlankItem,
+  GrammarItem, VocabItem, ConnectorItem, BlankItem, ExamMeta,
 } from '@/lib/hi-naesin/passage-analyzer';
 
 type AnalysisRow = {
@@ -292,6 +292,7 @@ function GrammarSection({
               />
             </>
           )}
+          <ExamMetaFields item={item} locked={locked} onChange={(f, v) => update(i, f, v)} />
         </div>
       ))}
       {!locked && (
@@ -361,6 +362,7 @@ function VocabSection({
               <textarea className="w-full rounded-lg border px-3 py-1.5 text-sm" rows={2} value={item.explanation} onChange={(e) => update(i, 'explanation', e.target.value)} placeholder="문맥 설명" />
             </div>
           )}
+          <ExamMetaFields item={item} locked={locked} onChange={(f, v) => update(i, f, v)} />
         </div>
       ))}
       {!locked && (
@@ -420,6 +422,7 @@ function ConnectorSection({
               <textarea className="w-full rounded-lg border px-3 py-1.5 text-sm" rows={3} value={item.reason} onChange={(e) => update(i, 'reason', e.target.value)} placeholder="왜 이 연결어인지 설명" />
             </div>
           )}
+          <ExamMetaFields item={item} locked={locked} onChange={(f, v) => update(i, f, v)} />
         </div>
       ))}
       {!locked && (
@@ -472,6 +475,7 @@ function BlankSection({
               <textarea className="w-full rounded-lg border px-3 py-1.5 text-sm" rows={2} value={item.hint} onChange={(e) => update(i, 'hint', e.target.value)} placeholder="풀이 힌트" />
             </div>
           )}
+          <ExamMetaFields item={item} locked={locked} onChange={(f, v) => update(i, f, v)} />
         </div>
       ))}
       {!locked && (
@@ -480,6 +484,46 @@ function BlankSection({
           <button onClick={() => onSave(items)} className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white hover:bg-neutral-800">저장</button>
         </div>
       )}
+    </div>
+  );
+}
+
+// ── 출제 가능성 (공통) ─────────────────────────────────────────────
+function ExamMetaFields({
+  item, locked, onChange,
+}: {
+  item: ExamMeta;
+  locked: boolean;
+  onChange: (field: 'likelihood' | 'examNote', val: string) => void;
+}) {
+  if (locked) {
+    if (!item.likelihood) return null;
+    return (
+      <p className="mt-2 text-xs text-neutral-500">
+        <span className={item.likelihood === 'high' ? 'font-semibold text-red-600' : 'text-neutral-600'}>
+          출제 가능성 {item.likelihood === 'high' ? '높음' : '중간'}
+        </span>
+        {item.examNote ? ` · ${item.examNote}` : ''}
+      </p>
+    );
+  }
+  return (
+    <div className="mt-2 flex gap-2">
+      <select
+        className="rounded-lg border px-2 py-1.5 text-sm"
+        value={item.likelihood ?? ''}
+        onChange={(e) => onChange('likelihood', e.target.value)}
+      >
+        <option value="">가능성 없음</option>
+        <option value="high">출제 가능성 높음</option>
+        <option value="mid">출제 가능성 중간</option>
+      </select>
+      <input
+        className="flex-1 rounded-lg border px-3 py-1.5 text-sm"
+        value={item.examNote ?? ''}
+        onChange={(e) => onChange('examNote', e.target.value)}
+        placeholder="왜 나올 것 같은지 (학생에게 보임)"
+      />
     </div>
   );
 }
