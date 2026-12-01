@@ -73,12 +73,35 @@ export default async function HiNaesinDashboard() {
     : null;
 
   // ── 2. 배정된 지문 ────────────────────────────────────────
+  // 시험이 오래 지난 배정은 목록에서 숨김:
+  //  - due_at(시험/마감일)이 4개월 넘게 지났으면 숨김
+  //  - due_at이 없으면, 가장 최근 지난 시험이 4개월 넘었고 그 시험 이전 배정이면 숨김
+  const { data: pastExam } = await supabase
+    .from('naesin_exam_schedule')
+    .select('exam_date')
+    .eq('student_id', user.id)
+    .lt('exam_date', today)
+    .order('exam_date', { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  const lastPastExamDate: string | null = pastExam?.exam_date ?? null;
+
   const { data: assignments } = await supabase
     .from('hi_naesin_assignments')
-    .select('passage_id, due_at')
+    .select('passage_id, due_at, assigned_at')
     .eq('student_id', user.id);
 
-  const assignedIds = [...new Set((assignments ?? []).map((a: any) => a.passage_id as string))];
+  // 시험이 지난 지 4개월(120일) 넘은 배정만 숨김 (직후엔 복습용으로 계속 보임)
+  const cutoff = new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const activeAssignments = (assignments ?? []).filter((a: any) => {
+    if (a.due_at) return String(a.due_at).slice(0, 10) >= cutoff;
+    if (lastPastExamDate && lastPastExamDate < cutoff && a.assigned_at) {
+      return String(a.assigned_at).slice(0, 10) > lastPastExamDate;
+    }
+    return true;
+  });
+
+  const assignedIds = [...new Set(activeAssignments.map((a: any) => a.passage_id as string))];
   if (assignedIds.length === 0) {
     return <EmptyState />;
   }

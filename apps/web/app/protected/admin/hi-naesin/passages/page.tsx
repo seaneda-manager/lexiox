@@ -200,7 +200,11 @@ export default async function HiNaesinPassageListPage({
                   : 'border-violet-200 bg-violet-50 text-violet-700';
 
               // 교과서/외부교재는 교재명으로 한 번 더 그룹핑
-              const subGroups: { label: string; items: HiNaesinPassageRow[] }[] = [];
+              const subGroups: {
+                label: string;
+                items: HiNaesinPassageRow[];
+                units?: { label: string; items: HiNaesinPassageRow[] }[];
+              }[] = [];
               if (src === 'mock_exam') {
                 // 연도+월로 그룹
                 const map = new Map<string, HiNaesinPassageRow[]>();
@@ -224,16 +228,81 @@ export default async function HiNaesinPassageListPage({
                   subGroups.push({ label, items: groupItems });
                 }
               } else {
+                // 외부교재: 교재(book_name) → 단원(book_unit) 2단계
                 const map = new Map<string, HiNaesinPassageRow[]>();
                 for (const r of items) {
-                  const key = [r.book_name, r.book_unit].filter(Boolean).join(' / ') || '기타';
+                  const key = r.book_name?.trim() || '교재 미지정';
                   if (!map.has(key)) map.set(key, []);
                   map.get(key)!.push(r);
                 }
                 for (const [label, groupItems] of map) {
-                  subGroups.push({ label, items: groupItems });
+                  const unitMap = new Map<string, HiNaesinPassageRow[]>();
+                  for (const r of groupItems) {
+                    const u = r.book_unit?.trim() || '단원 미지정';
+                    if (!unitMap.has(u)) unitMap.set(u, []);
+                    unitMap.get(u)!.push(r);
+                  }
+                  const units = [...unitMap.entries()]
+                    .sort((a, b) => a[0].localeCompare(b[0], 'ko', { numeric: true }))
+                    .map(([unitLabel, unitItems]) => ({ label: unitLabel, items: unitItems }));
+                  subGroups.push({ label, items: groupItems, units });
                 }
               }
+
+              const renderTable = (groupItems: HiNaesinPassageRow[]) => (
+                <table className="min-w-full text-sm">
+                  <thead className="bg-neutral-50/50 text-left text-neutral-500">
+                    <tr className="[&>th]:px-4 [&>th]:py-2 border-b">
+                      <th>제목 / 정보</th>
+                      <th>학년</th>
+                      <th>공개</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {groupItems.map((row) => {
+                      const hint = buildHint(row);
+                      return (
+                        <tr key={row.id} className="border-t hover:bg-neutral-50/40 [&>td]:px-4 [&>td]:py-3">
+                          <td>
+                            <div className="font-medium text-neutral-900">{row.title ?? hint}</div>
+                            {row.title && <div className="mt-0.5 text-xs text-neutral-400">{hint}</div>}
+                          </td>
+                          <td className="text-xs text-neutral-500">{gradeLabel(row.grade as never)}</td>
+                          <td>
+                            <form action={toggleHiNaesinPassagePublishedAction}>
+                              <input type="hidden" name="id" value={row.id} />
+                              <input type="hidden" name="is_published" value={String(!row.is_published)} />
+                              <button
+                                type="submit"
+                                className={[
+                                  'rounded-full border px-3 py-1 text-xs',
+                                  row.is_published
+                                    ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
+                                    : 'border-neutral-200 bg-neutral-50 text-neutral-500',
+                                ].join(' ')}
+                              >
+                                {row.is_published ? '공개' : '비공개'}
+                              </button>
+                            </form>
+                          </td>
+                          <td>
+                            <div className="flex items-start justify-end gap-2">
+                              <Link
+                                href={`/admin/hi-naesin/passages/${row.id}/edit`}
+                                className="rounded-lg border px-3 py-1 text-xs hover:bg-neutral-50"
+                              >
+                                편집
+                              </Link>
+                              <PassageDeleteButton label={row.title ?? hint} ids={[row.id]} />
+                            </div>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              );
 
               return (
                 <details key={src} open data-acc className="group overflow-hidden rounded-2xl border bg-white">
@@ -247,7 +316,7 @@ export default async function HiNaesinPassageListPage({
                   </summary>
 
                   <div className="divide-y">
-                    {subGroups.map(({ label, items: groupItems }) => (
+                    {subGroups.map(({ label, items: groupItems, units }) => (
                       <details key={label} data-acc open={subGroups.length === 1} className="group/sub">
                         {/* 교재 / 모의고사(연도·월) / 챕터 단위 아코디언 */}
                         <summary className="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-2 bg-neutral-50/60 px-4 py-2">
@@ -259,58 +328,25 @@ export default async function HiNaesinPassageListPage({
                           <PassageDeleteButton variant="group" label={label} ids={groupItems.map((g) => g.id)} />
                         </summary>
 
-                        <table className="min-w-full text-sm">
-                          <thead className="bg-neutral-50/50 text-left text-neutral-500">
-                            <tr className="[&>th]:px-4 [&>th]:py-2 border-b">
-                              <th>제목 / 정보</th>
-                              <th>학년</th>
-                              <th>공개</th>
-                              <th></th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            {groupItems.map((row) => {
-                              const hint = buildHint(row);
-                              return (
-                                <tr key={row.id} className="border-t hover:bg-neutral-50/40 [&>td]:px-4 [&>td]:py-3">
-                                  <td>
-                                    <div className="font-medium text-neutral-900">{row.title ?? hint}</div>
-                                    {row.title && <div className="mt-0.5 text-xs text-neutral-400">{hint}</div>}
-                                  </td>
-                                  <td className="text-xs text-neutral-500">{gradeLabel(row.grade as never)}</td>
-                                  <td>
-                                    <form action={toggleHiNaesinPassagePublishedAction}>
-                                      <input type="hidden" name="id" value={row.id} />
-                                      <input type="hidden" name="is_published" value={String(!row.is_published)} />
-                                      <button
-                                        type="submit"
-                                        className={[
-                                          'rounded-full border px-3 py-1 text-xs',
-                                          row.is_published
-                                            ? 'border-emerald-300 bg-emerald-50 text-emerald-700'
-                                            : 'border-neutral-200 bg-neutral-50 text-neutral-500',
-                                        ].join(' ')}
-                                      >
-                                        {row.is_published ? '공개' : '비공개'}
-                                      </button>
-                                    </form>
-                                  </td>
-                                  <td>
-                                    <div className="flex items-start justify-end gap-2">
-                                      <Link
-                                        href={`/admin/hi-naesin/passages/${row.id}/edit`}
-                                        className="rounded-lg border px-3 py-1 text-xs hover:bg-neutral-50"
-                                      >
-                                        편집
-                                      </Link>
-                                      <PassageDeleteButton label={row.title ?? hint} ids={[row.id]} />
-                                    </div>
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
+                        {units ? (
+                          <div className="ml-4 divide-y border-l">
+                            {units.map((u) => (
+                              <details key={u.label} data-acc open={units.length === 1} className="group/unit">
+                                <summary className="flex cursor-pointer list-none [&::-webkit-details-marker]:hidden items-center justify-between gap-2 px-4 py-1.5">
+                                  <span className="flex items-center gap-2 text-xs font-medium text-neutral-500">
+                                    <span className="text-neutral-300 transition-transform group-open/unit:rotate-90">▶</span>
+                                    {u.label}
+                                    <span className="font-normal text-neutral-400">{u.items.length}개</span>
+                                  </span>
+                                  <PassageDeleteButton variant="group" label={`${label} / ${u.label}`} ids={u.items.map((g) => g.id)} />
+                                </summary>
+                                {renderTable(u.items)}
+                              </details>
+                            ))}
+                          </div>
+                        ) : (
+                          renderTable(groupItems)
+                        )}
                       </details>
                     ))}
                   </div>
