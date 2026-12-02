@@ -130,6 +130,7 @@ export function buildStudentMenu(input: StudentProgramInput): StudentNavItem[] {
       { section: SS.hi, href: "/hi-naesin", label: "내신 드릴", icon: Target },
       { section: SS.hi, href: "/hi-naesin/passages", label: "지문", icon: BookOpen, skill: "reading" },
       { section: SS.hi, href: "/hi-naesin/review", label: "직전정리", icon: Zap },
+      { section: SS.hi, href: "/hi-naesin/writing", label: "서술형 연습", icon: PenLine },
       { section: SS.hi, href: "/hi-naesin/stats", label: "내신 현황", icon: BarChart2 },
     );
   }

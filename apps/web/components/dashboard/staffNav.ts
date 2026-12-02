@@ -162,6 +162,8 @@ function allItems(role: StaffRole): StaffNavItem[] {
 
     { section: S.naesin, href: "/admin/naesin", label: "고등 드릴 관리", icon: ClipboardList, perm: "content.produce" },
     { section: S.naesin, href: "/admin/hi-naesin/passages", label: "고등 지문", icon: FileText, perm: "content.produce" },
+    { section: S.naesin, href: "/admin/hi-naesin/generate", label: "고등 범위로 만들기", icon: ClipboardList, perm: "content.produce" },
+    { section: S.naesin, href: "/admin/hi-naesin/writing", label: "고등 서술형 문장", icon: PenLine, perm: "content.produce" },
     { section: S.naesin, href: "/admin/middle-naesin/units", label: "중학 단원·드릴", icon: GraduationCap, perm: "content.produce" },
     { section: S.naesin, href: "/admin/middle-naesin/drill-results", label: "중학 드릴 결과", icon: BarChart2, perm: "content.produce" },
     { section: S.naesin, href: "/admin/hi-naesin/wrong-answers", label: "오답 검토", icon: ClipboardCheck, perm: "content.produce" },
