@@ -5,6 +5,7 @@ import type { LocatedPassage } from '@/lib/hi-naesin/examRange';
 import type { AiVariantType } from '@/lib/hi-naesin/variant-generator';
 import AssignPanel, { type Student } from './AssignPanel';
 import RangePicker, { chip } from './RangePicker';
+import PublishPanel from './PublishPanel';
 import { generateDrillAction, generateVariantsAction, type JobResult } from './actions';
 import { DRILL_KINDS, type DrillKey } from './kinds';
 
@@ -86,7 +87,7 @@ export default function GenerateClient({
 
       <div className={box}>
         <h2 className="font-semibold">3. 생성</h2>
-        <p className="text-xs text-neutral-500">모두 비공개 초안으로 저장됩니다. 이미 있는 드릴은 덮어쓰지 않고 건너뜁니다.</p>
+        <p className="text-xs text-neutral-500">모두 비공개 상태로 저장됩니다. 이미 있는 드릴은 덮어쓰지 않고 건너뜁니다.</p>
         <div className="flex items-center gap-3">
           <button type="button" onClick={run} disabled={running || jobCount === 0}
             className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">
@@ -107,6 +108,8 @@ export default function GenerateClient({
       </div>
 
       <AssignPanel students={students} passageIds={selected.map((p) => p.id)} />
+
+      <PublishPanel passageIds={selected.map((p) => p.id)} busy={running} />
     </div>
   );
 }
