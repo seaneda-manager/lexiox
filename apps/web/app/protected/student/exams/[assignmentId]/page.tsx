@@ -2,6 +2,7 @@ import { getServerSupabase } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import ExamTaker from './_components/ExamTaker';
+import { loadAssignedExams, toSolutions, toStudentQuestions } from '@/lib/exams/studentExams';
 
 const MONTH_LABEL: Record<number, string> = {
   4: '1학기 중간 (4월)', 7: '1학기 기말 (7월)', 10: '2학기 중간 (10월)', 12: '2학기 기말 (12월)',
@@ -17,18 +18,15 @@ export default async function StudentExamPage({ params }: { params: Promise<{ as
 
   const { data: assignment } = await supabase
     .from('generated_exam_assignments')
-    .select('id, exam_id, due_date')
+    .select('id, exam_id, assigned_by, due_date')
     .eq('id', assignmentId)
     .eq('student_id', user!.id)
     .single();
 
   if (!assignment) notFound();
 
-  const [{ data: exam }, { data: response }] = await Promise.all([
-    supabase.from('generated_exams')
-      .select('id, school, grade, exam_year, exam_month, questions')
-      .eq('id', assignment.exam_id)
-      .single(),
+  const [exams, { data: response }] = await Promise.all([
+    loadAssignedExams([assignment]),
     supabase.from('generated_exam_responses')
       .select('answers, submitted_at')
       .eq('assignment_id', assignmentId)
@@ -36,6 +34,7 @@ export default async function StudentExamPage({ params }: { params: Promise<{ as
       .maybeSingle(),
   ]);
 
+  const exam = exams.get(assignment.exam_id);
   if (!exam) notFound();
 
   const submitted = !!response?.submitted_at;
@@ -60,7 +59,8 @@ export default async function StudentExamPage({ params }: { params: Promise<{ as
 
       <ExamTaker
         assignmentId={assignmentId}
-        questions={exam.questions ?? []}
+        questions={toStudentQuestions(exam.questions)}
+        solutions={submitted ? toSolutions(exam.questions) : null}
         savedAnswers={savedAnswers}
         submitted={submitted}
       />

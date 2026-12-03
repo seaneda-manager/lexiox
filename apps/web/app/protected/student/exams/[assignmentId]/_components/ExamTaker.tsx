@@ -2,11 +2,12 @@
 
 import { useState, useTransition } from 'react';
 import { saveExamAnswers, submitExam } from '../_actions/submit';
-import type { ExamQuestion } from '../../../../teacher/exam-generator/_actions/generate';
+import type { ExamSolution, StudentExamQuestion } from '@/lib/exams/studentExams';
 
 type Props = {
   assignmentId: string;
-  questions: ExamQuestion[];
+  questions: StudentExamQuestion[];
+  solutions: ExamSolution[] | null; // 제출 전에는 null (정답은 서버에만 있다)
   savedAnswers: Record<string, string>;
   submitted: boolean;
 };
@@ -23,10 +24,11 @@ const typeColor: Record<string, string> = {
   '문장삽입': 'bg-pink-100 text-pink-700', '서술형': 'bg-orange-100 text-orange-700',
 };
 
-export default function ExamTaker({ assignmentId, questions, savedAnswers, submitted: initialSubmitted }: Props) {
+export default function ExamTaker({ assignmentId, questions, solutions: initialSolutions, savedAnswers, submitted: initialSubmitted }: Props) {
   const [answers, setAnswers] = useState<Record<string, string>>(savedAnswers);
   const [currentIdx, setCurrentIdx] = useState(0);
   const [submitted, setSubmitted] = useState(initialSubmitted);
+  const [solutions, setSolutions] = useState(initialSolutions);
   const [message, setMessage] = useState('');
   const [isPending, startTransition] = useTransition();
 
@@ -34,6 +36,7 @@ export default function ExamTaker({ assignmentId, questions, savedAnswers, submi
 
   const q = questions[currentIdx];
   const qKey = String(q.number);
+  const solution = solutions?.[currentIdx];
   const isObjective = q.type !== '서술형';
 
   function handleSelect(option: string) {
@@ -63,6 +66,7 @@ export default function ExamTaker({ assignmentId, questions, savedAnswers, submi
       const result = await submitExam(assignmentId, answers);
       if (result.error) { setMessage('제출 실패: ' + result.error); return; }
       setSubmitted(true);
+      setSolutions(result.solutions ?? null);
       setMessage('제출 완료!');
     });
   }
@@ -132,8 +136,8 @@ export default function ExamTaker({ assignmentId, questions, savedAnswers, submi
                 {q.options.map((opt, i) => {
                   const val = opt.slice(0, 1);
                   const selected = answers[qKey] === val;
-                  const isCorrect = submitted && val === q.answer.slice(0, 1);
-                  const isWrong = submitted && selected && !isCorrect;
+                  const isCorrect = !!solution && val === solution.answer?.slice(0, 1);
+                  const isWrong = !!solution && selected && !isCorrect;
                   return (
                     <li key={i}>
                       <button
@@ -168,10 +172,10 @@ export default function ExamTaker({ assignmentId, questions, savedAnswers, submi
             )}
 
             {/* 제출 후 정답/해설 */}
-            {submitted && (
+            {solution && (
               <div className="rounded-lg bg-indigo-50 border border-indigo-100 p-3 space-y-1">
-                <p className="text-xs font-semibold text-indigo-700">정답: {q.answer}</p>
-                <p className="text-xs text-indigo-600 leading-relaxed whitespace-pre-wrap">{q.explanation}</p>
+                <p className="text-xs font-semibold text-indigo-700">정답: {solution.answer}</p>
+                <p className="text-xs text-indigo-600 leading-relaxed whitespace-pre-wrap">{solution.explanation}</p>
               </div>
             )}
           </div>

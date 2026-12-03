@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { loadAssignedExams } from "@/lib/exams/studentExams";
 import { getServerSupabase } from "@/lib/supabase/server";
 import { DashboardLayout } from "@/app/protected/student/_components/DashboardLayout";
 import { getSubjectReadiness } from "@/lib/planner/readiness";
@@ -164,7 +165,7 @@ export default async function StudentPage() {
         supabase.from("lecture_completions").select("lecture_id").eq("student_id", user.id),
         supabase
           .from("generated_exam_assignments")
-          .select("id, assigned_at, generated_exams(title), generated_exam_responses(submitted_at)")
+          .select("id, exam_id, assigned_by, assigned_at, generated_exam_responses(submitted_at)")
           .eq("student_id", user.id)
           .order("assigned_at", { ascending: false }),
       ]);
@@ -172,9 +173,10 @@ export default async function StudentPage() {
     const completedLectureIds = new Set((lectureCompletions ?? []).map((c: any) => c.lecture_id));
     pendingLectures = (lectureAssignments ?? []).filter((a: any) => !completedLectureIds.has(a.lecture_id)).length;
 
+    const examMap = await loadAssignedExams((examAssignments ?? []) as any[]);
     examList = (examAssignments ?? []).map((a: any) => ({
       id: a.id,
-      title: (a.generated_exams as any)?.title ?? '모의고사',
+      title: examMap.get(a.exam_id)?.title ?? '모의고사',
       assignedAt: a.assigned_at ?? null,
       submittedAt: a.generated_exam_responses?.[0]?.submitted_at ?? null,
     }));

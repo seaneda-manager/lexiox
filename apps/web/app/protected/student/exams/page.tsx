@@ -1,5 +1,6 @@
 import { getServerSupabase } from '@/lib/supabase/server';
 import Link from 'next/link';
+import { loadAssignedExams } from '@/lib/exams/studentExams';
 
 const MONTH_LABEL: Record<number, string> = {
   4: '1학기 중간', 7: '1학기 기말', 10: '2학기 중간', 12: '2학기 기말',
@@ -14,7 +15,7 @@ export default async function StudentExamsPage() {
 
   const { data: assignments } = await supabase
     .from('generated_exam_assignments')
-    .select('id, assigned_at, due_date, exam_id')
+    .select('id, assigned_at, assigned_by, due_date, exam_id')
     .eq('student_id', user!.id)
     .order('assigned_at', { ascending: false });
 
@@ -33,18 +34,14 @@ export default async function StudentExamsPage() {
   }
 
   const assignmentIds = assignments.map((a) => a.id);
-  const examIds = [...new Set(assignments.map((a) => a.exam_id))];
 
-  const [{ data: exams }, { data: responses }] = await Promise.all([
-    supabase.from('generated_exams')
-      .select('id, school, grade, exam_year, exam_month, questions')
-      .in('id', examIds),
+  const [examMap, { data: responses }] = await Promise.all([
+    loadAssignedExams(assignments),
     supabase.from('generated_exam_responses')
       .select('assignment_id, submitted_at')
       .in('assignment_id', assignmentIds),
   ]);
 
-  const examMap = Object.fromEntries((exams ?? []).map((e) => [e.id, e]));
   const responseMap = Object.fromEntries((responses ?? []).map((r) => [r.assignment_id, r]));
 
   return (
@@ -56,12 +53,12 @@ export default async function StudentExamsPage() {
 
       <div className="space-y-3">
         {assignments.map((a) => {
-          const exam = examMap[a.exam_id];
+          const exam = examMap.get(a.exam_id);
           const response = responseMap[a.id];
           const submitted = !!response?.submitted_at;
-          const qCount = Array.isArray(exam?.questions) ? exam.questions.length : 0;
-          const gradeLabel = GRADE_LABEL[exam?.grade] ?? exam?.grade ?? '';
-          const monthLabel = MONTH_LABEL[exam?.exam_month] ?? (exam?.exam_month ? `${exam.exam_month}월` : '');
+          const qCount = exam?.questions.length ?? 0;
+          const gradeLabel = GRADE_LABEL[exam?.grade ?? ''] ?? exam?.grade ?? '';
+          const monthLabel = MONTH_LABEL[exam?.exam_month ?? 0] ?? (exam?.exam_month ? `${exam.exam_month}월` : '');
 
           return (
             <Link key={a.id} href={`/student/exams/${a.id}`}
