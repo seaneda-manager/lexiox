@@ -13,7 +13,10 @@ export const metadata: Metadata = {
   description: "LEXiOX 학습 플랫폼",
   manifest: "/manifest.json",
   icons: {
-    icon: "/lingox/mascot/fox/fox-calm.png",
+    icon: [
+      { url: "/icons/favicon.svg", type: "image/svg+xml" },
+      { url: "/icons/favicon-32.png", type: "image/png", sizes: "32x32" },
+    ],
   },
   appleWebApp: {
     capable: true,

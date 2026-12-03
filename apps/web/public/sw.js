@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lexiox-v1';
+const CACHE_NAME = 'lexiox-v2';
 
 // 앱 셸 (오프라인에서도 뜨는 핵심 파일)
 const SHELL_URLS = [
