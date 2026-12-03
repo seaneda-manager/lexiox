@@ -38,7 +38,7 @@ export default function AssignPanel({ students, passageIds }: { students: Studen
       <h2 className="font-semibold">4. 학생에게 배정</h2>
       <p className="text-xs text-neutral-500">
         1번에서 선택한 지문 {passageIds.length}개를 배정합니다. 드릴 생성 없이 배정만 해도 됩니다.
-        학생에게는 <b>공개된</b> 문항만 보입니다.
+        변형문제·서술형은 <b>공개된</b> 것만, 드릴은 비공개여도 배정받은 학생이 풀 수 있습니다.
       </p>
       <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="학생 이름 검색"
         className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm" />
