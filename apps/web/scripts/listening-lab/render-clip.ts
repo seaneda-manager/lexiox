@@ -17,7 +17,10 @@ export type LevelTarget = { wpm: number; gapSec: number };
 // gapSec 은 "추가로 넣는 무음"이다. 합성된 줄 끝에 이미 약 0.5초 무음이 붙어 있어(실측 q1: 넣은 1.0초 → 실제 1.5초),
 // 목표 쉼(H 0.9 / M 1.2 / J 1.2초)에서 0.5초를 뺀 값을 쓴다.
 export const LEVEL_TARGETS: Record<string, LevelTarget> = {
-  J: { wpm: 110, gapSec: 0.7 },
+  // 초등(J)은 별도 음원 실측 없이 M1(중1)을 늘여서 쓴다: J2 = M1×0.85(약 120), J1 = M1×0.75(약 105), 쉼은 M1의 1.5배(총 1.8초).
+  J1: { wpm: 105, gapSec: 1.3 },
+  J2: { wpm: 120, gapSec: 1.3 },
+  J: { wpm: 105, gapSec: 1.3 }, // 학년 미지정 초등 단원 = J1
   M1: { wpm: 140, gapSec: 0.7 },
   M2: { wpm: 155, gapSec: 0.7 },
   M3: { wpm: 170, gapSec: 0.7 },
