@@ -1,0 +1,77 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'to-inf-adjective', topic: 'to부정사 형용사적 용법 - 1부', titleKo: 'to부정사의 형용사적 용법 · be to',
+  summaryEn: 'To + base verb after a noun means "to do". Be + to + base verb shows a plan, a duty, or a possibility.',
+  summaryKo: '명사 뒤의 to + 동사원형은 "~할", be + to + 동사원형은 예정·의무·가능 등을 나타냅니다.',
+  rules: [
+    ['noun + to + base verb = "a noun to do".', '명사 뒤에 to + 동사원형을 붙이면 "~할 (명사)"입니다. (work to do)'],
+    ['-thing/-one + to + base verb.', 'something, anything, nothing 뒤에도 to + 동사원형을 씁니다. (something to drink)'],
+    ['Keep the preposition: a chair to sit on.', '꾸며 주는 명사가 전치사의 목적어이면 전치사를 남깁니다. (a chair to sit on)'],
+    ['be + to + base verb = plan, duty.', 'be to는 "~할 예정이다, ~해야 한다"입니다. (He is to arrive at six.)'],
+  ],
+  examples: [['I have a lot of work to do.', '나는 할 일이 많다.'], ['She wants something to drink.', '그녀는 마실 것을 원한다.'], ['He is to arrive at six.', '그는 6시에 도착할 예정이다.']],
+  groups: [
+    ['명사 + to V', '~할.', [
+      ['I have a lot of work to do.', '나는 할 일이 많다.', '명사 + to + 동사원형', '"할 일"입니다.'],
+      ['She has a book to read.', '그녀는 읽을 책이 있다.', '명사 + to + 동사원형', '"읽을 책"입니다.'],
+      ['We need a place to stay.', '우리는 머무를 곳이 필요하다.', '명사 + to + 동사원형', '"머무를 곳"입니다.']]],
+    ['-thing + to V', '~할 것.', [
+      ['She wants something to drink.', '그녀는 마실 것을 원한다.', 'something + to + 동사원형', '"마실 것"입니다.'],
+      ['I have nothing to say.', '나는 할 말이 없다.', 'nothing + to + 동사원형', '"할 말이 없다"입니다.'],
+      ['Do you have anything to eat?', '먹을 것이 있니?', 'anything + to + 동사원형', '"먹을 것"입니다.']]],
+    ['전치사 남기기', '전치사를 빼먹지 마요.', [
+      ['He needs a chair to sit on.', '그는 앉을 의자가 필요하다.', 'to sit on', '앉을 "의자 위에"입니다.'],
+      ['I need a pen to write with.', '나는 쓸 펜이 필요하다.', 'to write with', '쓸 "펜으로"입니다.'],
+      ['She has a friend to talk to.', '그녀는 이야기를 나눌 친구가 있다.', 'to talk to', '"친구에게"입니다.']]],
+    ['be to', '예정, 의무.', [
+      ['He is to arrive at six.', '그는 6시에 도착할 예정이다.', 'be + to + 동사원형', '예정입니다.'],
+      ['You are to finish it by Friday.', '너는 금요일까지 그것을 끝내야 한다.', 'be + to + 동사원형', '의무입니다.'],
+      ['The meeting is to start at noon.', '회의는 정오에 시작될 예정이다.', 'be + to + 동사원형', '예정입니다.']]],
+  ],
+  wrong: [['I have a lot of work do.', 'to do → I have a lot of work to do. — 명사 뒤에 to가 필요합니다.', ''], ['She wants something drink.', 'to drink → She wants something to drink. — something 뒤에 to가 필요합니다.', ''], ['He needs a chair to sit.', 'to sit on → He needs a chair to sit on. — 전치사를 남깁니다.', '']],
+  wrongNote: '명사 뒤에는 to + 동사원형을 쓰고, 필요한 전치사를 빼먹지 않습니다.',
+  cram: '■ 핵심 요약\n명사 뒤의 to + 동사원형은 ~할, be to는 예정·의무를 나타냅니다.\n\n■ 규칙\n1. 명사 + to + 동사원형 = ~할 명사.\n2. something, anything, nothing + to + 동사원형.\n3. 전치사를 남긴다. (a chair to sit on)\n4. be to = ~할 예정이다, ~해야 한다.\n\n■ 예문 뜻\n나는 할 일이 많다.\n그녀는 마실 것을 원한다.\n그는 6시에 도착할 예정이다.',
+  blanks: [['"할 일"은 work ___ do입니다.', 'to', '두 글자'], ['something 뒤에는 to + ___이 옵니다.', '동사원형', '네 글자'], ['a chair to sit ___처럼 전치사를 남깁니다.', 'on', '전치사'], ['be to는 "~할 ___이다"입니다.', '예정', '두 글자']],
+  fill: [
+    ['basic', 'I have a lot of work ___ do.', 'to', ['to', 'for', 'of'], '나는 할 일이 많다.', '명사 뒤에는 to + 동사원형을 씁니다.', '~할'],
+    ['basic', 'She wants something ___ drink.', 'to', ['of', 'to', 'for'], '그녀는 마실 것을 원한다.', 'something 뒤에는 to + 동사원형을 씁니다.', '~할'],
+    ['basic', 'We need a place ___ stay.', 'to', ['for', 'of', 'to'], '우리는 머무를 곳이 필요하다.', '명사 뒤에는 to + 동사원형을 씁니다.', '~할'],
+    ['intermediate', 'I have nothing ___ say.', 'to', ['to', 'by', 'at'], '나는 할 말이 없다.', 'nothing 뒤에는 to + 동사원형을 씁니다.', '~할'],
+    ['intermediate', 'He needs a chair to sit ___.', 'on', ['at', 'on', 'in'], '그는 앉을 의자가 필요하다.', '의자 위에 앉으므로 on을 남깁니다.', '전치사'],
+    ['intermediate', 'I need a pen to write ___.', 'with', ['by', 'with', 'for'], '나는 쓸 펜이 필요하다.', '펜으로 쓰므로 with를 남깁니다.', '전치사'],
+    ['advanced', 'He ___ to arrive at six.', 'is', ['is', 'be', 'are'], '그는 6시에 도착할 예정이다.', 'He에는 is를 씁니다.', 'be동사'],
+    ['advanced', 'You ___ to finish it by Friday.', 'are', ['be', 'is', 'are'], '너는 금요일까지 그것을 끝내야 한다.', 'You에는 are를 씁니다.', 'be동사'],
+  ],
+  fix: [
+    ['basic', 'I have a lot of work do.', 'do', ['to do'], ['I는 We여야 합니다.', '명사 뒤에는 to + 동사원형을 씁니다.', 'work는 works여야 합니다.'], 1, 'I have a lot of work to do. → 명사 + to + 동사원형'],
+    ['intermediate', 'She wants something drink.', 'drink', ['to drink'], ['something 뒤에는 to + 동사원형을 씁니다.', 'wants는 want여야 합니다.', 'She는 He여야 합니다.'], 0, 'She wants something to drink. → something + to + 동사원형'],
+    ['intermediate', 'He needs a chair to sit.', 'sit', ['sit on'], ['chair는 chairs여야 합니다.', 'needs는 need여야 합니다.', '필요한 전치사 on을 남깁니다.'], 2, 'He needs a chair to sit on. → 전치사를 남김'],
+  ],
+  questions: [
+    pc('Which sentence about work is correct?', '일에 대한 올바른 문장을 고르세요.', 'basic', [['I have a lot of work do.', '나는 할 일이 많다.'], ['I have a lot of work doing.', '나는 할 일이 많다.'], ['I have a lot of work to do.', '나는 할 일이 많다.'], ['I have a lot of work for do.', '나는 할 일이 많다.']], 2, '명사 뒤에는 to + 동사원형입니다.'),
+    pc('Which sentence about a drink is correct?', '마실 것에 대한 올바른 문장을 고르세요.', 'basic', [['She wants something to drink.', '그녀는 마실 것을 원한다.'], ['She wants something drink.', '그녀는 마실 것을 원한다.'], ['She wants something drinking.', '그녀는 마실 것을 원한다.'], ['She wants to something drink.', '그녀는 마실 것을 원한다.']], 0, 'something + to + 동사원형입니다.'),
+    pc('Which sentence about a place is correct?', '장소에 대한 올바른 문장을 고르세요.', 'basic', [['We need a place staying.', '우리는 머무를 곳이 필요하다.'], ['We need a place stay.', '우리는 머무를 곳이 필요하다.'], ['We need a place for stay.', '우리는 머무를 곳이 필요하다.'], ['We need a place to stay.', '우리는 머무를 곳이 필요하다.']], 3, '명사 뒤에는 to + 동사원형입니다.'),
+    pc('Which sentence about a chair is correct?', '의자에 대한 올바른 문장을 고르세요.', 'intermediate', [['He needs a chair to sit.', '그는 앉을 의자가 필요하다.'], ['He needs a chair to sit on.', '그는 앉을 의자가 필요하다.'], ['He needs a chair sit on.', '그는 앉을 의자가 필요하다.'], ['He needs a chair for sit on.', '그는 앉을 의자가 필요하다.']], 1, '전치사 on을 남겨야 합니다.'),
+    pc('Which sentence about a pen is correct?', '펜에 대한 올바른 문장을 고르세요.', 'intermediate', [['I need a pen to write.', '나는 쓸 펜이 필요하다.'], ['I need a pen to writing with.', '나는 쓸 펜이 필요하다.'], ['I need a pen to write with.', '나는 쓸 펜이 필요하다.'], ['I need a pen write with.', '나는 쓸 펜이 필요하다.']], 2, '전치사 with를 남겨야 합니다.'),
+    pc('Choose the sentence that uses be to.', 'be to를 쓴 문장을 고르세요.', 'intermediate', [['I have nothing to say.', '나는 할 말이 없다.'], ['The meeting is to start at noon.', '회의는 정오에 시작될 예정이다.'], ['She has a book to read.', '그녀는 읽을 책이 있다.'], ['Do you have anything to eat?', '먹을 것이 있니?']], 1, 'is to start는 예정을 나타내는 be to입니다.', 'pick_different'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['I have nothing to say.', '나는 할 말이 없다.'], ['Do you have anything to eat?', '먹을 것이 있니?'], ['She has a friend to talk to.', '그녀는 이야기를 나눌 친구가 있다.'], ['She wants something drink.', '그녀는 마실 것을 원한다.']], 3, 'something 뒤에는 to + 동사원형이 필요합니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① I have a lot of work do.\n② She has a book to read.\n③ We need a place to stay.', 'basic', 1, '①만 틀렸고 to do여야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① She wants something drink.\n② He needs a chair to sit.\n③ I need a pen to write with.\n④ He is to arrive at six.', 'advanced', 2, '①은 to drink, ②는 to sit on이어야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "He needs a chair to sit." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because chair should be chairs.', 'chair를 chairs로 바꿔야 해서'], ['Because needs should be need.', 'needs를 need로 바꿔야 해서'], ['Because the preposition on is missing.', '전치사 on이 빠져서'], ['Because sit should be sitting.', 'sit을 sitting으로 바꿔야 해서']], 2, '앉는 대상이 의자이므로 on을 남깁니다.', 'reason'),
+  ],
+  popup: [['I have a lot of work ___ do.', 'to', ['for', 'of'], '~할'], ['She wants something ___ drink.', 'to', ['of', 'for'], '~할'], ['He needs a chair to sit ___.', 'on', ['at', 'in'], '전치사'], ['He ___ to arrive at six.', 'is', ['be', 'are'], 'be동사']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'I have a lot of work do.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['I have a lot of work to do.'], noteKo: '명사 뒤에는 to + 동사원형을 씁니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'He needs a chair to sit.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['He needs a chair to sit on.'], noteKo: '필요한 전치사 on을 남깁니다.' },
+  ],
+  top: ['명사·something 뒤의 to + 동사원형 = ~할, 필요한 전치사는 남긴다(a chair to sit on), be to = ~할 예정이다·~해야 한다.', 'I have a lot of work to do.', '나는 할 일이 많다.'],
+  lecture: [
+    { type: 'text', text: 'to부정사의 형용사적 용법', narration: '오늘은 명사를 꾸며 주는 [en]to[/en]부정사와 [en]be to[/en]를 배워요.' },
+    { type: 'board', title: '명사 + to V', lines: ['I have a lot of work [b]to do[/b]. — 나는 할 일이 많다.', 'We need a place to stay. — 우리는 머무를 곳이 필요하다.', '~할 (명사)'], narration: '명사 뒤에 [en]to[/en] 동사원형을 붙이면 할이라는 뜻이에요. [en]I have a lot of work to do.[/en] 나는 할 일이 많아요.' },
+    { type: 'board', title: '-thing + to V', lines: ['She wants [b]something to drink[/b]. — 그녀는 마실 것을 원한다.', 'I have nothing to say. — 나는 할 말이 없다.'], narration: '[en]something[/en], [en]nothing[/en] 뒤에도 [en]to[/en] 동사원형이 와요. [en]She wants something to drink.[/en] 그녀는 마실 것을 원해요.' },
+    { type: 'board', title: '전치사 남기기', lines: ['He needs a chair to sit [b]on[/b]. — 그는 앉을 의자가 필요하다.', 'I need a pen to write [b]with[/b]. — 나는 쓸 펜이 필요하다.', '전치사를 빼먹지 않는다'], narration: '꾸며 주는 명사가 전치사의 목적어이면 전치사를 남겨요. [en]He needs a chair to sit on.[/en] 그는 앉을 의자가 필요해요.' },
+    { type: 'board', title: 'be to', lines: ['He [b]is to[/b] arrive at six. — 그는 6시에 도착할 예정이다.', 'You are to finish it by Friday. — 너는 금요일까지 그것을 끝내야 한다.', '예정 · 의무'], narration: '[en]be to[/en]는 예정이나 의무를 나타내요. [en]He is to arrive at six.[/en] 그는 6시에 도착할 예정이에요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× I have a lot of work [b]do[/b]. — 나는 할 일이 많다.', '× She wants something [b]drink[/b]. — 그녀는 마실 것을 원한다.', '× He needs a chair to [b]sit[/b]. — 그는 앉을 의자가 필요하다.'], narration: '명사 뒤에는 [en]to[/en]가 필요해요. 그리고 전치사를 빼먹으면 틀려요.' },
+    { type: 'text', text: '정리: 명사 + to + 동사원형', narration: '정리할게요. 명사 뒤의 [en]to[/en] 동사원형은 할이라는 뜻이에요.' },
+  ],
+});

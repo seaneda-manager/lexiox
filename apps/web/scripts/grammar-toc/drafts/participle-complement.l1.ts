@@ -1,0 +1,76 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'participle-complement', topic: '보어로 쓰이는 분사·감정 분사 - 1부', titleKo: '보어로 쓰이는 분사 · 감정 분사',
+  summaryEn: 'Feeling verbs have two forms: -ing for the thing that causes the feeling, p.p. for the person who feels it.',
+  summaryKo: '감정을 나타내는 분사는 감정을 일으키는 대상에는 -ing, 감정을 느끼는 사람에는 p.p.를 씁니다.',
+  rules: [
+    ['-ing = the cause of the feeling (boring, exciting).', '-ing는 감정을 일으키는 쪽입니다. (The movie was boring.)'],
+    ['p.p. = the one who feels it (bored, excited).', 'p.p.는 감정을 느끼는 쪽입니다. (I was bored.)'],
+    ['Things usually take -ing; people usually take p.p.', '주어가 사물이면 대개 -ing, 사람이면 대개 p.p.입니다.'],
+    ['keep/find/see + object + participle.', 'keep, find, see 뒤에 목적어와 분사가 오면 목적격보어로 쓰입니다. (She kept me waiting.)'],
+  ],
+  examples: [['The movie was boring.', '그 영화는 지루했다.'], ['I was surprised at the news.', '나는 그 소식에 놀랐다.'], ['She kept me waiting.', '그녀는 나를 기다리게 했다.']],
+  groups: [
+    ['-ing (원인)', '~하게 하는.', [
+      ['The movie was boring.', '그 영화는 지루했다.', 'be + -ing', '영화가 지루하게 만듭니다.'],
+      ['The game was exciting.', '그 경기는 흥미진진했다.', 'be + -ing', '경기가 흥분하게 만듭니다.'],
+      ['The news was shocking.', '그 소식은 충격적이었다.', 'be + -ing', '소식이 충격을 줍니다.']]],
+    ['p.p. (느낌)', '~한 느낌을 받은.', [
+      ['I was bored.', '나는 지루했다.', 'be + p.p.', '내가 지루함을 느낍니다.'],
+      ['We were excited about the game.', '우리는 그 경기에 신이 났다.', 'be + p.p.', '우리가 신남을 느낍니다.'],
+      ['I was surprised at the news.', '나는 그 소식에 놀랐다.', 'be + p.p.', '내가 놀람을 느낍니다.']]],
+    ['목적격보어 분사', 'keep, find, see.', [
+      ['She kept me waiting.', '그녀는 나를 기다리게 했다.', 'keep + 목적어 + -ing', '내가 기다리는 중입니다.'],
+      ['I found the book interesting.', '나는 그 책이 흥미롭다고 생각했다.', 'find + 목적어 + -ing', '책이 흥미를 일으킵니다.'],
+      ['I saw him running in the park.', '나는 그가 공원에서 달리는 것을 보았다.', 'see + 목적어 + -ing', '그가 달리는 중입니다.']]],
+    ['사람 주어 + p.p.', '사람은 느끼는 쪽.', [
+      ['My parents were pleased with the result.', '부모님은 그 결과에 기뻐하셨다.', '사람 + be + p.p.', '부모님이 기쁨을 느낍니다.'],
+      ['The students were confused by the lesson.', '학생들은 그 수업에 혼란스러워했다.', '사람 + be + p.p.', '학생들이 혼란을 느낍니다.'],
+      ['I am satisfied with my grade.', '나는 내 성적에 만족한다.', '사람 + be + p.p.', '내가 만족을 느낍니다.']]],
+  ],
+  wrong: [['The movie was bored.', 'boring → The movie was boring. — 영화는 지루하게 만드는 쪽입니다.', ''], ['We were exciting about the game.', 'excited → We were excited about the game. — 우리는 신남을 느끼는 쪽입니다.', ''], ['She kept me waited.', 'waiting → She kept me waiting. — 내가 기다리는 중이므로 -ing입니다.', '']],
+  wrongNote: '일으키는 쪽은 -ing, 느끼는 쪽은 p.p.입니다.',
+  cram: '■ 핵심 요약\n감정 분사는 일으키는 쪽 -ing, 느끼는 쪽 p.p.로 구별합니다.\n\n■ 규칙\n1. -ing = 감정을 일으키는 쪽.\n2. p.p. = 감정을 느끼는 쪽.\n3. 사물은 대개 -ing, 사람은 대개 p.p.\n4. keep/find/see + 목적어 + 분사.\n\n■ 예문 뜻\n그 영화는 지루했다.\n나는 그 소식에 놀랐다.\n그녀는 나를 기다리게 했다.',
+  blanks: [['감정을 일으키는 쪽은 ___입니다.', '-ing', '현재분사'], ['감정을 느끼는 쪽은 ___입니다.', 'p.p.', '과거분사'], ['영화는 감정을 ___ 쪽입니다.', '일으키는', '네 글자'], ['사람은 대개 감정을 ___ 쪽입니다.', '느끼는', '세 글자']],
+  fill: [
+    ['basic', 'The movie was ___.', 'boring', ['bored', 'boring', 'bore'], '그 영화는 지루했다.', '영화는 지루하게 만드는 쪽이므로 -ing입니다.', '일으키는 쪽'],
+    ['basic', 'I was ___ at the news.', 'surprised', ['surprising', 'surprise', 'surprised'], '나는 그 소식에 놀랐다.', '내가 놀람을 느끼므로 p.p.입니다.', '느끼는 쪽'],
+    ['basic', 'The game was ___.', 'exciting', ['exciting', 'excited', 'excite'], '그 경기는 흥미진진했다.', '경기는 흥분하게 만드는 쪽이므로 -ing입니다.', '일으키는 쪽'],
+    ['intermediate', 'We were ___ about the game.', 'excited', ['exciting', 'excited', 'excite'], '우리는 그 경기에 신이 났다.', '우리가 신남을 느끼므로 p.p.입니다.', '느끼는 쪽'],
+    ['intermediate', 'She kept me ___.', 'waiting', ['waited', 'wait', 'waiting'], '그녀는 나를 기다리게 했다.', '내가 기다리는 중이므로 -ing입니다.', '진행'],
+    ['intermediate', 'I found the book ___.', 'interesting', ['interested', 'interesting', 'interest'], '나는 그 책이 흥미롭다고 생각했다.', '책은 흥미를 일으키는 쪽이므로 -ing입니다.', '일으키는 쪽'],
+    ['advanced', 'The students were ___ by the lesson.', 'confused', ['confuse', 'confusing', 'confused'], '학생들은 그 수업에 혼란스러워했다.', '학생들이 혼란을 느끼므로 p.p.입니다.', '느끼는 쪽'],
+    ['advanced', 'I saw him ___ in the park.', 'running', ['running', 'ran', 'runs'], '나는 그가 공원에서 달리는 것을 보았다.', '달리는 중이므로 -ing입니다.', '진행'],
+  ],
+  fix: [
+    ['basic', 'The movie was bored.', 'bored', ['boring'], ['movie는 movies여야 합니다.', '영화는 일으키는 쪽이므로 -ing를 씁니다.', 'was는 were여야 합니다.'], 1, 'The movie was boring. → 일으키는 쪽 -ing'],
+    ['intermediate', 'We were exciting about the game.', 'exciting', ['excited'], ['우리는 느끼는 쪽이므로 p.p.를 씁니다.', 'were는 was여야 합니다.', 'game은 games여야 합니다.'], 0, 'We were excited about the game. → 느끼는 쪽 p.p.'],
+    ['intermediate', 'She kept me waited.', 'waited', ['waiting'], ['kept는 keep이어야 합니다.', 'me는 my여야 합니다.', '내가 기다리는 중이므로 -ing를 씁니다.'], 2, 'She kept me waiting. → keep + 목적어 + -ing'],
+  ],
+  questions: [
+    pc('Which sentence about a movie is correct?', '영화에 대한 올바른 문장을 고르세요.', 'basic', [['The movie was bored.', '그 영화는 지루했다.'], ['The movie was boring.', '그 영화는 지루했다.'], ['The movie was bore.', '그 영화는 지루했다.'], ['The movie was boringly.', '그 영화는 지루했다.']], 1, '영화는 일으키는 쪽이라 -ing입니다.'),
+    pc('Which sentence about news is correct?', '소식에 대한 올바른 문장을 고르세요.', 'basic', [['I was surprising at the news.', '나는 그 소식에 놀랐다.'], ['I was surprise at the news.', '나는 그 소식에 놀랐다.'], ['I was surprised at the news.', '나는 그 소식에 놀랐다.'], ['I was surprisedly at the news.', '나는 그 소식에 놀랐다.']], 2, '내가 느끼는 쪽이라 p.p.입니다.'),
+    pc('Which sentence about a game is correct?', '경기에 대한 올바른 문장을 고르세요.', 'basic', [['The game was excited.', '그 경기는 흥미진진했다.'], ['The game was excite.', '그 경기는 흥미진진했다.'], ['The game was excitedly.', '그 경기는 흥미진진했다.'], ['The game was exciting.', '그 경기는 흥미진진했다.']], 3, '경기는 일으키는 쪽이라 -ing입니다.'),
+    pc('Which sentence about waiting is correct?', '기다림에 대한 올바른 문장을 고르세요.', 'intermediate', [['She kept me waiting.', '그녀는 나를 기다리게 했다.'], ['She kept me waited.', '그녀는 나를 기다리게 했다.'], ['She kept me wait.', '그녀는 나를 기다리게 했다.'], ['She kept my waiting.', '그녀는 나를 기다리게 했다.']], 0, 'keep + 목적어 + -ing입니다.'),
+    pc('Which sentence about a book is correct?', '책에 대한 올바른 문장을 고르세요.', 'intermediate', [['I found the book interested.', '나는 그 책이 흥미롭다고 생각했다.'], ['I found the book interesting.', '나는 그 책이 흥미롭다고 생각했다.'], ['I found the book interest.', '나는 그 책이 흥미롭다고 생각했다.'], ['I found the book interestingly.', '나는 그 책이 흥미롭다고 생각했다.']], 1, '책은 일으키는 쪽이라 -ing입니다.'),
+    pc('Choose the sentence in which the subject FEELS the emotion.', '주어가 감정을 느끼는 문장을 고르세요.', 'intermediate', [['The movie was boring.', '그 영화는 지루했다.'], ['The game was exciting.', '그 경기는 흥미진진했다.'], ['The news was shocking.', '그 소식은 충격적이었다.'], ['I am satisfied with my grade.', '나는 내 성적에 만족한다.']], 3, '나머지는 감정을 일으키는 쪽이고 이것만 느끼는 쪽입니다.', 'pick_different'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['The students were confused by the lesson.', '학생들은 그 수업에 혼란스러워했다.'], ['I saw him running in the park.', '나는 그가 공원에서 달리는 것을 보았다.'], ['My parents were pleased with the result.', '부모님은 그 결과에 기뻐하셨다.'], ['We were exciting about the game.', '우리는 그 경기에 신이 났다.']], 3, '우리는 느끼는 쪽이라 excited여야 합니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① The movie was bored.\n② I was surprised at the news.\n③ She kept me waiting.', 'basic', 1, '①만 틀렸고 boring이어야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① We were exciting about the game.\n② She kept me waited.\n③ I am satisfied with my grade.\n④ The game was exciting.', 'advanced', 2, '①은 excited, ②는 waiting이어야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "The movie was bored." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because movie should be movies.', 'movie를 movies로 바꿔야 해서'], ['Because was should be were.', 'was를 were로 바꿔야 해서'], ['Because the movie causes the feeling, so -ing is needed.', '영화는 감정을 일으키는 쪽이라 -ing가 필요해서'], ['Because bored should be bore.', 'bored를 bore로 바꿔야 해서']], 2, '일으키는 쪽은 -ing입니다.', 'reason'),
+  ],
+  popup: [['The movie was ___.', 'boring', ['bored', 'bore'], '일으키는 쪽'], ['I was ___ at the news.', 'surprised', ['surprising', 'surprise'], '느끼는 쪽'], ['We were ___ about the game.', 'excited', ['exciting', 'excite'], '느끼는 쪽'], ['She kept me ___.', 'waiting', ['waited', 'wait'], '진행']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'The movie was bored.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['The movie was boring.'], noteKo: '영화는 감정을 일으키는 쪽이므로 -ing입니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'We were exciting about the game.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['We were excited about the game.'], noteKo: '우리는 감정을 느끼는 쪽이므로 p.p.입니다.' },
+  ],
+  top: ['감정을 일으키는 쪽 = -ing(boring), 느끼는 쪽 = p.p.(bored). 사물은 대개 -ing, 사람은 대개 p.p. keep/find/see + 목적어 + 분사.', 'The movie was boring.', '그 영화는 지루했다.'],
+  lecture: [
+    { type: 'text', text: '감정 분사', narration: '오늘은 감정을 나타내는 분사를 배워요. 어떤 형태를 쓸지가 중요해요.' },
+    { type: 'board', title: '-ing = 일으키는 쪽', lines: ['The movie was [b]boring[/b]. — 그 영화는 지루했다.', 'The game was exciting. — 그 경기는 흥미진진했다.', '사물 → -ing'], narration: '감정을 일으키는 쪽에는 [en]ing[/en]를 써요. [en]The movie was boring.[/en] 그 영화는 지루했어요.' },
+    { type: 'board', title: 'p.p. = 느끼는 쪽', lines: ['I was [b]bored[/b]. — 나는 지루했다.', 'I was surprised at the news. — 나는 그 소식에 놀랐다.', '사람 → p.p.'], narration: '감정을 느끼는 쪽에는 과거분사를 써요. [en]I was surprised at the news.[/en] 나는 그 소식에 놀랐어요.' },
+    { type: 'board', title: '목적격보어 분사', lines: ['She kept me [b]waiting[/b]. — 그녀는 나를 기다리게 했다.', 'I found the book interesting. — 나는 그 책이 흥미롭다고 생각했다.', 'keep · find · see + 목적어 + 분사'], narration: '[en]keep[/en], [en]find[/en], [en]see[/en] 뒤에는 목적어와 분사가 올 수 있어요. [en]She kept me waiting.[/en] 그녀는 나를 기다리게 했어요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× The movie was [b]bored[/b]. — 그 영화는 지루했다.', '× We were [b]exciting[/b] about the game. — 우리는 그 경기에 신이 났다.', '× She kept me [b]waited[/b]. — 그녀는 나를 기다리게 했다.'], narration: '영화는 [en]boring[/en], 우리는 [en]excited[/en]예요. 기다리는 중이면 [en]waiting[/en]을 써요.' },
+    { type: 'text', text: '정리: 일으키면 -ing, 느끼면 p.p.', narration: '정리할게요. 감정을 일으키면 [en]ing[/en], 느끼면 과거분사예요.' },
+  ],
+});

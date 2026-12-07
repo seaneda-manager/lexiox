@@ -1,0 +1,77 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'subjunctive-basic', topic: '가정법 과거·과거완료 - 1부', titleKo: '가정법 과거 · 과거완료 · 직설법 전환',
+  summaryEn: 'If + past, would + base verb is imagining the present. If + had p.p., would have p.p. is imagining the past.',
+  summaryKo: '가정법 과거는 "If + 과거, would + 동사원형"으로 현재 사실과 반대되는 일을, 가정법 과거완료는 "If + had p.p., would have p.p."로 과거 사실과 반대되는 일을 나타냅니다.',
+  rules: [
+    ['If + past, subject + would + base verb = opposite of the present.', '가정법 과거: If + 과거형, 주어 + would + 동사원형. 현재 사실과 반대입니다.'],
+    ['In an if-clause, be is were for every subject.', 'if절의 be동사는 주어에 상관없이 were를 씁니다. (If I were you)'],
+    ['If + had p.p., would have p.p. = opposite of the past.', '가정법 과거완료: If + had p.p., 주어 + would have p.p. 과거 사실과 반대입니다.'],
+    ['Convert to a plain sentence: positive ↔ negative.', '직설법으로 바꾸면 긍정은 부정, 부정은 긍정이 됩니다.'],
+  ],
+  examples: [['If I were rich, I would buy a car.', '내가 부자라면 차를 살 텐데.'], ['If I had studied, I would have passed.', '내가 공부했더라면 합격했을 텐데.'], ['If it were sunny, we would go out.', '날씨가 맑다면 우리는 외출할 텐데.']],
+  groups: [
+    ['가정법 과거', '현재 사실의 반대.', [
+      ['If I were rich, I would buy a car.', '내가 부자라면 차를 살 텐데.', 'If + 과거, would + 동사원형', '현재는 부자가 아닙니다.'],
+      ['If he had time, he would help us.', '그에게 시간이 있다면 우리를 도와줄 텐데.', 'If + 과거, would + 동사원형', '현재는 시간이 없습니다.'],
+      ['If I knew her number, I would call her.', '내가 그녀의 번호를 안다면 전화할 텐데.', 'If + 과거, would + 동사원형', '현재는 모릅니다.']]],
+    ['if절의 were', '모든 주어에 were.', [
+      ['If I were you, I would go.', '내가 너라면 갈 텐데.', 'If + I + were', 'I에도 were를 씁니다.'],
+      ['If she were here, she would help.', '그녀가 여기에 있다면 도와줄 텐데.', 'If + she + were', 'she에도 were를 씁니다.'],
+      ['If it were sunny, we would go out.', '날씨가 맑다면 우리는 외출할 텐데.', 'If + it + were', 'it에도 were를 씁니다.']]],
+    ['가정법 과거완료', '과거 사실의 반대.', [
+      ['If I had studied, I would have passed.', '내가 공부했더라면 합격했을 텐데.', 'If + had p.p., would have p.p.', '과거에 공부하지 않았습니다.'],
+      ['If she had left earlier, she would have caught the train.', '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.', 'If + had p.p., would have p.p.', '과거에 일찍 떠나지 않았습니다.'],
+      ['If we had known, we would have helped.', '우리가 알았더라면 도왔을 텐데.', 'If + had p.p., would have p.p.', '과거에 알지 못했습니다.']]],
+    ['직설법 전환', '긍정 ↔ 부정.', [
+      ['If I had money, I would buy it. = Because I don\'t have money, I don\'t buy it.', '돈이 있다면 살 텐데. = 돈이 없어서 사지 않는다.', '가정법 과거 → 현재 직설법', '긍정이 부정으로 바뀝니다.'],
+      ['If he had studied, he would have passed. = As he didn\'t study, he didn\'t pass.', '그가 공부했더라면 합격했을 텐데. = 공부하지 않아서 합격하지 못했다.', '가정법 과거완료 → 과거 직설법', '긍정이 부정으로 바뀝니다.'],
+      ['If she were free, she would join us. = Since she is not free, she doesn\'t join us.', '그녀가 한가하다면 함께할 텐데. = 한가하지 않아서 함께하지 않는다.', '가정법 과거 → 현재 직설법', '긍정이 부정으로 바뀝니다.']]],
+  ],
+  wrong: [['If I am rich, I would buy a car.', 'were → If I were rich, I would buy a car. — 가정법 과거의 be동사는 were입니다.', ''], ['If I studied, I would have passed.', 'had studied → If I had studied, I would have passed. — 과거 사실의 반대는 had p.p.입니다.', ''], ['If I were rich, I will buy a car.', 'would → If I were rich, I would buy a car. — 가정법 과거는 would를 씁니다.', '']],
+  wrongNote: 'if절과 주절의 시제를 짝에 맞게 씁니다.',
+  cram: '■ 핵심 요약\n가정법 과거는 If + 과거, would + 동사원형, 가정법 과거완료는 If + had p.p., would have p.p.입니다.\n\n■ 규칙\n1. If + 과거, would + 동사원형 = 현재 사실의 반대.\n2. if절의 be동사는 were.\n3. If + had p.p., would have p.p. = 과거 사실의 반대.\n4. 직설법으로 바꾸면 긍정 ↔ 부정.\n\n■ 예문 뜻\n내가 부자라면 차를 살 텐데.\n내가 공부했더라면 합격했을 텐데.\n날씨가 맑다면 우리는 외출할 텐데.',
+  blanks: [['가정법 과거의 주절에는 ___ + 동사원형을 씁니다.', 'would', '조동사'], ['if절의 be동사는 모든 주어에 ___를 씁니다.', 'were', 'be동사'], ['가정법 과거완료의 if절은 ___ p.p.입니다.', 'had', '조동사'], ['직설법으로 바꾸면 긍정은 ___이 됩니다.', '부정', '두 글자']],
+  fill: [
+    ['basic', 'If I ___ rich, I would buy a car.', 'were', ['am', 'were', 'will be'], '내가 부자라면 차를 살 텐데.', '가정법 과거의 be동사는 were입니다.', 'be동사'],
+    ['basic', 'If I were rich, I ___ buy a car.', 'would', ['will', 'can', 'would'], '내가 부자라면 차를 살 텐데.', '가정법 과거의 주절은 would를 씁니다.', '조동사'],
+    ['basic', 'If I ___ you, I would go.', 'were', ['am', 'were', 'be'], '내가 너라면 갈 텐데.', '가정법 과거의 be동사는 were입니다.', 'be동사'],
+    ['intermediate', 'If I ___ studied, I would have passed.', 'had', ['had', 'have', 'would'], '내가 공부했더라면 합격했을 텐데.', '과거 사실의 반대는 had p.p.입니다.', '과거완료'],
+    ['intermediate', 'If we had known, we ___ have helped.', 'would', ['would', 'will', 'are'], '우리가 알았더라면 도왔을 텐데.', '주절은 would have p.p.입니다.', '조동사'],
+    ['intermediate', 'If she ___ here, she would help.', 'were', ['is', 'were', 'be'], '그녀가 여기에 있다면 도와줄 텐데.', '가정법 과거의 be동사는 were입니다.', 'be동사'],
+    ['advanced', 'If he ___ time, he would help us.', 'had', ['has', 'have', 'had'], '그에게 시간이 있다면 우리를 도와줄 텐데.', 'if절은 과거형을 씁니다.', '과거형'],
+    ['advanced', 'If she had left earlier, she ___ have caught the train.', 'would', ['would', 'will', 'can'], '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.', '주절은 would have p.p.입니다.', '조동사'],
+  ],
+  fix: [
+    ['basic', 'If I am rich, I would buy a car.', 'am', ['were'], ['buy는 bought여야 합니다.', '가정법 과거의 be동사는 were입니다.', 'would는 will이어야 합니다.'], 1, 'If I were rich, I would buy a car. → If + were'],
+    ['intermediate', 'If I studied, I would have passed.', 'studied', ['had studied'], ['과거 사실의 반대는 had p.p.를 씁니다.', 'passed는 pass여야 합니다.', 'would는 will이어야 합니다.'], 0, 'If I had studied, I would have passed. → had p.p.'],
+    ['intermediate', 'If I were rich, I will buy a car.', 'will', ['would'], ['were는 am이어야 합니다.', 'car는 cars여야 합니다.', '가정법 과거의 주절은 would를 씁니다.'], 2, 'If I were rich, I would buy a car. → would + 동사원형'],
+  ],
+  questions: [
+    pc('Which sentence about being rich is correct?', '부자에 대한 올바른 문장을 고르세요.', 'basic', [['If I am rich, I would buy a car.', '내가 부자라면 차를 살 텐데.'], ['If I were rich, I will buy a car.', '내가 부자라면 차를 살 텐데.'], ['If I were rich, I would buy a car.', '내가 부자라면 차를 살 텐데.'], ['If I was rich, I would bought a car.', '내가 부자라면 차를 살 텐데.']], 2, 'If + were, would + 동사원형입니다.'),
+    pc('Which sentence about advice is correct?', '충고에 대한 올바른 문장을 고르세요.', 'basic', [['If I were you, I would go.', '내가 너라면 갈 텐데.'], ['If I am you, I would go.', '내가 너라면 갈 텐데.'], ['If I were you, I will go.', '내가 너라면 갈 텐데.'], ['If I be you, I would go.', '내가 너라면 갈 텐데.']], 0, 'If I were you, would + 동사원형입니다.'),
+    pc('Which sentence about a test is correct?', '시험에 대한 올바른 문장을 고르세요.', 'basic', [['If I studied, I would have passed.', '내가 공부했더라면 합격했을 텐데.'], ['If I had studied, I would passed.', '내가 공부했더라면 합격했을 텐데.'], ['If I had studied, I will have passed.', '내가 공부했더라면 합격했을 텐데.'], ['If I had studied, I would have passed.', '내가 공부했더라면 합격했을 텐데.']], 3, 'If + had p.p., would have p.p.입니다.'),
+    pc('Which sentence imagines the PAST?', '과거 사실의 반대를 나타내는 문장을 고르세요.', 'intermediate', [['If he had time, he would help us.', '그에게 시간이 있다면 우리를 도와줄 텐데.'], ['If we had known, we would have helped.', '우리가 알았더라면 도왔을 텐데.'], ['If she were here, she would help.', '그녀가 여기에 있다면 도와줄 텐데.'], ['If it were sunny, we would go out.', '날씨가 맑다면 우리는 외출할 텐데.']], 1, 'had p.p.와 would have p.p.는 과거 사실의 반대입니다.', 'pick_different'),
+    pc('What does "If I had money, I would buy it." mean in a plain sentence?', '"If I had money, I would buy it."를 직설법으로 바르게 바꾼 것을 고르세요.', 'intermediate', [['Because I have money, I buy it.', '돈이 있어서 산다.'], ['Because I don\'t have money, I don\'t buy it.', '돈이 없어서 사지 않는다.'], ['Because I had money, I bought it.', '돈이 있어서 샀다.'], ['Because I didn\'t have money, I didn\'t buy it.', '돈이 없어서 사지 못했다.']], 1, '가정법 과거는 현재 사실의 반대이므로 현재형 부정입니다.'),
+    pc('Which sentence has the correct pair of tenses?', '시제 짝이 올바른 문장을 고르세요.', 'intermediate', [['If she had left earlier, she would have caught the train.', '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.'], ['If she left earlier, she would have caught the train.', '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.'], ['If she had left earlier, she would catch the train.', '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.'], ['If she has left earlier, she would have caught the train.', '그녀가 더 일찍 떠났더라면 기차를 탔을 텐데.']], 0, '과거완료와 would have p.p.가 짝입니다.'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['If he had time, he would help us.', '그에게 시간이 있다면 우리를 도와줄 텐데.'], ['If I knew her number, I would call her.', '내가 그녀의 번호를 안다면 전화할 텐데.'], ['If it were sunny, we would go out.', '날씨가 맑다면 우리는 외출할 텐데.'], ['If she is here, she would help.', '그녀가 여기에 있다면 도와줄 텐데.']], 3, '가정법 과거의 if절에는 were를 써야 합니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① If I am rich, I would buy a car.\n② If I were you, I would go.\n③ If we had known, we would have helped.', 'basic', 1, '①만 틀렸고 were여야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① If I studied, I would have passed.\n② If I were rich, I will buy a car.\n③ If he had time, he would help us.\n④ If it were sunny, we would go out.', 'advanced', 2, '①은 had studied, ②는 would여야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "If I am rich, I would buy a car." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because buy should be bought.', 'buy를 bought로 바꿔야 해서'], ['Because the if-clause of a present imaginary uses were.', '현재 상상의 if절에는 were를 써야 해서'], ['Because car should be cars.', 'car를 cars로 바꿔야 해서'], ['Because would should be will.', 'would를 will로 바꿔야 해서']], 1, '가정법 과거의 be동사는 were입니다.', 'reason'),
+  ],
+  popup: [['If I ___ rich, I would buy a car.', 'were', ['am', 'will be'], 'be동사'], ['If I were rich, I ___ buy a car.', 'would', ['will', 'can'], '조동사'], ['If I ___ studied, I would have passed.', 'had', ['have', 'would'], '과거완료'], ['If we had known, we ___ have helped.', 'would', ['will', 'are'], '조동사']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'If I am rich, I would buy a car.', promptKo: '"내가 부자라면 차를 살 텐데"라는 뜻이 되도록 틀린 곳을 바르게 고쳐 쓰시오.', answers: ['If I were rich, I would buy a car.'], noteKo: '가정법 과거의 be동사는 were입니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'If I studied, I would have passed.', promptKo: '"내가 공부했더라면 합격했을 텐데"라는 뜻이 되도록 틀린 곳을 바르게 고쳐 쓰시오.', answers: ['If I had studied, I would have passed.'], noteKo: '과거 사실의 반대는 had p.p.를 씁니다.' },
+  ],
+  top: ['가정법 과거 = If + 과거(be는 were), would + 동사원형(현재 반대), 가정법 과거완료 = If + had p.p., would have p.p.(과거 반대). 직설법으로 바꾸면 긍정 ↔ 부정.', 'If I were rich, I would buy a car.', '내가 부자라면 차를 살 텐데.'],
+  lecture: [
+    { type: 'text', text: '가정법 과거 · 과거완료', narration: '오늘은 사실과 반대로 상상하는 가정법을 배워요.' },
+    { type: 'board', title: '가정법 과거', lines: ['If I [b]were[/b] rich, I [b]would buy[/b] a car. — 내가 부자라면 차를 살 텐데.', 'If he had time, he would help us. — 그에게 시간이 있다면 우리를 도와줄 텐데.', 'If + 과거, would + 동사원형'], narration: '현재 사실과 반대로 상상해요. [en]If I were rich, I would buy a car.[/en] 내가 부자라면 차를 살 텐데요.' },
+    { type: 'board', title: 'if절의 were', lines: ['If [b]I were[/b] you, I would go. — 내가 너라면 갈 텐데.', 'If she were here, she would help. — 그녀가 여기에 있다면 도와줄 텐데.', '모든 주어에 were'], narration: '[en]if[/en]절의 [en]be[/en] 동사는 주어와 상관없이 [en]were[/en]를 써요. [en]If I were you, I would go.[/en] 내가 너라면 갈 텐데요.' },
+    { type: 'board', title: '가정법 과거완료', lines: ['If I [b]had studied[/b], I [b]would have passed[/b]. — 내가 공부했더라면 합격했을 텐데.', 'If we had known, we would have helped. — 우리가 알았더라면 도왔을 텐데.', 'If + had p.p., would have p.p.'], narration: '과거 사실과 반대로 상상해요. [en]If I had studied, I would have passed.[/en] 내가 공부했더라면 합격했을 텐데요.' },
+    { type: 'board', title: '직설법 전환', lines: ['If I had money, I would buy it.', '= Because I [b]don\'t[/b] have money, I [b]don\'t[/b] buy it. — 돈이 없어서 사지 않는다.', '긍정 ↔ 부정'], narration: '직설법으로 바꾸면 긍정은 부정으로 바뀌어요. [en]Because I don\'t have money, I don\'t buy it.[/en] 돈이 없어서 사지 않아요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× If I [b]am[/b] rich, I would buy a car. — 내가 부자라면 차를 살 텐데.', '× If I [b]studied[/b], I would have passed. — 내가 공부했더라면 합격했을 텐데.', '× If I were rich, I [b]will[/b] buy a car. — 내가 부자라면 차를 살 텐데.'], narration: '가정법 과거에는 [en]were[/en]와 [en]would[/en]를 써요. 과거 반대는 [en]had p.p.[/en]와 [en]would have p.p.[/en]예요.' },
+    { type: 'text', text: '정리: 시제를 한 칸 뒤로', narration: '정리할게요. 가정법은 시제를 한 칸씩 뒤로 보내서 사실과 반대로 말해요.' },
+  ],
+});
