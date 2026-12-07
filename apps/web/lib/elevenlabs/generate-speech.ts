@@ -264,18 +264,43 @@ export function getGenderedVoiceId(gender: "M" | "W", index = 0): string {
   return pool[Math.abs(index) % pool.length];
 }
 
-export async function generateDialogueSpeech(
+/** 줄마다 따로 합성한 mp3 버퍼(이어 붙이기 전). 속도·쉼을 따로 다듬고 싶을 때 쓴다. */
+export async function synthDialogueSegments(
   segments: DialogueSegment[],
   voiceIdBySpeaker: Record<"M" | "W", string>,
   options: Omit<SpeechGenerationOptions, "voiceId" | "voiceIndex"> = {},
-): Promise<{ url: string; fileName: string; buffer: Buffer }> {
+): Promise<Buffer[]> {
   if (!ELEVENLABS_API_KEY) throw new Error("ELEVENLABS_API_KEY is not set");
   if (segments.length === 0) throw new Error("empty dialogue");
-  const chunks: Buffer[] = [];
+  const out: Buffer[] = [];
   for (const seg of segments) {
     const blob = await generateSpeechBlob(seg.text, { ...options, voiceId: voiceIdBySpeaker[seg.speaker] });
-    chunks.push(Buffer.from(await blob.arrayBuffer()));
+    out.push(Buffer.from(await blob.arrayBuffer()));
   }
+  return out;
+}
+
+// 무음 mp3 프레임(MPEG-1 Layer III, 44.1kHz, 128kbps, 417바이트 ≈ 26.12ms). 서버에 ffmpeg 가 없어도
+// 화자 교대 사이에 쉼을 넣을 수 있다. (ElevenLabs 기본 출력 mp3_44100_128 과 같은 형식)
+const SILENT_FRAME = Buffer.concat([Buffer.from([0xff, 0xfb, 0x90, 0x64]), Buffer.alloc(413)]);
+export function silentMp3(ms: number): Buffer {
+  const n = Math.max(0, Math.round(ms / 26.12));
+  return Buffer.concat(Array.from({ length: n }, () => SILENT_FRAME));
+}
+
+export async function generateDialogueSpeech(
+  segments: DialogueSegment[],
+  voiceIdBySpeaker: Record<"M" | "W", string>,
+  options: Omit<SpeechGenerationOptions, "voiceId" | "voiceIndex"> & { gapMs?: number } = {},
+): Promise<{ url: string; fileName: string; buffer: Buffer }> {
+  const { gapMs = 0, ...speechOptions } = options;
+  const parts = await synthDialogueSegments(segments, voiceIdBySpeaker, speechOptions);
+  // 화자가 바뀌는 지점 사이에만 쉼을 넣는다(실제 시험은 턴당 약 0.9초)
+  const chunks: Buffer[] = [];
+  parts.forEach((p, i) => {
+    if (i > 0 && gapMs > 0) chunks.push(silentMp3(gapMs));
+    chunks.push(p);
+  });
   const buffer = Buffer.concat(chunks);
   const fileName = `listening-dialogue/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.mp3`;
   const url = await uploadToSupabase(new Blob([new Uint8Array(buffer)], { type: "audio/mpeg" }), fileName);

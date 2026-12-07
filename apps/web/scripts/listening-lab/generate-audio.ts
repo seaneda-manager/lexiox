@@ -31,12 +31,15 @@ async function main() {
   const [unitKey, ...flags] = process.argv.slice(2);
   const run = flags.includes("--run");
   const force = flags.includes("--force");
+  const only = (flags.find((f) => f.startsWith("--only=")) ?? "").slice(7).split(",").filter(Boolean); // 예: --only=q1,q2
+  const wanted = (id: string) => only.length === 0 || only.includes(id);
   if (!unitKey) throw new Error("유닛 키가 필요합니다. 예: M-A3-02");
 
   const { getUnit } = await import("../../lib/listening-lab");
   const { hashClip, hashText, listUnitClips, listLectureNarrations } = await import("../../lib/listening-lab/clips");
   const { synthesizeNarration } = await import("../../lib/elevenlabs/synthesize");
-  const { generateDialogueSpeech, getGenderedVoiceId } = await import("../../lib/elevenlabs/generate-speech");
+  const { generateDialogueSpeech, synthDialogueSegments, getGenderedVoiceId, saveSpeechAudio } = await import("../../lib/elevenlabs/generate-speech");
+  const { renderClip, findFfmpeg, LEVEL_TARGETS } = await import("./render-clip");
 
   const unit = getUnit(unitKey);
   if (!unit) throw new Error(`유닛을 찾을 수 없습니다: ${unitKey}`);
@@ -47,20 +50,35 @@ async function main() {
   if (selErr) throw new Error(`listening_lab_clips 조회 실패(마이그레이션 적용 여부 확인): ${selErr.message}`);
   const have = new Map((existing ?? []).map((r) => [r.clip_id, r.script_hash]));
 
-  const todo = clips.filter((c) => force || have.get(c.id) !== hashClip(c.clip));
-  const lecs = listLectureNarrations(unit).filter((l) => force || have.get(l.id) !== hashText(l.text));
+  const todo = clips.filter((c) => wanted(c.id) && (force || have.get(c.id) !== hashClip(c.clip)));
+  const lecs = listLectureNarrations(unit).filter((l) => wanted(l.id) && (force || have.get(l.id) !== hashText(l.text)));
   const chars = todo.reduce((n, c) => n + c.clip.lines.reduce((m, l) => m + l.text.length, 0), 0) + lecs.reduce((n, l) => n + l.text.length, 0);
   console.log(`${unitKey}: 대화 ${clips.length}개 중 ${todo.length}개, 강의 해설 ${lecs.length}개 생성 대상 (약 ${chars}자)`);
   for (const c of todo) console.log(`  - ${c.id}: ${c.clip.lines.map((l) => l.speaker).join("")} ${c.clip.lines.length}줄`);
   for (const l of lecs) console.log(`  - ${l.id}: 강의 해설 ${l.text.length}자`);
   if (!run) { console.log("계획만 출력했습니다. 생성하려면 --run 을 붙이세요."); return; }
 
+  // 대화 음성: 줄마다 합성(ElevenLabs 최소 속도 0.7) → ffmpeg 로 목표 WPM 에 맞추고 화자 교대 쉼을 넣는다.
+  // ffmpeg 가 없으면 서버와 같은 방식(무음 프레임 삽입)으로 대체한다.
+  const ff = findFfmpeg();
+  const target = LEVEL_TARGETS[unit.level] ?? LEVEL_TARGETS.M;
+  console.log(ff ? `후처리: ffmpeg 사용, 목표 발화 중 ${target.wpm} WPM, 턴 사이 ${target.gapSec}초` : "ffmpeg 없음 → 속도 보정 없이 무음 프레임만 삽입");
+
   let ok = 0;
   for (let i = 0; i < todo.length; i++) {
     const { id, clip } = todo[i];
     const segs = clip.lines.filter((l): l is { speaker: "M" | "W"; text: string } => l.speaker !== "N");
     try {
-      const { url } = await generateDialogueSpeech(segs, { M: getGenderedVoiceId("M", i), W: getGenderedVoiceId("W", i) }, { modelId: "eleven_multilingual_v2" });
+      const voices = { M: getGenderedVoiceId("M", i), W: getGenderedVoiceId("W", i) };
+      let url: string;
+      if (ff) {
+        const bufs = await synthDialogueSegments(segs, voices, { modelId: "eleven_multilingual_v2", speed: 0.7 });
+        const r = renderClip(ff, bufs.map((mp3, k) => ({ mp3, text: segs[k].text })), target);
+        console.log(`    ${id}: 합성 직후 ${Math.round(r.beforeWpm)} WPM → atempo ${r.factor.toFixed(2)} → 목표 ${target.wpm}`);
+        url = (await saveSpeechAudio(r.mp3)).url;
+      } else {
+        url = (await generateDialogueSpeech(segs, voices, { modelId: "eleven_multilingual_v2", speed: 0.7, gapMs: target.gapSec * 1000 })).url;
+      }
       const { error } = await sb.from("listening_lab_clips").upsert({ unit_key: unitKey, clip_id: id, script_hash: hashClip(clip), url }, { onConflict: "unit_key,clip_id" });
       if (error) throw new Error(error.message);
       ok++;
