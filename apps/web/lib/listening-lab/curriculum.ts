@@ -172,7 +172,10 @@ const BASE: Record<Stage, BaseDef[]> = {
 
 // 본문이 이미 있는 유닛 연결 (key → units/ 의 key)
 const LEGACY: Record<string, string> = {
-  "M2-S.T05": "M-A3-02", // 고쳐 말하기(but·actually) — T05·T06·T07 공통 함정
+  "M2-S07": "M-A3-02", // 고쳐 말하기(but·actually) — T05·T06·T07 공통 함정
+  "M2-B01": "M2-B01",
+  "M2-B05": "M2-B05",
+  "M2-S06": "M2-S06",
 };
 
 // ───────────── 카탈로그 생성 ─────────────
@@ -221,8 +224,6 @@ function build(): CurriculumUnit[] {
         phase,
         situations,
       };
-      const legacy = LEGACY[`${stage}-S.${t}`];
-      if (legacy) unit.legacyKey = legacy;
       out.push(unit);
     });
 
@@ -250,6 +251,10 @@ function build(): CurriculumUnit[] {
       focus: stage.startsWith("H") ? "전국연합 형식 17문항을 한 번에(1회 청취·시간 압박)" : "단계 종합 모의, 통과 판정 입력",
       situations: sit,
     });
+  }
+  for (const u of out) {
+    const k = LEGACY[u.key];
+    if (k) u.legacyKey = k;
   }
   return out;
 }
