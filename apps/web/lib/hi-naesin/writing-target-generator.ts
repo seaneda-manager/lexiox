@@ -3,7 +3,7 @@
 
 import Anthropic from '@anthropic-ai/sdk';
 import { jsonrepair } from 'jsonrepair';
-import { draftPenalty, toDraft, type WritingTargetDraft } from './writingTargets';
+import { coversSentence, draftPenalty, toChunkInfo, toDraft, type WritingChunk, type WritingTargetDraft } from './writingTargets';
 
 const MODEL = 'claude-sonnet-4-6';
 
@@ -33,6 +33,8 @@ For each item:
 - "reason": one Korean sentence: why it is likely to be tested.
 - "parts": split the sentence into 3-5 consecutive meaningful parts. Joined in order they must reproduce the sentence EXACTLY (no word added, dropped or changed). For each part give "options": exactly 3 Korean explanations of that part (its meaning in this sentence AND its grammatical role, 1 sentence each). The FIRST is correct. The other two are plausible mistakes students make (wrong modifier target, wrong antecedent, wrong structure, wrong word sense). LENGTH RULE: students must not be able to guess by length. Write the two wrong options with the same level of detail as the correct one; across the parts, the correct option should be the shortest about as often as the longest. Same style, and never mark which is correct inside the text.
 - "bank": split the same sentence into 6-10 consecutive word chunks (1-4 words each) in the correct order, for a reordering task. Joined in order they must reproduce the sentence EXACTLY.
+- "chunkKo": exactly one Korean rendering for EACH item of "bank", same order and same length as "bank". It is what a student sees to produce that English chunk, so make it a short natural Korean phrase (1-6 words) that makes sense on its own and does not just translate neighbouring chunks (e.g. "그 결과로", "자신의 일을 즐기는"). Do not number them.
+- "orderNote": 2-4 Korean sentences explaining WHY the bank chunks sit in this order: which chunk is the subject / verb / object / complement, which chunk modifies which (relative clause, participle, to-infinitive, prepositional phrase attach right after the word they modify), and where English order differs from the Korean order. Quote the English chunks you refer to. Do not just repeat the translation.
 - "inflections": every word in the sentence that is an inflected form, with its dictionary form, for a task where students must restore the correct form: verbs (tense, 3rd person -s, past/present participle, gerund, be forms -> "be", has/had -> "have"), plural nouns, comparatives/superlatives. "word" is copied exactly from the sentence; "base" is one word and different from "word".
 
 Passage:
@@ -44,7 +46,7 @@ Numbered sentences:
 ${list}
 
 Output ONLY JSON, no markdown:
-{"targets":[{"kind":"original","sentenceIndex":0,"translationKo":"...","tags":["..."],"reason":"...","parts":[{"en":"...","options":["정답","오답","오답"]}],"bank":["...","..."],"inflections":[{"word":"feels","base":"feel"}]},{"kind":"summary","sentence":"...","translationKo":"...","tags":["요약문"],"reason":"...","parts":[...],"bank":[...],"inflections":[...]}]}`;
+{"targets":[{"kind":"original","sentenceIndex":0,"translationKo":"...","tags":["..."],"reason":"...","parts":[{"en":"...","options":["정답","오답","오답"]}],"bank":["...","..."],"chunkKo":["...","..."],"orderNote":"...","inflections":[{"word":"feels","base":"feel"}]},{"kind":"summary","sentence":"...","translationKo":"...","tags":["요약문"],"reason":"...","parts":[...],"bank":[...],"chunkKo":[...],"orderNote":"...","inflections":[...]}]}`;
 }
 
 /** 품질 기준(원문 포함·원형 정보·보기 길이)을 채울 때까지 최대 3회 시도하고, 가장 나은 결과를 쓴다. */
@@ -80,4 +82,44 @@ export async function generateWritingTargets(
     }
   }
   return best;
+}
+
+/**
+ * 이미 만들어 둔 문장(원문/요약)에 5단계 연습용 청크 한글 뜻과 배열 설명을 채운다.
+ * 문장·청크 구분(bank)은 그대로 두고 한글 뜻과 설명만 AI 에게 받는다. 실패하면 null.
+ */
+export async function generateChunkInfo(
+  sentenceEn: string,
+  translationKo: string,
+  bank: string[],
+): Promise<{ chunks: WritingChunk[]; orderNote: string } | null> {
+  if (bank.length < 2 || !coversSentence(bank, sentenceEn)) return null;
+  const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY });
+  const prompt = `You are a veteran Korean high-school English teacher preparing a chunk-by-chunk sentence-building exercise.
+
+Sentence: ${sentenceEn}
+Korean translation: ${translationKo}
+Chunks (in the correct order, numbered from 0):
+${bank.map((b, i) => `[${i}] ${b}`).join('\n')}
+
+Produce:
+- "chunkKo": exactly ${bank.length} Korean renderings, one per chunk, same order. Each is what a student sees to produce that English chunk: a short natural Korean phrase (1-6 words) that makes sense on its own. Do not number them.
+- "orderNote": 2-4 Korean sentences explaining WHY the chunks sit in this order: which chunk is the subject / verb / object / complement, which chunk modifies which (relative clause, participle, to-infinitive, prepositional phrase attach right after the word they modify), and where English order differs from the Korean order. Quote the English chunks you refer to. Do not just repeat the translation.
+
+Output ONLY JSON: {"chunkKo":["..."],"orderNote":"..."}`;
+
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const msg = await client.messages.create({ model: MODEL, max_tokens: 1500, messages: [{ role: 'user', content: prompt }] });
+      const text = msg.content[0]?.type === 'text' ? msg.content[0].text : '';
+      const json = text.match(/\{[\s\S]*\}/)?.[0];
+      if (!json) continue;
+      const parsed = JSON.parse(jsonrepair(json)) as { chunkKo?: unknown; orderNote?: unknown };
+      const info = toChunkInfo(bank, parsed.chunkKo, parsed.orderNote);
+      if (info.chunks && info.orderNote) return { chunks: info.chunks, orderNote: info.orderNote };
+    } catch (e) {
+      console.error('[generateChunkInfo]', e);
+    }
+  }
+  return null;
 }

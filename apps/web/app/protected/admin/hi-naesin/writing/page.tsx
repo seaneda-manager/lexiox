@@ -5,7 +5,7 @@ import { getServiceSupabase } from '@/lib/supabase/service';
 import { passageGroup, passageSourceLabel, passageUnitLabel } from '@/lib/hi-naesin/passageLabel';
 import type { ExamPayload } from '@/lib/hi-naesin/examWriting';
 import type { WritingTargetPayload } from '@/lib/hi-naesin/writingTargets';
-import { deleteTargetAction, setPublishedAction } from './actions';
+import { deleteTargetAction, fillChunkInfoAction, setPublishedAction } from './actions';
 import SubmitButton from './SubmitButton';
 
 export const dynamic = 'force-dynamic';
@@ -54,6 +54,8 @@ export default async function WritingTargetsAdminPage({
     : { data: [] };
   const targets = (targetData ?? []) as TargetRow[];
   const drafts = targets.filter((t) => !t.is_published).map((t) => t.id);
+  // 5단계 연습(청크 한글 뜻 + 배열 설명)이 아직 없는 원문/요약 문장
+  const noChunks = targets.filter((t) => (t.kind === 'original' || t.kind === 'summary') && !t.payload.chunks).map((t) => t.id);
 
   return (
     <div className="mx-auto max-w-4xl space-y-5 p-6">
@@ -87,6 +89,13 @@ export default async function WritingTargetsAdminPage({
         <Link href="/admin/hi-naesin/generate" className="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white">
           범위 정해서 만들기
         </Link>
+        {noChunks.length > 0 && (
+          <form action={fillChunkInfoAction.bind(null, key, noChunks)}>
+            <SubmitButton className="rounded-lg border border-violet-600 px-4 py-2 text-sm font-semibold text-violet-700">
+              5단계용 청크 정보 채우기 ({noChunks.length}문장)
+            </SubmitButton>
+          </form>
+        )}
         {drafts.length > 0 && (
           <form action={setPublishedAction.bind(null, key, drafts, true)}>
             <SubmitButton className="rounded-lg border border-emerald-600 px-4 py-2 text-sm font-semibold text-emerald-700">
@@ -108,6 +117,11 @@ export default async function WritingTargetsAdminPage({
                   <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
                     <span className="rounded bg-sky-100 px-1.5 py-0.5 text-sky-700">{({ original: '원문 문장', summary: '요약 문장', rewrite: '시험형 · 바꿔 쓴 배열', cond: '시험형 · 조건 요약' } as Record<string, string>)[t.kind] ?? t.kind}</span>
                     {t.tags.map((tag) => <span key={tag} className="rounded bg-neutral-200 px-1.5 py-0.5">{tag}</span>)}
+                    {(t.kind === 'original' || t.kind === 'summary') && (
+                      <span className={t.payload.chunks ? 'rounded bg-violet-100 px-1.5 py-0.5 text-violet-700' : 'rounded bg-neutral-200 px-1.5 py-0.5 text-neutral-500'}>
+                        {t.payload.chunks ? '5단계' : '구방식(청크 정보 없음)'}
+                      </span>
+                    )}
                     <span className={t.is_published ? 'text-emerald-700' : 'text-amber-700'}>{t.is_published ? '공개' : '초안'}</span>
                   </div>
                   <p className="mt-2 text-sm text-neutral-900">{t.sentence_en}</p>
@@ -138,6 +152,14 @@ export default async function WritingTargetsAdminPage({
                         ))}
                       </div>
                     ))}
+                    {t.payload.chunks && (
+                      <div className="mt-2 rounded-lg border border-violet-100 bg-violet-50/50 p-2">
+                        <p className="font-semibold text-violet-800">청크 빌딩 (영어 → 학생에게 보이는 한글 뜻)</p>
+                        {t.payload.chunks.map((c, i) => <p key={i}>{i + 1}. {c.en} <span className="text-neutral-500">← {c.ko}</span></p>)}
+                        <p className="mt-1 font-semibold text-violet-800">배열 논리 설명 (학생에게 그대로 보임)</p>
+                        <p className="whitespace-pre-wrap">{t.payload.orderNote}</p>
+                      </div>
+                    )}
                     <p className="mt-2">하(어구): {t.payload.bank.join(' / ')}</p>
                     <p className="mt-1">상(원형으로 제시): {t.payload.inflections?.map((i) => `${i.word} → ${i.base}`).join(', ') || '없음 (다시 생성해야 상 선택 가능)'}</p>
                   </details>

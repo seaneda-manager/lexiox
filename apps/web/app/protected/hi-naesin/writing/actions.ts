@@ -112,6 +112,32 @@ export async function submitCompositionAction(targetId: string, text: string, le
   return { score, feedback, modelEn: target.sentence_en };
 }
 
+/** 5단계 흐름의 마지막: 힌트 없이 한글 해석만 보고 전체 문장 영작 (청크 정보가 있는 문장 전용) */
+export async function submitFreeCompositionAction(targetId: string, text: string) {
+  const answer = text.trim().slice(0, 1000);
+  if (!answer) return { error: '영어 문장을 써 주세요.' };
+  const ctx = await open(targetId);
+  if ('error' in ctx) return ctx;
+  const { target, attempt } = ctx;
+  if (isExamKind(target.kind) || !target.payload.chunks) return { error: '이 문장은 5단계 연습이 아닙니다.' };
+  if (!attempt?.translation) return { error: '해석을 먼저 제출해 주세요.' };
+  if (attempt.composition) return { error: '이미 제출했습니다. 새로고침해 주세요.' };
+
+  const exact = normalizeSentence(answer) === normalizeSentence(target.sentence_en);
+  const grade = exact
+    ? { scorePct: 100, feedbackText: '원문과 일치합니다.' }
+    : await gradeWriting(target.translation_ko, target.sentence_en, answer);
+  if (!grade) return { error: '채점에 실패했습니다. 다시 제출해 주세요.' };
+
+  // 난이도(하/중/상)는 제시어가 있는 영작용이므로 여기서는 기록하지 않는다.
+  const failed = await save(targetId, ctx.userId, {
+    composition: answer, composition_score: grade.scorePct, composition_feedback: grade.feedbackText,
+    composition_level: null, completed_at: new Date().toISOString(),
+  });
+  if (failed) return { error: failed };
+  return { score: grade.scorePct, feedback: grade.feedbackText, modelEn: target.sentence_en };
+}
+
 /** 시험형 서답: 빈칸별 답안 → 조건 검사 + 채점 */
 export async function submitExamWritingAction(targetId: string, answers: Record<string, string>) {
   const ctx = await open(targetId);
