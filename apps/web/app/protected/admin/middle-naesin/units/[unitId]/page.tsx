@@ -183,6 +183,18 @@ export default async function UnitDetailPage({
                         {(item.extra_data as { lesson?: { status?: string } }).lesson?.status === 'final' ? ' (확정됨)' : ' (초안)'}
                       </Link>
                     ) : null}
+                    {type === 'more_reading' && (
+                      <Link
+                        href={`/admin/middle-naesin/units/${unitId}/questions/${item.id}`}
+                        className="rounded-lg border border-violet-300 bg-violet-50 px-3 py-1 text-xs font-semibold text-violet-700 hover:bg-violet-100"
+                      >
+                        문제 출제
+                        {(() => {
+                          const qs = (item.extra_data as { readingQuestions?: { items?: unknown[]; status?: string } } | null)?.readingQuestions;
+                          return qs?.items?.length ? ` (${qs.items.length}${qs.status === 'final' ? ' · 확정' : ' · 초안'})` : '';
+                        })()}
+                      </Link>
+                    )}
                     <DeleteContentButton id={item.id} unitId={unitId} />
                   </div>
                 </div>

@@ -12,9 +12,10 @@ import VocabStage from '@/components/middle-naesin/drill/stages/VocabStage';
 import VocabTestStage from '@/components/middle-naesin/drill/stages/VocabTestStage';
 import VocabCramStage from '@/components/middle-naesin/drill/stages/VocabCramStage';
 import GrammarStage from '@/components/middle-naesin/drill/stages/GrammarStage';
+import ReadingQuestionsStage from '@/components/middle-naesin/drill/stages/ReadingQuestionsStage';
 
 type SectionId = 'vocab' | 'dialogue' | 'grammar' | 'main_text' | 'more_reading';
-type DrillId = 'translation' | 'composition' | 'grammar_analysis';
+type DrillId = 'translation' | 'composition' | 'grammar_analysis' | 'questions';
 type VocabDrillId = 'check' | 'test' | 'cram';
 
 const SECTION_LABEL: Record<SectionId, string> = {
@@ -218,7 +219,15 @@ export default function MiddleNaesinDrillSections({
   const chosenPart = textSection.parts.find((p) => p.contentId === part);
   const activeSentences = chosenPart ? chosenPart.sentences : textSection.sentences;
   const activeTitle = chosenPart ? chosenPart.title : textSection.contentTitle;
+  const activeQuestions = chosenPart ? chosenPart.questions : textSection.questions;
   const partQuery = part && textSection.parts.length > 1 ? `&part=${part}` : '';
+  // 문제 출제 기능은 More Reading 에만 있다. 문제가 있을 때만 '문제' 드릴을 보여 준다.
+  const drillChoices = [
+    ...TEXT_SECTION_DRILLS,
+    ...(activeSection === 'more_reading' && activeQuestions.length > 0
+      ? [{ id: 'questions' as DrillId, label: `문제 (${activeQuestions.length})` }]
+      : []),
+  ];
 
   if (!activeDrill) {
     return (
@@ -229,7 +238,7 @@ export default function MiddleNaesinDrillSections({
           {activeTitle ? ` · ${activeTitle}` : ''} — 드릴을 선택하세요
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          {TEXT_SECTION_DRILLS.map((d) => (
+          {drillChoices.map((d) => (
             <Link
               key={d.id}
               href={`${baseHref()}?section=${activeSection}${partQuery}&drill=${d.id}`}
@@ -255,6 +264,7 @@ export default function MiddleNaesinDrillSections({
         </Link>
       </div>
 
+      {activeDrill === 'questions' && <ReadingQuestionsStage questions={activeQuestions} />}
       {activeDrill === 'translation' && <TranslationStage sentences={activeSentences} unitId={unitId} />}
       {activeDrill === 'composition' && <CompositionStage sentences={activeSentences} unitId={unitId} />}
       {activeDrill === 'grammar_analysis' && <GrammarAnalysisPanel sentences={activeSentences} />}

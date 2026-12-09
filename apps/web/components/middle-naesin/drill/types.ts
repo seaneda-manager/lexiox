@@ -7,6 +7,7 @@ import type {
 } from '@/models/middle-naesin/drill';
 import type { MiddleNaesinContent } from '@/models/middle-naesin';
 import { parseGrammarLesson, type GrammarLesson } from '@/models/middle-naesin/grammar-lesson';
+import { readQuestionSet, type ReadingQuestion } from '@/lib/middle-naesin/readingQuestions';
 
 // ── Sentence parser ──────────────────────────────────────────────
 
@@ -321,12 +322,15 @@ export type MiddleNaesinDrillPart = {
   contentId: string;
   title: string;
   sentences: MiddleDrillSentence[];
+  // More Reading 문제(5지선다/서술형). 학생에게는 확정된 것만 담긴다.
+  questions: ReadingQuestion[];
 };
 
 export type MiddleNaesinDrillSection = {
   contentIds: string[];
   contentTitle: string | null;
   sentences: MiddleDrillSentence[];
+  questions: ReadingQuestion[];
   // 콘텐츠(No. 1, No. 2 …)별로 나뉜 묶음. 2개 이상이면 학생이 하나를 골라 드릴한다.
   parts: MiddleNaesinDrillPart[];
 };
@@ -396,10 +400,12 @@ function buildSectionForType(
         grammarAnswers: ann.grammarAnswers,
       });
     });
+    const qSet = contentType === 'more_reading' ? readQuestionSet(item.extra_data) : null;
     parts.push({
       contentId: item.id,
       title: item.title?.trim() || `${parts.length + 1}`,
       sentences: sentences.slice(partStart),
+      questions: qSet && (includeDrafts || qSet.status === 'final') ? qSet.items : [],
     });
   }
 
@@ -407,6 +413,7 @@ function buildSectionForType(
     contentIds: items.map((c) => c.id),
     contentTitle: items.length === 1 ? items[0].title : null,
     sentences,
+    questions: parts.flatMap((p) => p.questions),
     parts,
   };
 }
