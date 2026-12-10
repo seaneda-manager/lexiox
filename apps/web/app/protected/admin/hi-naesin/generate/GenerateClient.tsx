@@ -7,6 +7,7 @@ import AssignPanel, { type Student } from './AssignPanel';
 import RangePicker, { chip } from './RangePicker';
 import PublishPanel from './PublishPanel';
 import ReviewPublishPanel from './ReviewPublishPanel';
+import IdiomPanel from './IdiomPanel';
 import { generateDrillAction, generateVariantsAction, type JobResult } from './actions';
 import { DRILL_KINDS, type DrillKey } from './kinds';
 
@@ -107,6 +108,8 @@ export default function GenerateClient({
           </ul>
         )}
       </div>
+
+      <IdiomPanel passages={selected.map((p) => ({ id: p.id, title: p.title }))} busy={running} />
 
       <AssignPanel students={students} passageIds={selected.map((p) => p.id)} />
 

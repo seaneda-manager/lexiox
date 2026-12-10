@@ -167,18 +167,24 @@ async function generateCore(
   type: AiVariantType,
   passage: string,
   position: number,
+  fixedTarget?: string,
 ): Promise<CoreResult | null> {
   const spec = SPECS[type];
+  // 선생님이 고른 표현으로 출제: 대상은 정해져 있고 건너뛰지 않는다
+  const instruction = fixedTarget && type === 'idiom_meaning'
+    ? `The underlined expression is FIXED by the teacher: "${fixedTarget}". Use it as "target" exactly as given (it is copied from the passage).
+Give 5 English choices describing what the expression means IN THIS CONTEXT. The FIRST choice must be the correct one; the other four must be plausible but wrong (literal readings, partial or opposite meanings, or ideas from elsewhere in the passage). Same length and style; the correct choice must NOT be noticeably longer or more detailed than the others. Do not output skip.`
+    : spec.instruction(position);
   const prompt = `You are a legendary Korean 내신/수능 English instructor with 20 years of experience, famous for predicting exactly which question types a school will pull from a given passage. You judge with seasoned instinct (촉): what a real teacher writing a 변형문제 would reach for in THIS passage, and what they would never bother with.
 Now write ONE "${spec.label}" question from the passage below — but only if a veteran like you would honestly put it on a real exam from this passage.
 
-${spec.instruction(position)}
+${instruction}
 
 Rules:
 - Work only from the passage. Never invent facts.
 - Copy every "target" EXACTLY (same spelling/punctuation) from the passage.
 - Judge like that veteran: not every passage suits every question type. If this type would NOT naturally be chosen for this passage (e.g. no real idiom/figurative language, no mood change, too few suitable items), do not force it: output only {"skip":true,"reason":"짧은 한국어 이유"}.
-- Explanation must be in Korean, 1-3 sentences.
+- Explanation must be in Korean, 1-3 sentences, written for STUDENTS: explain the answer from the passage. Never comment on the question itself (whether the type fits, how exam-worthy it is).
 - "reasonOptions": 4 Korean options answering "왜 이것이 정답인가?". The FIRST is the correct reason (concrete, tied to the passage or the grammar/meaning rule); the other three are plausible but wrong reasons.
 - "choiceNotes": 5 short Korean notes, one per choice in the order you listed them (for underlined-mark questions: one per mark ①–⑤). Each says why that choice is the answer or why it is not.
 
@@ -192,6 +198,7 @@ ${spec.shape}`;
 
   const raw = await askJson(client, prompt);
   if (!raw) return null;
+  if (fixedTarget) { raw.target = fixedTarget; delete raw.skip; }
   if (raw.skip === true) {
     return { skip: typeof raw.reason === 'string' ? raw.reason : '지문에 어울리지 않는 유형' };
   }
@@ -289,8 +296,9 @@ async function generateOne(
   type: AiVariantType,
   passage: string,
   position: number,
+  fixedTarget?: string,
 ): Promise<GeneratedVariant | { skip: string } | null> {
-  const core = await generateCore(client, type, passage, position);
+  const core = await generateCore(client, type, passage, position, fixedTarget);
   if (!core) return null;
   if ('skip' in core) return core;
   const { variant, raw } = core;
@@ -351,6 +359,26 @@ export async function generateVariantQuestions(
     else generated.push(g);
   });
   return { generated, failed, skipped };
+}
+
+/**
+ * 밑줄 의미 문제를 선생님이 고른 표현으로 만든다. target 은 지문에 그대로 있어야 한다.
+ * 실패하면 null.
+ */
+export async function generateIdiomMeaningFor(rawPassage: string, target: string, position: number): Promise<GeneratedVariant | null> {
+  const passage = passageForQuestions(rawPassage);
+  const t = target.trim();
+  if (!t) return null;
+  const client = getClient();
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const g = await generateOne(client, 'idiom_meaning', passage, position, t);
+      if (g && !('skip' in g)) return g;
+    } catch (e) {
+      console.error('[variant-generator] idiom fixed', e);
+    }
+  }
+  return null;
 }
 
 /** 지문 특징에 맞는 출제 유형 추천 (이유 포함) */
