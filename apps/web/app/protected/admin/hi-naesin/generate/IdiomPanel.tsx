@@ -76,7 +76,7 @@ export default function IdiomPanel({ passages, busy }: { passages: Array<{ id: s
     <fieldset disabled={busy} className="space-y-3 rounded-xl border border-sky-200 bg-white p-4">
       <h2 className="font-semibold">밑줄 의미 표현 골라 만들기</h2>
       <p className="text-xs text-neutral-500">
-        선택한 지문 {passages.length}개에서 &quot;밑줄 친 부분이 의미하는 바&quot; 문제로 낼 만한 표현(비유·역설·격언·함축)을 뽑습니다.
+        선택한 지문 {passages.length}개에서 &quot;밑줄 친 부분이 의미하는 바&quot; 문제로 낼 만한 관용적·비유적 표현(관용·비유·역설·격언)이 쓰인 문장을 뽑습니다.
         고른 표현으로 문제를 만들면 비공개 초안으로 저장되고, 아래 6번(감수 후 공개)이나 모의고사에서 쓸 수 있습니다.
       </p>
       <div className="flex flex-wrap items-center gap-3">
@@ -114,6 +114,7 @@ export default function IdiomPanel({ passages, busy }: { passages: Array<{ id: s
                       <div className="min-w-0 flex-1">
                         <p>
                           <span className="font-semibold underline decoration-sky-400 underline-offset-2">{c.text}</span>
+                          {c.kind && <span className="ml-2 rounded-full bg-sky-50 px-1.5 text-xs text-sky-700">{c.kind}{c.expression && c.expression !== c.text ? ` · ${c.expression}` : ''}</span>}
                           <span className="ml-2 text-xs text-amber-600">{'★'.repeat(c.score)}</span>
                           {dup && <span className="ml-2 text-xs text-neutral-400">(이미 문제 있음)</span>}
                           {state === 'busy' && <span className="ml-2 text-xs text-sky-700">만드는 중…</span>}
