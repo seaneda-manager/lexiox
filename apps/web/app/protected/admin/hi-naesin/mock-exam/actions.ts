@@ -183,22 +183,19 @@ export async function fillSlotAction(
       }
       case 'writing': {
         const want = spec.writing!;
-        for (let attempt = 0; attempt < 2; attempt++) {
-          const drafts = await generateExamWriting(text);
-          if (drafts.length === 0) continue;
-          const { data: inserted, error } = await db.from('hi_naesin_writing_targets').insert(
-            drafts.map((d, i) => ({
-              passage_id: slot.passageId, kind: d.kind, order_index: 10 + i, sentence_en: d.sentenceEn,
-              translation_ko: d.translationKo, tags: ['시험형'], reason: d.reason,
-              payload: { parts: [], bank: [], exam: d.exam },
-            })),
-          ).select('id, kind, sentence_en, translation_ko, reason, payload');
-          if (error) return { error: error.message };
-          const match = ((inserted ?? []) as WritingRow[]).find((r) => r.kind === want.kind && (want.kind === 'rewrite' || blankCount(r) === want.blanks));
-          const item = match && itemFromWriting(match, slot);
-          if (item) return { item, made: true };
+        // 필요한 종류(조건영작은 빈칸 수까지)만 만들고, 쓰는 것 하나만 풀에 저장한다
+        const [draft] = await generateExamWriting(text, { kind: want.kind, blanks: want.kind === 'cond' ? want.blanks : undefined });
+        if (!draft) {
+          return { error: `${spec.label}: 검증을 통과한 문항이 만들어지지 않았습니다. 다시 시도하거나 다른 지문을 골라 보세요.` };
         }
-        return { error: want.blanks === 2 ? '(A)(B) 두 칸짜리 요약 영작이 만들어지지 않았습니다. 다시 시도해 보세요.' : '서술형 생성 실패' };
+        const { data: inserted, error } = await db.from('hi_naesin_writing_targets').insert({
+          passage_id: slot.passageId, kind: draft.kind, order_index: 10, sentence_en: draft.sentenceEn,
+          translation_ko: draft.translationKo, tags: ['시험형'], reason: draft.reason,
+          payload: { parts: [], bank: [], exam: draft.exam },
+        }).select('id, kind, sentence_en, translation_ko, reason, payload').single();
+        if (error || !inserted) return { error: error?.message ?? '저장 실패' };
+        const item = itemFromWriting(inserted as WritingRow, slot);
+        return item ? { item, made: true } : { error: '생성한 서술형을 시험 형식으로 바꾸지 못했습니다.' };
       }
     }
   } catch (e) {

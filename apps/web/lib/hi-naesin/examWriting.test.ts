@@ -52,6 +52,9 @@ describe('toExamDraft', () => {
     const d = toExamDraft({ ...cond, frame: 'It {A}.', blanks: [{ answer: 'could have been a risk to the fund', given: ['risk', 'funding', 'danger'].slice(0, 2).concat('been') }] }, P, [])!;
     expect(d.exam.blanks[0].given.length).toBeGreaterThan(3);
   });
+  it('cond: 한글 요약문은 버린다', () => {
+    expect(toExamDraft({ ...cond, frame: '이 방법은 {A}, 그리고 {B}.' }, P, [])).toBeNull();
+  });
   it('학생용 데이터에는 정답이 없다', () => {
     const d = toExamDraft(cond, P, [])!;
     expect(JSON.stringify(publicBlanks('cond', d.exam, 's'))).not.toContain('worsen');

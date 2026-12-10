@@ -107,6 +107,7 @@ export function toExamDraft(raw: RawExam, passage: string, sentences: string[]):
 
   const frame = str(raw.frame);
   if (rawBlanks.length < 1 || rawBlanks.length > 2) return null;
+  if (/[가-힣]/.test(frame)) return null; // 요약문은 영어여야 한다
   const blanks: ExamBlank[] = [];
   for (const [i, b] of rawBlanks.entries()) {
     const label = i === 0 ? 'A' : 'B';
