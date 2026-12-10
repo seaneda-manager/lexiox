@@ -28,6 +28,8 @@ import {
 import { buildInsertion } from '@/lib/hi-naesin/mockExam/made';
 import { generateFirstLetter, generateTitle } from '@/lib/hi-naesin/mockExam/generators';
 import { requireStaff } from '@/lib/hi-naesin/mockExam/staff';
+import { reviewMockItem } from '@/lib/hi-naesin/mockExam/review';
+import { reviewHash, type ItemReview } from '@/lib/hi-naesin/mockExam/reviewCore';
 
 const VARIANT_SELECT = 'id, question_type, payload, explanation, is_published, hi_naesin_variant_choices(order_index, text, is_correct)';
 
@@ -222,6 +224,38 @@ async function saveVariant(passageId: string, g: GeneratedVariant): Promise<stri
     return null;
   }
   return q.id as string;
+}
+
+// ── 감수 ──────────────────────────────────────────────
+/**
+ * 문항 하나를 감수한다. 풀 문항(수정 안 한 것)은 결과를 payload.review 에 남기고,
+ * 내용이 같으면 다음에 다시 감수하지 않는다.
+ */
+export async function reviewItemAction(item: MockItem, force = false): Promise<{ review?: ItemReview; cached?: boolean; error?: string }> {
+  await requireStaff();
+  const db = getServiceSupabase();
+  const hash = reviewHash(item);
+  const table = !item.edited && item.source.id
+    ? item.source.table === 'variant' ? 'hi_naesin_variant_questions' : item.source.table === 'writing' ? 'hi_naesin_writing_targets' : null
+    : null;
+
+  let payload: Record<string, unknown> | null = null;
+  if (table) {
+    const { data } = await db.from(table).select('payload').eq('id', item.source.id!).maybeSingle();
+    payload = (data?.payload as Record<string, unknown> | null) ?? {};
+    const cached = payload.review as ItemReview | undefined;
+    if (!force && cached?.hash === hash) return { review: cached, cached: true };
+  }
+
+  const { data: passage } = await db.from('hi_naesin_passages').select('passage_text').eq('id', item.passageId).maybeSingle();
+  const original = passageForQuestions((passage?.passage_text as string | undefined) ?? '') || item.body;
+  const review = await reviewMockItem(item, original);
+  if (!review) return { error: '감수 응답을 받지 못했습니다. 다시 시도해 보세요.' };
+
+  if (table && payload) {
+    await db.from(table).update({ payload: { ...payload, review } }).eq('id', item.source.id!);
+  }
+  return { review };
 }
 
 // ── 3. 저장 ──────────────────────────────────────────────

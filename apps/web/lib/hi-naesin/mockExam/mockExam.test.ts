@@ -3,6 +3,7 @@ import { BUILTIN_FORMATS, checkFormat, expandSlots, formatTotals, parseRows } fr
 import { planBlueprint, type PlanPassage } from './blueprint';
 import { answerDistribution, balanceAnswers, itemFromVariant, itemFromWriting, toExamQuestion, type MockItem } from './items';
 import { applyFirstLetter, buildInsertion } from './made';
+import { applyFix, parseReview, plainMarks, reviewHash } from './reviewCore';
 
 const sinsong = BUILTIN_FORMATS[0];
 
@@ -168,5 +169,40 @@ describe('root clue', () => {
     const { hasRootClue } = await import('./made');
     expect(hasRootClue('belief went up as a function of r____. repeated statements', 'repetition')).toBe(true);
     expect(hasRootClue('belief went up as a function of r____.', 'repetition')).toBe(false);
+  });
+});
+
+describe('감수 (reviewCore)', () => {
+  const mc: MockItem = {
+    number: 5, label: '5', kind: 'title', points: 3, passageId: 'p', source: { table: 'variant', id: 'v1' },
+    stem: '제목?', body: 'Text ⟦2|here⟧ and ⟦0|there⟧.', options: ['a', 'b', 'c', 'd', 'e'].map((text) => ({ text })),
+    correct: 1, movable: true, explanation: 'x',
+  };
+  it('보기 순서가 바뀌어도 해시가 같다', () => {
+    const swapped = { ...mc, options: ['b', 'a', 'c', 'd', 'e'].map((text) => ({ text })), correct: 0 };
+    expect(reviewHash(swapped)).toBe(reviewHash(mc));
+    expect(reviewHash({ ...mc, correct: 2 })).not.toBe(reviewHash(mc));
+  });
+  it('밑줄 표기', () => { expect(plainMarks(mc.body)).toBe('Text ②[here] and [there].'); });
+  it('수정안은 텍스트로 기억해 섞인 순서에도 적용된다', () => {
+    const r = parseReview({ verdict: 'bad', issues: [{ level: 'bad', text: '복수정답' }], fix: { options: ['a', 'b2', 'c', 'd', 'e'], correct: 2 } }, mc, 'h')!;
+    expect(r.fix).toEqual({ optionEdits: [{ old: 'b', new: 'b2' }], correctText: 'b2' });
+    const swapped = { ...mc, options: ['b', 'a', 'c', 'd', 'e'].map((text) => ({ text })), correct: 0 };
+    const out = applyFix(swapped, r.fix!)!;
+    expect(out.options!.map((o) => o.text)).toEqual(['b2', 'a', 'c', 'd', 'e']);
+    expect(out.correct).toBe(0);
+    expect(out.edited).toBe(true);
+  });
+  it('문제 없으면 ok, 위치 고정 문항은 번호로 정답만 바꾼다', () => {
+    expect(parseReview({ verdict: 'warn', issues: [], fix: null }, mc, 'h')!.verdict).toBe('ok');
+    const fixedPos = { ...mc, movable: false, options: ['', '', '', '', ''].map((text) => ({ text })) };
+    const r = parseReview({ verdict: 'bad', issues: [{ level: 'bad', text: 'x' }], fix: { options: ['1', '2', '3', '4', '5'], correct: 4 } }, fixedPos, 'h')!;
+    expect(r.fix).toEqual({ correctIndex: 3 });
+    expect(applyFix(fixedPos, r.fix!)!.correct).toBe(3);
+  });
+  it('요약 조건영작은 요약문을 바꾼다', () => {
+    const w: MockItem = { ...mc, kind: 'cond1', options: null, correct: null, movable: false, body: 'ctx\n\n[요약문]\nOld (A) ____ doubt.', answerText: 'ans' };
+    const r = parseReview({ verdict: 'warn', issues: [{ level: 'warn', text: '중복' }], fix: { summary: 'New (A) ____.' } }, w, 'h')!;
+    expect(applyFix(w, r.fix!)!.body).toBe('ctx\n\n[요약문]\nNew (A) ____.');
   });
 });

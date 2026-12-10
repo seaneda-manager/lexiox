@@ -30,6 +30,8 @@ export type MockItem = {
   movable: boolean;
   answerText?: string;          // 서답형 모범 답
   explanation: string;
+  /** 감수 수정안을 적용해 풀 문항과 내용이 달라졌는가 */
+  edited?: boolean;
 };
 
 // ── 변형문제 → MockItem ───────────────────────────────────
