@@ -13,6 +13,7 @@ export type ExamQuestion = {
   options?: string[];
   answer: string;
   explanation: string;
+  points?: number;         // 배점 (내신 모의고사 출제에서만)
 };
 
 export async function generateExamQuestions(

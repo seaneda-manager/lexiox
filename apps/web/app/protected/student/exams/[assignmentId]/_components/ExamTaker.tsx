@@ -3,6 +3,7 @@
 import { useState, useTransition } from 'react';
 import { saveExamAnswers, submitExam } from '../_actions/submit';
 import type { ExamSolution, StudentExamQuestion } from '@/lib/exams/studentExams';
+import ExamPassage from '@/components/exams/ExamPassage';
 
 type Props = {
   assignmentId: string;
@@ -125,10 +126,11 @@ export default function ExamTaker({ assignmentId, questions, solutions: initialS
             <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${typeColor[q.type] ?? 'bg-neutral-100 text-neutral-600'}`}>
               {q.type}
             </span>
-            <div className="rounded-lg bg-neutral-50 border border-neutral-200 p-4 text-sm leading-relaxed whitespace-pre-wrap text-neutral-800">
-              {q.passageOverride ?? q.passageText}
-            </div>
-            <p className="text-sm font-medium text-neutral-700">{q.question}</p>
+            <ExamPassage
+              text={q.passageOverride ?? q.passageText}
+              className="rounded-lg bg-neutral-50 border border-neutral-200 p-4 text-sm leading-relaxed whitespace-pre-wrap text-neutral-800"
+            />
+            <p className="text-sm font-medium text-neutral-700 whitespace-pre-wrap">{q.question}</p>
 
             {/* 객관식 */}
             {isObjective && q.options && q.options.length > 0 && (

@@ -53,6 +53,7 @@ export function toStudentQuestions(questions: ExamQuestion[]): StudentExamQuesti
     passageOverride: q.passageOverride,
     passageText: q.passageText,
     options: q.options,
+    points: q.points,
   }));
 }
 
