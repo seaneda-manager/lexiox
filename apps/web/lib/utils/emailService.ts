@@ -1,7 +1,9 @@
 import { Resend } from 'resend';
 import type { EmailNotificationType } from '@/lib/types/email';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+// 빌드 중(페이지 데이터 수집)에는 키가 없을 수 있다(미리보기 환경). 실제로 보낼 때 만든다.
+let client: Resend | null = null;
+const getResend = () => (client ??= new Resend(process.env.RESEND_API_KEY));
 
 const SENDER_EMAIL = 'notifications@toefl-platform.com';
 const APP_URL = process.env.NEXT_PUBLIC_SUPABASE_SITE_URL || 'https://app.toefl.com';
@@ -317,7 +319,7 @@ export async function sendEmailNotification(
     for (const recipient of emails) {
       const template = getEmailTemplate(type, recipient.name, data);
 
-      const result = await resend.emails.send({
+      const result = await getResend().emails.send({
         from: `TOEFL Platform <${SENDER_EMAIL}>`,
         to: recipient.email,
         subject: template.subject,
