@@ -6,6 +6,7 @@ import type { AiVariantType } from '@/lib/hi-naesin/variant-generator';
 import AssignPanel, { type Student } from './AssignPanel';
 import RangePicker, { chip } from './RangePicker';
 import PublishPanel from './PublishPanel';
+import ReviewPublishPanel from './ReviewPublishPanel';
 import { generateDrillAction, generateVariantsAction, type JobResult } from './actions';
 import { DRILL_KINDS, type DrillKey } from './kinds';
 
@@ -110,6 +111,8 @@ export default function GenerateClient({
       <AssignPanel students={students} passageIds={selected.map((p) => p.id)} />
 
       <PublishPanel passageIds={selected.map((p) => p.id)} busy={running} />
+
+      <ReviewPublishPanel passages={selected.map((p) => ({ id: p.id, title: p.title }))} busy={running} />
     </div>
   );
 }
