@@ -9,7 +9,10 @@
     "build": "tsc",
     "start": "electron .",
     "pack": "electron-builder --dir",
-    "dist": "electron-builder"
+    "dist": "electron-builder",
+    "release": "npm run build && electron-builder --publish=never",
+    "release:draft": "npm run build && electron-builder --publish=draft",
+    "release:always": "npm run build && electron-builder --publish=always"
   },
   "dependencies": {
     "axios": "^1.6.0"
@@ -24,14 +27,33 @@
   "build": {
     "appId": "com.lexiox.kiosk.windows",
     "productName": "LEXiOX Kiosk",
+    "artifactName": "${productName}-${version}-${arch}.${ext}",
     "files": [
       "dist/**/*",
       "public/**/*",
-      "package.json"
+      "package.json",
+      "node_modules/**/*"
     ],
+    "directories": {
+      "buildResources": "assets/images"
+    },
     "win": {
       "target": ["nsis", "portable"],
-      "certificateFile": null
+      "certificateFile": null,
+      "icon": "assets/images/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LEXiOX Kiosk",
+      "installerIcon": "assets/images/installer-icon.ico",
+      "uninstallerIcon": "assets/images/uninstaller-icon.ico",
+      "installerHeaderIcon": "assets/images/installer-header.ico"
+    },
+    "portable": {
+      "artifactName": "${productName}-portable-${version}.${ext}"
     }
   }
 }
