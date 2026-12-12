@@ -31,6 +31,7 @@ import {
   Library,
   List,
   Mic,
+  Monitor,
   PenLine,
   PlayCircle,
   RotateCcw,
@@ -188,6 +189,7 @@ function allItems(role: StaffRole): StaffNavItem[] {
     { section: S.hq, href: "/admin/franchise", label: "프랜차이즈 허브", icon: Building2, perm: "franchise.hq" },
 
     // ── 시스템 (Super) ──
+    { section: S.system, href: "/admin/kiosk-settings", label: "Kiosk 설정", icon: Monitor, perm: "system.admin" },
     { section: S.system, href: "/admin/perks", label: "Perk 관리", icon: Gift, perm: "system.admin" },
     { section: S.system, href: "/admin/users", label: "사용자/권한", icon: ShieldCheck, perm: "system.admin" },
     { section: S.system, href: "/admin/login-history", label: "로그인 기록", icon: History, perm: "system.admin" },
