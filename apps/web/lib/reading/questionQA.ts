@@ -1,17 +1,18 @@
-/**
- * 새로 생성한 Reading 문항의 자동 검증 + 정답 근거 문장 초안.
+﻿/**
+ * ?덈줈 ?앹꽦??Reading 臾명빆???먮룞 寃利?+ ?뺣떟 洹쇨굅 臾몄옣 珥덉븞.
  *
- * 1) 정답이 가려진 상태에서 AI가 문제를 "다시 푼다"(블라인드 풀이).
- * 2) 정답 키와 같으면 verified, 다르면 한 번 더 풀어 본 뒤에도 다르면 "정답 의심(key_mismatch)".
- * 3) 검증 통과 문항에만 근거 문장(지문 원문 인용)을 draft로 붙인다.
- *    (정답이 의심되는 문항의 근거는 잘못된 보기를 뒷받침하므로 붙이지 않고 solverEvidence로만 보관)
- * 4) 모든 결과는 문항의 meta.qa 에 남겨 선생님 검수 화면에서 불일치 문항을 먼저 볼 수 있게 한다.
+ * 1) ?뺣떟??媛?ㅼ쭊 ?곹깭?먯꽌 AI媛 臾몄젣瑜?"?ㅼ떆 ?쇰떎"(釉붾씪?몃뱶 ???.
+ * 2) ?뺣떟 ?ㅼ? 媛숈쑝硫?verified, ?ㅻⅤ硫???踰??????蹂??ㅼ뿉???ㅻⅤ硫?"?뺣떟 ?섏떖(key_mismatch)".
+ * 3) 寃利??듦낵 臾명빆?먮쭔 洹쇨굅 臾몄옣(吏臾??먮Ц ?몄슜)??draft濡?遺숈씤??
+ *    (?뺣떟???섏떖?섎뒗 臾명빆??洹쇨굅???섎せ??蹂닿린瑜??룸컺移⑦븯誘濡?遺숈씠吏 ?딄퀬 solverEvidence濡쒕쭔 蹂닿?)
+ * 4) 紐⑤뱺 寃곌낵??臾명빆??meta.qa ???④꺼 ?좎깮??寃???붾㈃?먯꽌 遺덉씪移?臾명빆??癒쇱? 蹂????덇쾶 ?쒕떎.
  *
- * 생성 실패로 이어지지 않도록 호출부에서 try/catch로 감싼다. 이 모듈은 payload를 직접 수정(mutate)한다.
+ * ?앹꽦 ?ㅽ뙣濡??댁뼱吏吏 ?딅룄濡??몄텧遺?먯꽌 try/catch濡?媛먯떬?? ??紐⑤뱢? payload瑜?吏곸젒 ?섏젙(mutate)?쒕떎.
  */
 import type Anthropic from "@anthropic-ai/sdk";
 import { htmlToPlain, quoteExistsInPassage } from "@/lib/reading/evidence";
 import type { REvidence } from "@/models/reading/types";
+import { getPremiumModel } from "@/lib/ai/models";
 
 type QRef = { q: any; passagePlain: string };
 
@@ -58,12 +59,7 @@ function parseJson(text: string): any | null {
 async function solveBlind(client: Anthropic, ref: QRef): Promise<{ idx: number; quotes: string[] } | null> {
   const { q, passagePlain } = ref;
   const choices = (q.choices ?? []) as any[];
-  const prompt = `You are taking a TOEFL reading test. Answer using ONLY the passage.
-
-PASSAGE:
-${passagePlain}
-
-QUESTION: ${q.stem}
+  const questionsText = `QUESTION: ${q.stem}
 
 CHOICES:
 ${choices.map((c, i) => `${String.fromCharCode(65 + i)}. ${c.text}`).join("\n")}
@@ -72,9 +68,24 @@ Reply with JSON only:
 {"answer":"A|B|C|D","evidence":[{"quote":"<1-2 sentences copied EXACTLY, word for word, from the passage that prove your answer>"}]}`;
 
   const msg = await client.messages.create({
-    model: "claude-sonnet-4-6",
+    model: getPremiumModel(),
     max_tokens: 500,
-    messages: [{ role: "user", content: prompt }],
+    messages: [
+      {
+        role: "user",
+        content: [
+          {
+            type: "text" as const,
+            text: `You are taking a TOEFL reading test. Answer using ONLY the passage.\n\nPASSAGE:\n${passagePlain}`,
+            cache_control: { type: "ephemeral" as const },
+          },
+          {
+            type: "text" as const,
+            text: questionsText,
+          },
+        ],
+      },
+    ],
   });
   const text = msg.content[0]?.type === "text" ? msg.content[0].text : "";
   const parsed = parseJson(text);
@@ -97,7 +108,7 @@ async function runPool<T>(items: T[], limit: number, fn: (x: T) => Promise<void>
   );
 }
 
-/** payload(모듈 1/2 어느 형태든) 안의 지문형 문항을 검증하고 근거 초안을 붙인다. */
+/** payload(紐⑤뱢 1/2 ?대뒓 ?뺥깭?? ?덉쓽 吏臾명삎 臾명빆??寃利앺븯怨?洹쇨굅 珥덉븞??遺숈씤?? */
 export async function verifyQuestionsAndAttachEvidence(payload: unknown, client: Anthropic): Promise<QAStats> {
   const refs: QRef[] = [];
   collect(payload, refs);
@@ -115,7 +126,7 @@ export async function verifyQuestionsAndAttachEvidence(payload: unknown, client:
       let attempts = 1;
       let res = await solveBlind(client, ref);
       if (res && res.idx !== keyIdx) {
-        attempts = 2; // 오탐 줄이기: 한 번 더 독립적으로 풀어 본다
+        attempts = 2; // ?ㅽ깘 以꾩씠湲? ??踰????낅┰?곸쑝濡????蹂몃떎
         const second = await solveBlind(client, ref);
         if (second && second.idx === keyIdx) res = second;
       }
@@ -139,7 +150,7 @@ export async function verifyQuestionsAndAttachEvidence(payload: unknown, client:
         }
       } else {
         stats.mismatched++;
-        q.meta.qa.solverEvidence = res.quotes; // 참고용(학생에게 노출 안 됨)
+        q.meta.qa.solverEvidence = res.quotes; // 李멸퀬???숈깮?먭쾶 ?몄텧 ????
       }
     } catch {
       stats.errors++;
@@ -147,3 +158,5 @@ export async function verifyQuestionsAndAttachEvidence(payload: unknown, client:
   });
   return stats;
 }
+
+

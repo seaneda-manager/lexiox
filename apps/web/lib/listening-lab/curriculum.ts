@@ -174,6 +174,9 @@ const BASE: Record<Stage, BaseDef[]> = {
 const LEGACY: Record<string, string> = {
   "M2-S07": "M-A3-02", // 고쳐 말하기(but·actually) — T05·T06·T07 공통 함정
   "M2-B01": "M2-B01",
+  "M2-B02": "M2-B02",
+  "M2-B03": "M2-B03",
+  "M2-B04": "M2-B04",
   "M2-B05": "M2-B05",
   "M2-S06": "M2-S06",
 };

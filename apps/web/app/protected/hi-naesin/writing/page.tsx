@@ -38,7 +38,7 @@ export default async function WritingPracticePage({
   const attempts = new Map(((attemptData ?? []) as AttemptRecord[]).map((a) => [a.target_id, a]));
   const statusOf = (id: string) => {
     const target = targets.find((x) => x.id === id)!;
-    return targetStatus(attempts.get(id), target.payload.parts);
+    return targetStatus(attempts.get(id), target.payload.parts, !!target.payload.chunks);
   };
 
   const current = targets.find((x) => x.id === t);
@@ -86,6 +86,10 @@ export default async function WritingPracticePage({
         options: p.options,
         result: answers[i] === null ? null : { chosen: answers[i] as number, correct: p.correct },
       })),
+      // 5단계 흐름(청크 정보가 있는 문장). 청크 한글 뜻은 해석을 제출한 뒤에만 내려보낸다.
+      chunks: current.payload.chunks && a?.translation ? current.payload.chunks : null,
+      orderNote: current.payload.chunks && a?.translation ? (current.payload.orderNote ?? '') : null,
+      chunkFlow: !!current.payload.chunks,
       promptKo: a?.translation ? current.translation_ko : '',
       banks: LEVELS.map((level) => ({ level, words: levelBank(current.payload, current.sentence_en, level, current.id) })),
       passedLevel: a?.passed_level ?? null,
@@ -107,7 +111,7 @@ export default async function WritingPracticePage({
     <div className="mx-auto max-w-3xl space-y-5 p-6">
       <div>
         <h1 className="text-2xl font-bold text-neutral-900">서술형 예상 문장</h1>
-        <p className="mt-1 text-sm text-neutral-500">해석 → 부분별 해설 고르기 → 영작(하·중·상) 순서로 연습합니다.</p>
+        <p className="mt-1 text-sm text-neutral-500">해석 → 청크 배열 → 청크 빌딩 → 배열 논리 설명 → 전체 문장 쓰기 순서로 연습합니다. (청크 정보가 없는 문장은 해석 → 부분별 해설 → 영작(하·중·상))</p>
       </div>
       {targets.length === 0 ? (
         <p className="rounded-xl border border-neutral-200 p-5 text-sm text-neutral-500">아직 준비된 문장이 없습니다.</p>

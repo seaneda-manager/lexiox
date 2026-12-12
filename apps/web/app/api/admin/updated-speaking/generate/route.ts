@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { randomUUID } from 'crypto';
 import { logAnthropicUsage } from '@/lib/ai/logAnthropicUsage';
 
@@ -23,34 +25,34 @@ export async function POST(req: Request) {
 
     const prompt = `You are an expert Updated TOEFL Speaking content creator. Generate a complete Speaking test JSON with exactly 2 tasks.
 
-Task 1 — Listen and Repeat (듣고 따라말하기):
+Task 1 ??Listen and Repeat (?ｊ퀬 ?곕씪留먰븯湲?:
 Situation topic: "${listenRepeatTopic}"
 - Pick a realistic campus/everyday situation based on this topic (e.g. "laundry room", "computer lab", "ski resort welcome center", "campus bookstore employee training")
 - Write EXACTLY 7 sentences with increasing difficulty (3 levels):
-  • Sentences 1-2 (Easy): 9-11 syllables, simple and direct
-  • Sentences 3-5 (Medium): 14-16 syllables, moderate complexity
-  • Sentences 6-7 (Hard): 19-23 syllables, longer with more detail
+  ??Sentences 1-2 (Easy): 9-11 syllables, simple and direct
+  ??Sentences 3-5 (Medium): 14-16 syllables, moderate complexity
+  ??Sentences 6-7 (Hard): 19-23 syllables, longer with more detail
 - Sentences must be natural spoken English that someone in that situation would actually say
-- No preparation time — student hears sentence then immediately repeats it
+- No preparation time ??student hears sentence then immediately repeats it
 - speakingSeconds: 8 for sentences 1-2, 10 for sentences 3-5, 12 for sentences 6-7
 - locationLabel: for EACH sentence, a short 2-4 word sign/label for the specific corner, section, or device this sentence relates to within the situation (e.g. for "campus bookstore": "Textbook Section", "Checkout Counter", "Study Area", "Return Desk"). These will be rendered as small signage text on a floor plan illustration, so keep them short and sign-like, and make sure the 7 labels are spread across different areas (not all the same spot).
 
-Task 2 — Interview:
+Task 2 ??Interview:
 Interview topic: "${interviewTopic}"
 - Write EXACTLY 4 questions on this topic, increasing in depth:
-  • Q8 (Personal experience): specific recent experience related to the topic
-  • Q9 (Personal preference/feeling): opinion or preference about the topic
-  • Q10 (General/comparative): broader comparison or impact related to the topic
-  • Q11 (Social/logical opinion): societal or policy-level opinion about the topic
+  ??Q8 (Personal experience): specific recent experience related to the topic
+  ??Q9 (Personal preference/feeling): opinion or preference about the topic
+  ??Q10 (General/comparative): broader comparison or impact related to the topic
+  ??Q11 (Social/logical opinion): societal or policy-level opinion about the topic
 - Questions are open-ended, conversational (as an avatar interviewer would ask)
-- No preparation time — student answers immediately after question ends
+- No preparation time ??student answers immediately after question ends
 - speakingSeconds: 45 per question
 
 Return ONLY valid JSON, no markdown, no explanation:
 
 {
   "id": "auto",
-  "label": "Updated Speaking – [short descriptive label combining both topics]",
+  "label": "Updated Speaking ??[short descriptive label combining both topics]",
   "tasks": [
     {
       "id": "task-listen-repeat",
@@ -80,8 +82,8 @@ Return ONLY valid JSON, no markdown, no explanation:
   ]
 }`;
 
-    // 구조 검증(문장 7개·질문 4개·음절 대략 범위) — 어긋나면 최대 3회 재시도.
-    // (LLM은 음절 수를 자주 틀리므로 모음군 기반 추정으로 넉넉한 범위만 본다.)
+    // 援ъ“ 寃利?臾몄옣 7媛쑣룹쭏臾?4媛쑣룹쓬?????踰붿쐞) ???닿툔?섎㈃ 理쒕? 3???ъ떆??
+    // (LLM? ?뚯젅 ?섎? ?먯＜ ?由щ?濡?紐⑥쓬援?湲곕컲 異붿젙?쇰줈 ?됰꼮??踰붿쐞留?蹂몃떎.)
     const syl = (t: string) => (t.toLowerCase().replace(/e\b/g, '').match(/[aeiouy]+/g) ?? []).length || 1;
     const check = (pl: any): string[] => {
       const issues: string[] = [];
@@ -106,7 +108,7 @@ Return ONLY valid JSON, no markdown, no explanation:
     for (let attempt = 1; attempt <= 3; attempt++) {
       const retryNote = attempt > 1 ? `\n\nYour previous answer failed validation: ${issues.join('; ')}. Fix these and return the full JSON again.` : '';
       const message = await client.messages.create({
-        model: 'claude-sonnet-4-6',
+        model: getPremiumModel(),
         max_tokens: 3000,
         messages: [{ role: 'user', content: prompt + retryNote }],
       });
@@ -120,11 +122,11 @@ Return ONLY valid JSON, no markdown, no explanation:
       if (issues.length === 0) break;
     }
     if (issues.length > 0) {
-      return NextResponse.json({ ok: false, error: `Speaking 생성 검증 실패 (3회 재시도 후): ${issues.join('; ')}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: `Speaking ?앹꽦 寃利??ㅽ뙣 (3???ъ떆????: ${issues.join('; ')}` }, { status: 500 });
     }
 
     payload.id = randomUUID();
-    // 주제 추천이 중복을 피할 수 있도록 이번에 소비한 주제를 남긴다.
+    // 二쇱젣 異붿쿇??以묐났???쇳븷 ???덈룄濡??대쾲???뚮퉬??二쇱젣瑜??④릿??
     payload.usedTopics = {
       listen_repeat: [listenRepeatTopic],
       interview: [interviewTopic],
@@ -135,3 +137,5 @@ Return ONLY valid JSON, no markdown, no explanation:
     return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
   }
 }
+
+

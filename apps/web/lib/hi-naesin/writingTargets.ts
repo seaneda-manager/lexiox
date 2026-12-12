@@ -9,10 +9,16 @@ export type WritingPart = {
   correct: number;   // options 의 정답 index
 };
 
+/** 청크 한 조각: 영어 어구 + 그 어구를 만들 때 학생에게 보여 줄 한글 뜻 */
+export type WritingChunk = { en: string; ko: string };
+
 export type WritingTargetPayload = {
   parts: WritingPart[];
   bank: string[]; // 영작용 어구 (정답 순서)
   inflections?: Inflection[]; // 난이도 '상'에서 원형으로 바꿔 줄 단어
+  // 5단계 연습용(있으면 해석 → 청크 배열 → 청크 빌딩 → 배열 논리 설명 → 전체 문장 building 흐름을 쓴다)
+  chunks?: WritingChunk[]; // bank 와 같은 어구·같은 순서
+  orderNote?: string;      // 왜 이 순서로 배열되는지 (한국어 설명)
 };
 
 export type Inflection = { word: string; base: string };
@@ -144,17 +150,27 @@ export function draftPenalty(drafts: WritingTargetDraft[]): number {
   const noOriginal = drafts.some((d) => d.kind === 'original') ? 0 : 100;
   const tooLong = drafts.filter((d) => d.kind === 'original' && d.sentenceEn.split(/\s+/).length > 35).length * 5;
   const noHard = drafts.filter((d) => !d.payload.inflections?.length).length * 20;
+  const noChunks = drafts.filter((d) => !d.payload.chunks).length * 10;
   const bias = lengthBias(drafts.flatMap((d) => d.payload.parts));
-  return noOriginal + tooLong + noHard + (bias > 0.4 ? Math.round(bias * 20) : 0);
+  return noOriginal + tooLong + noHard + noChunks + (bias > 0.4 ? Math.round(bias * 20) : 0);
 }
 
 type RawPart = { en?: unknown; options?: unknown };
 type RawTarget = {
   kind?: unknown; sentenceIndex?: unknown; sentence?: unknown; translationKo?: unknown;
   tags?: unknown; reason?: unknown; parts?: unknown; bank?: unknown; inflections?: unknown;
+  chunkKo?: unknown; orderNote?: unknown;
 };
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '');
+
+/** 청크별 한글 뜻과 배열 설명을 검증한다. 둘 다 온전해야 5단계 연습에 쓴다(아니면 빈 객체). */
+export function toChunkInfo(bank: string[], rawKo: unknown, rawNote: unknown): { chunks?: WritingChunk[]; orderNote?: string } {
+  const ko = Array.isArray(rawKo) ? rawKo.map(str) : [];
+  const note = str(rawNote);
+  if (ko.length !== bank.length || ko.some((k) => !k) || note.length < 10) return {};
+  return { chunks: bank.map((en, i) => ({ en, ko: ko[i] })), orderNote: note };
+}
 
 /**
  * AI 출력 1건 검증. 원문 문장은 index 로만 받는다(AI 가 문장을 바꾸지 못하게).
@@ -188,7 +204,7 @@ export function toDraft(raw: RawTarget, sentences: string[]): WritingTargetDraft
     translationKo,
     tags: Array.isArray(raw.tags) ? raw.tags.map(str).filter(Boolean).slice(0, 4) : [],
     reason: str(raw.reason),
-    payload: { parts, bank, inflections: toInflections(raw.inflections, sentenceEn) },
+    payload: { parts, bank, inflections: toInflections(raw.inflections, sentenceEn), ...toChunkInfo(bank, raw.chunkKo, raw.orderNote) },
   };
 }
 
@@ -203,12 +219,13 @@ export type AttemptSummary = {
 export type TargetStatus = 'new' | 'doing' | 'review' | 'done';
 
 /** 끝낸 문장 중 하나라도 틀린 단계가 있으면 복습 대상 */
-export function targetStatus(a: AttemptSummary | undefined, parts: WritingPart[]): TargetStatus {
+export function targetStatus(a: AttemptSummary | undefined, parts: WritingPart[], chunkFlow = false): TargetStatus {
   if (!a) return 'new';
   if (!a.completed_at) return 'doing';
-  const partWrong = parts.some((p, i) => a.part_answers?.[i] !== p.correct);
+  // 5단계(청크) 흐름은 부분 해설 선택이 없고, 해석 점수와 마지막 전체 문장 영작 점수로 본다
+  const partWrong = !chunkFlow && parts.some((p, i) => a.part_answers?.[i] !== p.correct);
   const composed = !!a.passed_level || (a.composition_score ?? 0) >= PASS_SCORE;
   // 시험형 서답은 해석·부분 해설 단계가 없다
-  const weak = (parts.length > 0 && (a.translation_score ?? 0) < PASS_SCORE) || !composed;
+  const weak = ((parts.length > 0 || chunkFlow) && (a.translation_score ?? 0) < PASS_SCORE) || !composed;
   return partWrong || weak ? 'review' : 'done';
 }

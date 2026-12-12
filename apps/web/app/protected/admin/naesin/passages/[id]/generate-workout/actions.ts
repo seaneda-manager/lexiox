@@ -2,6 +2,7 @@
 "use server";
 
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from "@/lib/ai/models";
 import { getServerSupabase } from "@/lib/supabase/server";
 import type {
   PassageAuthoringDocument,
@@ -206,7 +207,7 @@ export async function generatePassageWorkoutAction(params: {
 
     for (const batch of batches) {
       const message = await client.messages.create({
-        model: "claude-sonnet-4-6",
+        model: getPremiumModel(),
         max_tokens: 16000,
         messages: [{ role: "user", content: buildPrompt(batch) }],
       });

@@ -1,8 +1,10 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import { getServerSupabase } from '@/lib/supabase/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -10,11 +12,11 @@ export const maxDuration = 60;
 /**
  * POST /api/admin/problem-bank/generate-academic
  *
- * Academic Passage 문제 자동 생성 (긴 학술 지문)
+ * Academic Passage 臾몄젣 ?먮룞 ?앹꽦 (湲??숈닠 吏臾?
  *
  * Request:
  * {
- *   "passage": "학술 지문 원문 (200~250 단어)",
+ *   "passage": "?숈닠 吏臾??먮Ц (200~250 ?⑥뼱)",
  *   "title": "Marine Biology",
  *   "topic": "Marine Biology",
  *   "difficulty": "easy" | "core" | "hard"
@@ -41,22 +43,20 @@ export async function POST(req: Request) {
 
     const client = new Anthropic();
 
-    const systemPrompt = `당신은 TOEFL 학술 지문 읽기 문제 출제 전문가입니다.
+    const systemPrompt = `?뱀떊? TOEFL ?숈닠 吏臾??쎄린 臾몄젣 異쒖젣 ?꾨Ц媛?낅땲??
 
-주어진 학술 지문(200~250 단어)에서 5개의 객관식 문제를 생성하세요.
+二쇱뼱吏??숈닠 吏臾?200~250 ?⑥뼱)?먯꽌 5媛쒖쓽 媛앷???臾몄젣瑜??앹꽦?섏꽭??
 
-## 규칙:
+## 洹쒖튃:
 
-1. **문제 개수**: 정확히 5개
-2. **선택지**: 각 문제당 4개
-3. **정답 분포**: A/B/C/D 균등 분포 (AAAA, BBBB, ABCD 패턴 금지)
-4. **문제 유형**:
-   - 세부 사항 (2~3개)
-   - 추론/함의 (1~2개)
-   - 주요 개념/목적 (0~1개)
-5. **난이도**: 낮음(직접), 중간(문맥), 높음(추론) 섞기
+1. **臾몄젣 媛쒖닔**: ?뺥솗??5媛?2. **?좏깮吏**: 媛?臾몄젣??4媛?3. **?뺣떟 遺꾪룷**: A/B/C/D 洹좊벑 遺꾪룷 (AAAA, BBBB, ABCD ?⑦꽩 湲덉?)
+4. **臾몄젣 ?좏삎**:
+   - ?몃? ?ы빆 (2~3媛?
+   - 異붾줎/?⑥쓽 (1~2媛?
+   - 二쇱슂 媛쒕뀗/紐⑹쟻 (0~1媛?
+5. **?쒖씠??*: ??쓬(吏곸젒), 以묎컙(臾몃㎘), ?믪쓬(異붾줎) ?욊린
 
-## JSON 형식:
+## JSON ?뺤떇:
 
 \`\`\`json
 {
@@ -65,10 +65,10 @@ export async function POST(req: Request) {
       "number": 1,
       "stem": "According to the passage, ...",
       "choices": [
-        { "text": "선택지 A", "is_correct": true },
-        { "text": "선택지 B", "is_correct": false },
-        { "text": "선택지 C", "is_correct": false },
-        { "text": "선택지 D", "is_correct": false }
+        { "text": "?좏깮吏 A", "is_correct": true },
+        { "text": "?좏깮吏 B", "is_correct": false },
+        { "text": "?좏깮吏 C", "is_correct": false },
+        { "text": "?좏깮吏 D", "is_correct": false }
       ]
     },
     ...
@@ -76,23 +76,25 @@ export async function POST(req: Request) {
 }
 \`\`\`
 
-JSON만 반환하세요.`;
+JSON留?諛섑솚?섏꽭??`;
 
-    const userPrompt = `다음 학술 지문으로 Academic Passage 문제를 생성하세요:
+    const userPrompt = `?ㅼ쓬 ?숈닠 吏臾몄쑝濡?Academic Passage 臾몄젣瑜??앹꽦?섏꽭??
 
-제목: ${title}
-주제: ${topic}
-난이도: ${difficulty}
+?쒕ぉ: ${title}
+二쇱젣: ${topic}
+?쒖씠?? ${difficulty}
 
-지문:
+吏臾?
 """
 ${passage}
 """`;
 
     const message = await client.messages.create({
-      model: 'claude-opus-5',
+      model: getPremiumModel(),
       max_tokens: 2000,
-      system: systemPrompt,
+      system: [
+        cachedSystemPrompt(systemPrompt),
+      ],
       messages: [{ role: 'user', content: userPrompt }],
     });
 
@@ -112,8 +114,7 @@ ${passage}
       throw new Error(`Expected 5 questions, got ${parsed.questions.length}`);
     }
 
-    // DB에 저장
-    const supabase = await getServerSupabase();
+    // DB?????    const supabase = await getServerSupabase();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
@@ -149,7 +150,7 @@ ${passage}
       );
     }
 
-    console.log('[GenerateAcademic] ✅ Saved problem:', savedProblem.id);
+    console.log('[GenerateAcademic] ??Saved problem:', savedProblem.id);
 
     return NextResponse.json({
       ok: true,
@@ -172,3 +173,5 @@ ${passage}
     );
   }
 }
+
+

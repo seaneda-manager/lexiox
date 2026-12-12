@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  coversSentence, draftPenalty, hideStart, lengthBias, levelBank, missingWords, sentenceWords, shuffledBank, targetStatus, toDraft,
+  coversSentence, draftPenalty, hideStart, lengthBias, levelBank, missingWords, sentenceWords, shuffledBank, targetStatus, toChunkInfo, toDraft,
 } from './writingTargets';
 
 const S = 'The man who lives next door is kind.';
@@ -14,6 +14,8 @@ const raw = {
     { en: 'is kind.', options: ['정답3', '오답e', '오답f'] },
   ],
   bank: ['the man', 'who lives', 'next door', 'is kind'],
+  chunkKo: ['그 남자는', '사는', '옆집에', '친절하다'],
+  orderNote: '주어 the man 뒤에 관계절 who lives next door 가 붙어 주어를 꾸미고, 동사구 is kind 가 이어집니다.',
 };
 
 describe('toDraft', () => {
@@ -30,6 +32,34 @@ describe('toDraft', () => {
   });
   it('없는 index 는 버린다', () => {
     expect(toDraft({ ...raw, sentenceIndex: 5 }, [S])).toBeNull();
+  });
+});
+
+describe('청크 정보(5단계 흐름)', () => {
+  it('한글 뜻과 배열 설명이 온전하면 payload 에 담는다', () => {
+    const d = toDraft(raw, [S])!;
+    expect(d.payload.chunks?.map((c) => c.ko)).toEqual(['그 남자는', '사는', '옆집에', '친절하다']);
+    expect(d.payload.chunks?.map((c) => c.en)).toEqual(raw.bank);
+    expect(d.payload.orderNote).toContain('관계절');
+  });
+  it('개수가 안 맞거나 빈 뜻·짧은 설명이면 청크 정보만 버리고 문장은 살린다', () => {
+    expect(toDraft({ ...raw, chunkKo: ['a', 'b'] }, [S])?.payload.chunks).toBeUndefined();
+    expect(toDraft({ ...raw, chunkKo: ['a', '', 'c', 'd'] }, [S])?.payload.chunks).toBeUndefined();
+    expect(toDraft({ ...raw, orderNote: '짧음' }, [S])?.payload.orderNote).toBeUndefined();
+    expect(toDraft({ ...raw, chunkKo: undefined }, [S])).not.toBeNull();
+    expect(toChunkInfo(['a', 'b'], ['가', '나'], '충분히 긴 배열 설명입니다.').chunks).toHaveLength(2);
+  });
+  it('청크 정보가 없는 초안은 벌점을 받아 재시도 대상이 된다', () => {
+    const d = toDraft({ ...raw, chunkKo: undefined }, [S])!;
+    expect(draftPenalty([d])).toBeGreaterThan(0);
+  });
+  it('5단계 흐름은 부분 해설 선택 없이 해석·전체 문장 점수로 상태를 정한다', () => {
+    const parts = toDraft(raw, [S])!.payload.parts;
+    const base = { translation_score: 90, composition_score: 100, completed_at: 'x', part_answers: [] as Array<number | null> };
+    expect(targetStatus(base, parts, true)).toBe('done');
+    expect(targetStatus({ ...base, translation_score: 40 }, parts, true)).toBe('review');
+    expect(targetStatus({ ...base, composition_score: 50 }, parts, true)).toBe('review');
+    expect(targetStatus(base, parts, false)).toBe('review'); // 구방식은 부분 해설을 안 골랐으니 복습
   });
 });
 

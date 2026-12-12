@@ -1,4 +1,4 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import { TOEFL_DICTIONARY } from '@/lib/dictionary/words';
@@ -20,7 +20,7 @@ export async function GET(req: Request) {
 
   const lowerWord = word.toLowerCase();
 
-  // 1. 사전에 있으면 반환
+  // 1. ?ъ쟾???덉쑝硫?諛섑솚
   if (TOEFL_DICTIONARY[lowerWord]) {
     return NextResponse.json({
       word,
@@ -29,23 +29,23 @@ export async function GET(req: Request) {
     });
   }
 
-  // 2. 없으면 AI로 생성
+  // 2. ?놁쑝硫?AI濡??앹꽦
   try {
     const message = await client.messages.create({
-      model: 'claude-opus-5',
+      model: getPremiumModel(),
       max_tokens: 100,
       messages: [
         {
           role: 'user',
-          content: `영어 단어 "${word}"의 한글 뜻을 간단하게 1-2줄로 설명해주세요. 품사도 포함해주세요. 예: "rapid (형용사): 빠른, 신속한"`,
+          content: `?곸뼱 ?⑥뼱 "${word}"???쒓? ?살쓣 媛꾨떒?섍쾶 1-2以꾨줈 ?ㅻ챸?댁＜?몄슂. ?덉궗???ы븿?댁＜?몄슂. ?? "rapid (?뺤슜??: 鍮좊Ⅸ, ?좎냽??`,
         },
       ],
     });
 
     const meaning =
-      message.content[0]?.type === 'text' ? message.content[0].text : '뜻을 찾을 수 없습니다';
+      message.content[0]?.type === 'text' ? message.content[0].text : '?살쓣 李얠쓣 ???놁뒿?덈떎';
 
-    // 3. Supabase에 저장 (백그라운드)
+    // 3. Supabase?????(諛깃렇?쇱슫??
     try {
       const supabase = getServiceRoleClient();
       await supabase.from('custom_words').insert({
@@ -56,7 +56,7 @@ export async function GET(req: Request) {
       });
     } catch (dbError) {
       console.warn('Failed to save word to database:', dbError);
-      // 실패해도 계속 진행 (사용자에게는 뜻을 반환함)
+      // ?ㅽ뙣?대룄 怨꾩냽 吏꾪뻾 (?ъ슜?먯뿉寃뚮뒗 ?살쓣 諛섑솚??
     }
 
     return NextResponse.json({
@@ -72,3 +72,5 @@ export async function GET(req: Request) {
     );
   }
 }
+
+

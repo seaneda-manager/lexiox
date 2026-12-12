@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { randomUUID } from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { shuffleAllChoicesInPayload } from '@/lib/utils/validateAnswerDistribution';
@@ -28,7 +30,7 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeho
 
 export async function POST(req: Request) {
   try {
-    // URL에서 module 파라미터 추출
+    // URL?먯꽌 module ?뚮씪誘명꽣 異붿텧
     const url = new URL(req.url);
     const moduleParam = url.searchParams.get('module');
     const targetModule = moduleParam === '1' ? 1 : moduleParam === '2' ? 2 : null;
@@ -42,7 +44,7 @@ export async function POST(req: Request) {
 
     const bodyData = await req.json();
 
-    // Module 1: M1 topics 필수
+    // Module 1: M1 topics ?꾩닔
     if (targetModule === 1) {
       const {
         cwTopicM1,
@@ -73,7 +75,7 @@ export async function POST(req: Request) {
       });
     }
 
-    // Module 2: M1 payload + M2 topics 필수
+    // Module 2: M1 payload + M2 topics ?꾩닔
     if (targetModule === 2) {
       const {
         module1Payload,
@@ -134,10 +136,10 @@ async function generateModule1({
       process.env.SUPABASE_SERVICE_ROLE_KEY || ''
     );
 
-    // 기존 테스트의 주제 장부(전체 이력: usedTopics + 실제 지문 제목)
+    // 湲곗〈 ?뚯뒪?몄쓽 二쇱젣 ?λ?(?꾩껜 ?대젰: usedTopics + ?ㅼ젣 吏臾??쒕ぉ)
     const existingTopics = collectUsedTopics(await fetchTestPayloads(supabase, 'reading_tests_2026'), 150);
 
-    // (주의) 지금 배정된 주제를 기피 목록에 넣으면 프롬프트가 "이 주제를 쓰라"와 "쓰지 마라"를 동시에 말하게 된다.
+    // (二쇱쓽) 吏湲?諛곗젙??二쇱젣瑜?湲고뵾 紐⑸줉???ｌ쑝硫??꾨＼?꾪듃媛 "??二쇱젣瑜??곕씪"? "?곗? 留덈씪"瑜??숈떆??留먰븯寃??쒕떎.
 
     const prompt = `You are an expert Updated TOEFL iBT 2026 content creator. Generate ONLY Module 1 of an Adaptive Reading test JSON.
 
@@ -146,7 +148,7 @@ CRITICAL: Generate ALL THREE types of passages:
 2. daily_life (2-3 SEPARATE passages, 2-3 questions each)
 3. academic_passage (1 passage, 5 questions)
 
-AVOID REPEATING THESE (already used in earlier tests — different subject, scenario and wording; do not reuse their names, settings or storylines):
+AVOID REPEATING THESE (already used in earlier tests ??different subject, scenario and wording; do not reuse their names, settings or storylines):
 ${Array.from(new Set(existingTopics)).slice(0, 150).map((t) => `- ${t}`).join('\n') || '(none)'}
 
 ${READING_QUALITY_RULES}
@@ -169,14 +171,14 @@ COMPLETE WORDS RULES (CRITICAL):
 - Content words (70%): Noun > Verb > Adjective > Adverb
 - Function words (30%): is, the, from, to, by, in
 - No duplicates
-- Prefix visibility rules (this only decides how many letters of "visible" to keep — it does NOT affect how the blank is marked in paragraphHtml, see below):
-  * 2-3 letters: show 1 (is → visible "i", hidden "s")
-  * 4-6 letters: show 2-3 (from → visible "fr", hidden "om")
-  * 7-9 letters: show 3 (record → visible "rec", hidden "ord")
-  * 10+ letters: show 3-4 (However → visible "How", hidden "ever")
+- Prefix visibility rules (this only decides how many letters of "visible" to keep ??it does NOT affect how the blank is marked in paragraphHtml, see below):
+  * 2-3 letters: show 1 (is ??visible "i", hidden "s")
+  * 4-6 letters: show 2-3 (from ??visible "fr", hidden "om")
+  * 7-9 letters: show 3 (record ??visible "rec", hidden "ord")
+  * 10+ letters: show 3-4 (However ??visible "How", hidden "ever")
 - Blanks placed only at word end (show prefix, hide suffix)
-- paragraphHtml blank marking (CRITICAL — the renderer depends on this exact format):
-  In paragraphHtml, write each blank as the "visible" prefix immediately followed by EXACTLY two underscore characters "__" — nothing else. No HTML tags, no data attributes, no bracketed numbers, and the number of underscores must always be exactly 2 regardless of how many letters are hidden.
+- paragraphHtml blank marking (CRITICAL ??the renderer depends on this exact format):
+  In paragraphHtml, write each blank as the "visible" prefix immediately followed by EXACTLY two underscore characters "__" ??nothing else. No HTML tags, no data attributes, no bracketed numbers, and the number of underscores must always be exactly 2 regardless of how many letters are hidden.
   Example: if visible="peo" and hidden="ple", write "peo__" in paragraphHtml (NOT "peo___", NOT "<span data-order='1'>peo<span class='hidden'>ple</span></span>", NOT "peo__ [1]").
 
 Return ONLY this JSON structure (NO markdown, NO explanations, NO extra text):
@@ -247,17 +249,17 @@ Return ONLY this JSON structure (NO markdown, NO explanations, NO extra text):
   }]
 }`;
 
-    // complete_words는 반드시 blanks 10개 — 지켜지지 않으면 최대 3번까지 재시도.
+    // complete_words??諛섎뱶??blanks 10媛???吏耳쒖?吏 ?딆쑝硫?理쒕? 3踰덇퉴吏 ?ъ떆??
     let payload: any = null;
     let blankIssues: string[] = [];
     for (let attempt = 1; attempt <= 3; attempt++) {
       const retryNote =
         attempt > 1
-          ? `\n\n⚠️ 이전 응답이 검증에 실패했습니다: ${blankIssues.join('; ')}\ncomplete_words 항목은 반드시 "blanks" 배열에 정확히 10개의 항목이 있어야 하고, academic_passage의 passageHtml은 반드시 <p> 3개(정확히 3문단)여야 합니다. 응답하기 전에 개수를 세어 확인하세요.`
+          ? `\n\n?좑툘 ?댁쟾 ?묐떟??寃利앹뿉 ?ㅽ뙣?덉뒿?덈떎: ${blankIssues.join('; ')}\ncomplete_words ??ぉ? 諛섎뱶??"blanks" 諛곗뿴???뺥솗??10媛쒖쓽 ??ぉ???덉뼱???섍퀬, academic_passage??passageHtml? 諛섎뱶??<p> 3媛??뺥솗??3臾몃떒)?ъ빞 ?⑸땲?? ?묐떟?섍린 ?꾩뿉 媛쒖닔瑜??몄뼱 ?뺤씤?섏꽭??`
           : '';
 
       const message = await client.messages.create({
-        model: 'claude-sonnet-4-6',
+        model: getPremiumModel(),
         max_tokens: 12000,
         messages: [{ role: 'user', content: prompt + retryNote }],
       });
@@ -277,20 +279,19 @@ Return ONLY this JSON structure (NO markdown, NO explanations, NO extra text):
 
     if (blankIssues.length > 0) {
       return NextResponse.json(
-        { ok: false, error: `생성 검증 실패 — 빈칸 10개/학술 지문 3문단 (3회 재시도 후): ${blankIssues.join('; ')}` },
+        { ok: false, error: `?앹꽦 寃利??ㅽ뙣 ??鍮덉뭏 10媛??숈닠 吏臾?3臾몃떒 (3???ъ떆????: ${blankIssues.join('; ')}` },
         { status: 500 }
       );
     }
 
-    // ✅ 정답 위치 무작위화 — 패턴 감지에 기대지 않고 매 문제 choices를 무조건 섞는다
-    // (validateAndShuffleIfNeeded는 AAAA 같은 구조적 패턴만 잡고, 통계적 쏠림(B/C 편중)은
-    // 원래 정답 글자 묶음 자체를 안 바꾸니 셔플해도 못 고침 — shuffleAllChoicesInPayload로 교체)
+    // ???뺣떟 ?꾩튂 臾댁옉?꾪솕 ???⑦꽩 媛먯???湲곕?吏 ?딄퀬 留?臾몄젣 choices瑜?臾댁“嫄??욌뒗??    // (validateAndShuffleIfNeeded??AAAA 媛숈? 援ъ“???⑦꽩留??↔퀬, ?듦퀎???좊┝(B/C ?몄쨷)?
+    // ?먮옒 ?뺣떟 湲??臾띠쓬 ?먯껜瑜???諛붽씀???뷀뵆?대룄 紐?怨좎묠 ??shuffleAllChoicesInPayload濡?援먯껜)
     shuffleAllChoicesInPayload(payload);
 
-    // 빈칸/문항 id 보장 — 없으면 응시 화면에서 빈칸 10개가 한 키를 공유해 입력이 전 칸에 복사된다.
+    // 鍮덉뭏/臾명빆 id 蹂댁옣 ???놁쑝硫??묒떆 ?붾㈃?먯꽌 鍮덉뭏 10媛쒓? ???ㅻ? 怨듭쑀???낅젰????移몄뿉 蹂듭궗?쒕떎.
     ensureReadingIds(payload);
 
-    // ✅ 정답 블라인드 검증 + 근거 문장 초안 (실패해도 생성은 성공 처리)
+    // ???뺣떟 釉붾씪?몃뱶 寃利?+ 洹쇨굅 臾몄옣 珥덉븞 (?ㅽ뙣?대룄 ?앹꽦? ?깃났 泥섎━)
     let qa: unknown = null;
     try { qa = await verifyQuestionsAndAttachEvidence(payload, client); } catch (e) { console.error('[QA] verify failed', e); }
 
@@ -302,7 +303,7 @@ Return ONLY this JSON structure (NO markdown, NO explanations, NO extra text):
       academic: [academicTopicM1],
     };
 
-    // ✅ Problem Bank에 저장 (비동기)
+    // ??Problem Bank?????(鍮꾨룞湲?
     extractReadingTestToBank(payload, id).catch((err) => {
       console.error('[ProblemBank] Failed to extract Module1:', err);
     });
@@ -333,7 +334,7 @@ async function generateModule2({
       process.env.SUPABASE_SERVICE_ROLE_KEY || ''
     );
 
-    // Module 1의 주제 추출
+    // Module 1??二쇱젣 異붿텧
     const m1Topics = module1Payload?.meta?.usedTopics || {};
     const m1UsedTopics: string[] = [];
     Object.values(m1Topics).forEach((topics: any) => {
@@ -341,17 +342,17 @@ async function generateModule2({
       else if (typeof topics === 'string') m1UsedTopics.push(topics);
     });
 
-    // 기존 테스트의 주제 장부(전체 이력: usedTopics + 실제 지문 제목)
+    // 湲곗〈 ?뚯뒪?몄쓽 二쇱젣 ?λ?(?꾩껜 ?대젰: usedTopics + ?ㅼ젣 吏臾??쒕ぉ)
     const existingTopics = collectUsedTopics(await fetchTestPayloads(supabase, 'reading_tests_2026'), 150);
 
-    // Module 1 주제 + 기존 주제 모두 제외
+    // Module 1 二쇱젣 + 湲곗〈 二쇱젣 紐⑤몢 ?쒖쇅
     const excludedTopics = [...m1UsedTopics, ...existingTopics];
 
     const prompt = `You are an expert Updated TOEFL iBT 2026 content creator.
 
 CRITICAL: Generate ONLY Module 2 (stage2Pool) JSON. Do NOT include Module 1.
 
-AVOID DUPLICATE TOPICS (Module 1 of this test + earlier tests — do not reuse their subjects, settings or storylines):
+AVOID DUPLICATE TOPICS (Module 1 of this test + earlier tests ??do not reuse their subjects, settings or storylines):
 ${Array.from(new Set(excludedTopics)).slice(0, 170).map(t => `- ${t}`).join('\n')}
 
 ${READING_QUALITY_RULES}
@@ -374,9 +375,9 @@ COMPLETE WORDS RULES (BOTH hard & easy branches):
 - Max 5 blanks per sentence
 - Content words 70%, Function words 30%
 - No duplicates
-- Prefix visibility: 2-3 chars→1, 4-6→2-3, 7-9→3, 10+→3-4 (this only decides the "visible" field length, not the blank marking)
-- paragraphHtml blank marking (CRITICAL — the renderer depends on this exact format): write each blank as the "visible" prefix immediately followed by EXACTLY two underscore characters "__" — nothing else. No HTML tags, no data attributes, no bracketed numbers, and always exactly 2 underscores regardless of hidden length.
-  Example: visible="peo" hidden="ple" → write "peo__" in paragraphHtml (NOT "peo___", NOT any HTML span/attribute, NOT "peo__ [1]").
+- Prefix visibility: 2-3 chars??, 4-6??-3, 7-9??, 10+??-4 (this only decides the "visible" field length, not the blank marking)
+- paragraphHtml blank marking (CRITICAL ??the renderer depends on this exact format): write each blank as the "visible" prefix immediately followed by EXACTLY two underscore characters "__" ??nothing else. No HTML tags, no data attributes, no bracketed numbers, and always exactly 2 underscores regardless of hidden length.
+  Example: visible="peo" hidden="ple" ??write "peo__" in paragraphHtml (NOT "peo___", NOT any HTML span/attribute, NOT "peo__ [1]").
 
 Return ONLY this JSON structure (NO markdown, NO explanations):
 {
@@ -474,17 +475,17 @@ Return ONLY this JSON structure (NO markdown, NO explanations):
   }
 }`;
 
-    // complete_words는 반드시 blanks 10개 — 지켜지지 않으면 최대 3번까지 재시도.
+    // complete_words??諛섎뱶??blanks 10媛???吏耳쒖?吏 ?딆쑝硫?理쒕? 3踰덇퉴吏 ?ъ떆??
     let module2Data: any = null;
     let blankIssues: string[] = [];
     for (let attempt = 1; attempt <= 3; attempt++) {
       const retryNote =
         attempt > 1
-          ? `\n\n⚠️ 이전 응답이 검증에 실패했습니다: ${blankIssues.join('; ')}\ncomplete_words 항목은 반드시 "blanks" 배열에 정확히 10개의 항목이 있어야 하고, academic_passage의 passageHtml은 반드시 <p> 3개(정확히 3문단)여야 합니다. 응답하기 전에 개수를 세어 확인하세요.`
+          ? `\n\n?좑툘 ?댁쟾 ?묐떟??寃利앹뿉 ?ㅽ뙣?덉뒿?덈떎: ${blankIssues.join('; ')}\ncomplete_words ??ぉ? 諛섎뱶??"blanks" 諛곗뿴???뺥솗??10媛쒖쓽 ??ぉ???덉뼱???섍퀬, academic_passage??passageHtml? 諛섎뱶??<p> 3媛??뺥솗??3臾몃떒)?ъ빞 ?⑸땲?? ?묐떟?섍린 ?꾩뿉 媛쒖닔瑜??몄뼱 ?뺤씤?섏꽭??`
           : '';
 
       const message = await client.messages.create({
-        model: 'claude-sonnet-4-6',
+        model: getPremiumModel(),
         max_tokens: 12000,
         messages: [{ role: 'user', content: prompt + retryNote }],
       });
@@ -504,19 +505,18 @@ Return ONLY this JSON structure (NO markdown, NO explanations):
 
     if (blankIssues.length > 0) {
       return NextResponse.json(
-        { ok: false, error: `생성 검증 실패 — 빈칸 10개/학술 지문 3문단 (3회 재시도 후): ${blankIssues.join('; ')}` },
+        { ok: false, error: `?앹꽦 寃利??ㅽ뙣 ??鍮덉뭏 10媛??숈닠 吏臾?3臾몃떒 (3???ъ떆????: ${blankIssues.join('; ')}` },
         { status: 500 }
       );
     }
 
-    // ✅ 정답 위치 무작위화 (hard와 easy 모두) — 매 문제 choices를 무조건 섞는다
-    shuffleAllChoicesInPayload(module2Data.stage2Pool.hard);
+    // ???뺣떟 ?꾩튂 臾댁옉?꾪솕 (hard? easy 紐⑤몢) ??留?臾몄젣 choices瑜?臾댁“嫄??욌뒗??    shuffleAllChoicesInPayload(module2Data.stage2Pool.hard);
     shuffleAllChoicesInPayload(module2Data.stage2Pool.easy);
 
-    // 빈칸/문항 id 보장 (Module 1과 동일한 이유)
+    // 鍮덉뭏/臾명빆 id 蹂댁옣 (Module 1怨??숈씪???댁쑀)
     ensureReadingIds(module2Data);
 
-    // ✅ 정답 블라인드 검증 + 근거 문장 초안 (hard/easy 모두)
+    // ???뺣떟 釉붾씪?몃뱶 寃利?+ 洹쇨굅 臾몄옣 珥덉븞 (hard/easy 紐⑤몢)
     let qa: unknown = null;
     try { qa = await verifyQuestionsAndAttachEvidence(module2Data, client); } catch (e) { console.error('[QA] verify failed', e); }
 
@@ -526,7 +526,7 @@ Return ONLY this JSON structure (NO markdown, NO explanations):
       moduleType: 'module2',
     };
 
-    // ✅ Problem Bank에 저장 (비동기)
+    // ??Problem Bank?????(鍮꾨룞湲?
     extractReadingTestToBank(module2Data, id).catch((err) => {
       console.error('[ProblemBank] Failed to extract Module2:', err);
     });
@@ -537,4 +537,6 @@ Return ONLY this JSON structure (NO markdown, NO explanations):
     return NextResponse.json({ ok: false, error: err?.message ?? 'Unknown error' }, { status: 500 });
   }
 }
+
+
 

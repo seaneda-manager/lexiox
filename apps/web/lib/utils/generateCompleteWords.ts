@@ -1,10 +1,12 @@
-/**
- * Complete Words 자동 생성 엔진
- * - 지문 → 10개 단어 선택 → blanks 배열 생성
- * - ETS 패턴 준수 (70-120 단어, 품사 비율 70/30)
+﻿/**
+ * Complete Words ?먮룞 ?앹꽦 ?붿쭊
+ * - 吏臾???10媛??⑥뼱 ?좏깮 ??blanks 諛곗뿴 ?앹꽦
+ * - ETS ?⑦꽩 以??(70-120 ?⑥뼱, ?덉궗 鍮꾩쑉 70/30)
  */
 
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 interface BlankItem {
   order: number;
@@ -16,8 +18,7 @@ interface BlankItem {
 }
 
 interface GenerateCompleteWordsRequest {
-  passage: string; // 원문 지문
-  topic: string;
+  passage: string; // ?먮Ц 吏臾?  topic: string;
   difficulty: "easy" | "core" | "hard";
 }
 
@@ -35,46 +36,38 @@ interface GenerateCompleteWordsResponse {
 }
 
 /**
- * Claude AI를 사용해 Complete Words 문제 생성
+ * Claude AI瑜??ъ슜??Complete Words 臾몄젣 ?앹꽦
  */
 export async function generateCompleteWordsWithAI(
   req: GenerateCompleteWordsRequest
 ): Promise<GenerateCompleteWordsResponse> {
   const client = new Anthropic();
 
-  const systemPrompt = `당신은 TOEFL 시험의 "Complete Words" 문제 출제 전문가입니다.
+  const systemPrompt = `?뱀떊? TOEFL ?쒗뿕??"Complete Words" 臾몄젣 異쒖젣 ?꾨Ц媛?낅땲??
 
-주어진 지문에서 정확히 10개의 단어를 선택하여 다음 규칙을 따르는 JSON을 생성하세요:
+二쇱뼱吏?吏臾몄뿉???뺥솗??10媛쒖쓽 ?⑥뼱瑜??좏깮?섏뿬 ?ㅼ쓬 洹쒖튃???곕Ⅴ??JSON???앹꽦?섏꽭??
 
-## COMPLETE WORDS 규칙 (필수):
+## COMPLETE WORDS 洹쒖튃 (?꾩닔):
 
-1. **정확히 10개의 blanks**
-   - 가변 개수 금지 (반드시 10개)
+1. **?뺥솗??10媛쒖쓽 blanks**
+   - 媛蹂 媛쒖닔 湲덉? (諛섎뱶??10媛?
 
-2. **지문 요구사항**
-   - 단어 수: 70~120개
-   - 문장 수: 3~4개
+2. **吏臾??붽뎄?ы빆**
+   - ?⑥뼱 ?? 70~120媛?   - 臾몄옣 ?? 3~4媛?
+3. **?⑥뼱 ?좏깮**
+   - ?댁슜??(70%): 紐낆궗 > ?숈궗 > ?뺤슜??> 遺??   - 湲곕뒫??(30%): is, the, from, to, by, in ??   - ?숈씪 ?⑥뼱 以묐났 ?놁쓬
 
-3. **단어 선택**
-   - 내용어 (70%): 명사 > 동사 > 형용사 > 부사
-   - 기능어 (30%): is, the, from, to, by, in 등
-   - 동일 단어 중복 없음
+4. **臾몄옣蹂?遺꾨같**
+   - 泥?臾몄옣: 0~2媛?   - 以묎컙 臾몄옣: 媛곴컖 理쒕? 5媛?   - 留덉?留?臾몄옣: 2~5媛?   - 珥?理쒕? 5媛?臾몄옣
 
-4. **문장별 분배**
-   - 첫 문장: 0~2개
-   - 중간 문장: 각각 최대 5개
-   - 마지막 문장: 2~5개
-   - 총 최대 5개/문장
+5. **?욌?遺??쒖떆 (visible) 洹쒖튃**
+   - 2~3湲?? 1湲???쒖떆 (is ??i)
+   - 4~6湲?? 2~3湲???쒖떆 (from ??fr, people ??peo)
+   - 7~9湲?? 3湲???쒖떆 (record ??rec)
+   - 10湲???댁긽: 3~4湲???쒖떆 (However ??How)
 
-5. **앞부분 표시 (visible) 규칙**
-   - 2~3글자: 1글자 표시 (is → i)
-   - 4~6글자: 2~3글자 표시 (from → fr, people → peo)
-   - 7~9글자: 3글자 표시 (record → rec)
-   - 10글자 이상: 3~4글자 표시 (However → How)
-
-   **검증**: visible 글자로 시작하는 같은 길이 단어가 3개 이하여야 함
-
-## JSON 형식 (필수):
+   **寃利?*: visible 湲?먮줈 ?쒖옉?섎뒗 媛숈? 湲몄씠 ?⑥뼱媛 3媛??댄븯?ъ빞 ??
+## JSON ?뺤떇 (?꾩닔):
 
 \`\`\`json
 {
@@ -91,33 +84,31 @@ export async function generateCompleteWordsWithAI(
 }
 \`\`\`
 
-## 체크리스트:
-- [ ] 정확히 10개의 blank
-- [ ] 70~120단어 지문
-- [ ] 중복 단어 없음
-- [ ] 내용어 70%, 기능어 30%
-- [ ] 각 문장 ≤5개
-- [ ] visible 후보 ≤3개
-- [ ] 첫 문장 0~2개
-- [ ] 마지막 문장 2~5개`;
+## 泥댄겕由ъ뒪??
+- [ ] ?뺥솗??10媛쒖쓽 blank
+- [ ] 70~120?⑥뼱 吏臾?- [ ] 以묐났 ?⑥뼱 ?놁쓬
+- [ ] ?댁슜??70%, 湲곕뒫??30%
+- [ ] 媛?臾몄옣 ??媛?- [ ] visible ?꾨낫 ??媛?- [ ] 泥?臾몄옣 0~2媛?- [ ] 留덉?留?臾몄옣 2~5媛?;
 
-  const userPrompt = `다음 지문으로 Complete Words 문제를 생성하세요:
+  const userPrompt = `?ㅼ쓬 吏臾몄쑝濡?Complete Words 臾몄젣瑜??앹꽦?섏꽭??
 
-지문:
+吏臾?
 """
 ${req.passage}
 """
 
-난이도: ${req.difficulty}
-주제: ${req.topic}
+?쒖씠?? ${req.difficulty}
+二쇱젣: ${req.topic}
 
-JSON만 반환하세요 (설명 없음).`;
+JSON留?諛섑솚?섏꽭??(?ㅻ챸 ?놁쓬).`;
 
   try {
     const message = await client.messages.create({
-      model: "claude-opus-5",
+      model: getPremiumModel(),
       max_tokens: 2000,
-      system: systemPrompt,
+      system: [
+        cachedSystemPrompt(systemPrompt),
+      ],
       messages: [
         {
           role: "user",
@@ -131,7 +122,7 @@ JSON만 반환하세요 (설명 없음).`;
       throw new Error("Unexpected response type");
     }
 
-    // JSON 추출
+    // JSON 異붿텧
     const jsonMatch = content.text.match(/\{[\s\S]*\}/);
     if (!jsonMatch) {
       throw new Error("Failed to extract JSON from response");
@@ -139,12 +130,11 @@ JSON만 반환하세요 (설명 없음).`;
 
     const parsed = JSON.parse(jsonMatch[0]);
 
-    // 검증
-    if (!Array.isArray(parsed.blanks) || parsed.blanks.length !== 10) {
+    // 寃利?    if (!Array.isArray(parsed.blanks) || parsed.blanks.length !== 10) {
       throw new Error(`Expected 10 blanks, got ${parsed.blanks.length}`);
     }
 
-    // 응답 구성
+    // ?묐떟 援ъ꽦
     return {
       id: `cw-${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
       topic: req.topic,
@@ -155,7 +145,7 @@ JSON만 반환하세요 (설명 없음).`;
         word: b.word,
         visible: b.visible,
         hidden: b.hidden,
-        correctToken: b.hidden, // hidden이 정답
+        correctToken: b.hidden, // hidden???뺣떟
         partOfSpeech: b.partOfSpeech || "unknown",
       })),
       metadata: {
@@ -171,7 +161,7 @@ JSON만 반환하세요 (설명 없음).`;
 }
 
 /**
- * 단순 검증 (별도로 필요시 사용)
+ * ?⑥닚 寃利?(蹂꾨룄濡??꾩슂???ъ슜)
  */
 export function validateCompleteWords(response: GenerateCompleteWordsResponse): {
   valid: boolean;
@@ -179,19 +169,16 @@ export function validateCompleteWords(response: GenerateCompleteWordsResponse): 
 } {
   const errors: string[] = [];
 
-  // 정확히 10개
-  if (response.blanks.length !== 10) {
+  // ?뺥솗??10媛?  if (response.blanks.length !== 10) {
     errors.push(`Expected 10 blanks, got ${response.blanks.length}`);
   }
 
-  // 단어 수
-  const wordCount = response.passage.split(/\s+/).length;
+  // ?⑥뼱 ??  const wordCount = response.passage.split(/\s+/).length;
   if (wordCount < 70 || wordCount > 120) {
     errors.push(`Word count ${wordCount} not in range [70, 120]`);
   }
 
-  // 중복 검사
-  const words = new Set(response.blanks.map(b => b.word.toLowerCase()));
+  // 以묐났 寃??  const words = new Set(response.blanks.map(b => b.word.toLowerCase()));
   if (words.size !== response.blanks.length) {
     errors.push("Duplicate words detected");
   }
@@ -201,3 +188,5 @@ export function validateCompleteWords(response: GenerateCompleteWordsResponse): 
     errors,
   };
 }
+
+
