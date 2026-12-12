@@ -19,6 +19,7 @@
     "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.80.0",
     "clsx": "^2.1.1",
+    "date-fns": "^4.4.0",
     "elevenlabs": "^1.59.0",
     "jsonrepair": "^3.14.0",
     "lucide-react": "^0.554.0",
