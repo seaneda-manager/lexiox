@@ -8,12 +8,14 @@ interface KioskDeviceListProps {
   devices: KioskDevice[];
   onEdit: (device: KioskDevice) => void;
   onDelete: (deviceId: string) => void;
+  onShowQR: (device: KioskDevice) => void;
 }
 
 export default function KioskDeviceList({
   devices,
   onEdit,
   onDelete,
+  onShowQR,
 }: KioskDeviceListProps) {
   return (
     <div className="bg-white rounded-lg shadow overflow-hidden">
@@ -73,10 +75,17 @@ export default function KioskDeviceList({
                     })
                   : '없음'}
               </td>
-              <td className="px-6 py-4 text-sm">
+              <td className="px-6 py-4 text-sm space-x-3">
+                <button
+                  onClick={() => onShowQR(device)}
+                  className="text-green-600 hover:text-green-900 font-medium"
+                  title="QR/PIN 발급"
+                >
+                  📱 QR
+                </button>
                 <button
                   onClick={() => onEdit(device)}
-                  className="text-blue-600 hover:text-blue-900 mr-4 font-medium"
+                  className="text-blue-600 hover:text-blue-900 font-medium"
                 >
                   수정
                 </button>

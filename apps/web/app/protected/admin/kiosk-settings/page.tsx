@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { KioskDevice } from '@/lib/types/kiosk';
 import KioskDeviceList from './components/KioskDeviceList';
 import KioskDeviceForm from './components/KioskDeviceForm';
+import QRModal from './components/QRModal';
 
 export default function KioskSettingsPage() {
   const [devices, setDevices] = useState<KioskDevice[]>([]);
@@ -11,6 +12,7 @@ export default function KioskSettingsPage() {
   const [error, setError] = useState<string | null>(null);
   const [showForm, setShowForm] = useState(false);
   const [editingDevice, setEditingDevice] = useState<KioskDevice | null>(null);
+  const [qrDevice, setQrDevice] = useState<KioskDevice | null>(null);
 
   useEffect(() => {
     fetchDevices();
@@ -71,6 +73,14 @@ export default function KioskSettingsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* QR 모달 */}
+      {qrDevice && (
+        <QRModal
+          device={qrDevice}
+          onClose={() => setQrDevice(null)}
+        />
+      )}
+
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* 헤더 */}
         <div className="mb-8">
@@ -127,6 +137,7 @@ export default function KioskSettingsPage() {
               devices={devices}
               onEdit={handleEditDevice}
               onDelete={handleDeleteDevice}
+              onShowQR={setQrDevice}
             />
           )}
         </div>
