@@ -1,4 +1,4 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import { Anthropic } from '@anthropic-ai/sdk';
@@ -8,15 +8,17 @@ import { Anthropic } from '@anthropic-ai/sdk';
  *
  * POST /api/student/writing/score-essay
  *
- * ??Word count ?꾪꽣留? * ??Claude Opus 4.1 梨꾩젏
- * ??Rubric 湲곕컲 ?쇰뱶諛? * ??3珥????묐떟 (async queue)
+ * ✅ Word count 필터링
+ * ✅ Claude Opus 4.1 채점
+ * ✅ Rubric 기반 피드백
+ * ✅ 3초 내 응답 (async queue)
  */
 
 interface ScoringRequest {
   taskId: 'TASK_1' | 'TASK_2' | 'TASK_3';
   userAnswer: string;
   prompt?: string;
-  correctAnswer?: string; // Task 1留??대떦
+  correctAnswer?: string; // Task 1만 해당
 }
 
 interface RubricScores {
@@ -162,17 +164,19 @@ export async function POST(request: NextRequest) {
     const body = (await request.json()) as ScoringRequest;
     const { taskId, userAnswer, prompt, correctAnswer } = body;
 
-    // 1截뤴깵 ?낅젰 寃利?    if (!taskId || !userAnswer) {
+    // 1️⃣ 입력 검증
+    if (!taskId || !userAnswer) {
       return NextResponse.json(
         { error: 'Missing required fields: taskId, userAnswer' },
         { status: 400 }
       );
     }
 
-    // 2截뤴깵 Word count ?꾪꽣留?    const wordCount = countWords(userAnswer);
+    // 2️⃣ Word count 필터링
+    const wordCount = countWords(userAnswer);
     const limits = TASK_WORD_LIMITS[taskId];
 
-    // Word count 寃쎄퀬 (媛뺤젣?섏? ?딆쓬, ?쇰뱶諛깆뿉留??ы븿)
+    // Word count 경고 (강제하지 않음, 피드백에만 포함)
     let wordCountWarning = '';
     if (wordCount < limits.min) {
       wordCountWarning = `Warning: Answer is below minimum word count (${wordCount}/${limits.min}).`;
@@ -180,7 +184,7 @@ export async function POST(request: NextRequest) {
       wordCountWarning = `Warning: Answer exceeds maximum word count (${wordCount}/${limits.max}).`;
     }
 
-    // 3截뤴깵 Claude API ?몄텧 (async)
+    // 3️⃣ Claude API 호출 (async)
     const client = new Anthropic();
 
     const scoringPrompt = generateScoringPrompt(
@@ -193,7 +197,7 @@ export async function POST(request: NextRequest) {
 
     const startTime = Date.now();
     const response = await client.messages.create({
-      model: getPremiumModel(),
+      model: 'claude-opus-5',
       max_tokens: 500,
       messages: [
         {
@@ -205,7 +209,7 @@ export async function POST(request: NextRequest) {
 
     const elapsed = Date.now() - startTime;
 
-    // 4截뤴깵 ?묐떟 ?뚯떛
+    // 4️⃣ 응답 파싱
     const content = response.content[0];
     if (content.type !== 'text') {
       throw new Error('Unexpected response type from Claude API');
@@ -223,7 +227,7 @@ export async function POST(request: NextRequest) {
       throw new Error('Failed to parse scoring response');
     }
 
-    // 5截뤴깵 ?묐떟 援ъ꽦
+    // 5️⃣ 응답 구성
     const result: ScoringResponse = {
       score: Math.round(scoringData.score || 0),
       feedback: (wordCountWarning + ' ' + (scoringData.feedback || '')).trim(),
@@ -239,7 +243,7 @@ export async function POST(request: NextRequest) {
       taskId,
     };
 
-    // 6截뤴깵 ?깅뒫 濡쒓퉭
+    // 6️⃣ 성능 로깅
     if (process.env.NODE_ENV === 'development') {
       console.log(`[Writing Score API] Task: ${taskId}, Response time: ${elapsed}ms, Score: ${result.score}`);
     }
@@ -259,5 +263,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-
-
