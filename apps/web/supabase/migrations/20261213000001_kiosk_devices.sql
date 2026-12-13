@@ -1,5 +1,33 @@
 BEGIN;
 
+-- 예전 구조의 테이블이 있으면 지우지 않고 _legacy 로 옮긴다. RLS 를 켜서 외부 접근은 막는다.
+DO $$
+DECLARE
+  t record;
+  i record;
+BEGIN
+  FOR t IN
+    SELECT * FROM (VALUES
+      ('kiosk_access_logs', 'kiosk_device_id'),
+      ('kiosk_devices', 'kiosk_password_hash')
+    ) AS v(tbl, required_col)
+  LOOP
+    IF to_regclass('public.' || t.tbl) IS NOT NULL AND NOT EXISTS (
+      SELECT 1 FROM information_schema.columns
+      WHERE table_schema = 'public' AND table_name = t.tbl AND column_name = t.required_col
+    ) THEN
+      EXECUTE format('ALTER TABLE public.%I RENAME TO %I', t.tbl, t.tbl || '_legacy');
+      EXECUTE format('ALTER TABLE public.%I ENABLE ROW LEVEL SECURITY', t.tbl || '_legacy');
+      FOR i IN
+        SELECT indexname FROM pg_indexes
+        WHERE schemaname = 'public' AND tablename = t.tbl || '_legacy' AND indexname LIKE 'idx\_kiosk\_%'
+      LOOP
+        EXECUTE format('ALTER INDEX public.%I RENAME TO %I', i.indexname, i.indexname || '_legacy');
+      END LOOP;
+    END IF;
+  END LOOP;
+END $$;
+
 -- Kiosk 기기 등록 및 관리 테이블
 CREATE TABLE IF NOT EXISTS public.kiosk_devices (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),

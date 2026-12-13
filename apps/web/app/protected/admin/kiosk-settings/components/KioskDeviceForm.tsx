@@ -129,6 +129,7 @@ export default function KioskDeviceForm({ device, onClose, onSaved }: KioskDevic
             <input
               type="text"
               name="device_name"
+              autoComplete="off"
               value={formData.device_name}
               onChange={handleChange}
               placeholder="예: 교실1-Windows-PC1"
