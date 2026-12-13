@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServiceSupabase } from '@/lib/supabase/service';
 import { buildInspirationBlock } from '@/lib/topicPool';
 
@@ -16,10 +14,10 @@ type Bucket = 'listen_repeat' | 'interview';
 
 const BUCKETS: Bucket[] = ['listen_repeat', 'interview'];
 
-// AI ?몄텧???ㅽ뙣?덉쓣 ?뚮쭔 ?곕뒗 ?대갚. ?뺤긽 寃쎈줈?먯꽌???곗? ?딅뒗??
+// AI 호출이 실패했을 때만 쓰는 폴백. 정상 경로에서는 쓰지 않는다.
 const FALLBACK: Record<Bucket, string[]> = {
-  listen_repeat: ['?꾩꽌愿 ?댁슜 ?덈궡', '湲곗닕???앺솢 議곗뼵', '罹좏띁???ъ뼱', '?섍컯?좎껌 ?덉감'],
-  interview: ['?⑤씪??援먯쑁???μ젏怨??⑥젏', '湲곗닠???멸컙愿怨꾩뿉 誘몄튂???곹뼢', '?꾪넻臾명솕??蹂댁〈'],
+  listen_repeat: ['도서관 이용 안내', '기숙사 생활 조언', '캠퍼스 투어', '수강신청 절차'],
+  interview: ['온라인 교육의 장점과 단점', '기술이 인간관계에 미치는 영향', '전통문화의 보존'],
 };
 
 const KIND_LABEL: Record<Bucket, string> = {
@@ -29,7 +27,7 @@ const KIND_LABEL: Record<Bucket, string> = {
     'an open-ended opinion topic for a spoken interview task (the student answers 4 questions of increasing depth)',
 };
 
-/** ??λ맂 紐⑤뱺 Speaking ?쒗뿕?먯꽌 ?대? ?뚮퉬??二쇱젣瑜?紐⑥??? */
+/** 저장된 모든 Speaking 시험에서 이미 소비한 주제를 모은다. */
 async function collectUsedTopics(bucket: Bucket): Promise<string[]> {
   const sb = getServiceSupabase();
   const { data, error } = await sb.from('speaking_tests').select('payload');
@@ -39,11 +37,11 @@ async function collectUsedTopics(bucket: Bucket): Promise<string[]> {
   for (const row of data ?? []) {
     const payload = row.payload as any;
 
-    // ?좉퇋: ?앹꽦 ??湲곕줉??usedTopics
+    // 신규: 생성 시 기록한 usedTopics
     const recorded = payload?.usedTopics?.[bucket] as string[] | undefined;
     if (recorded) used.push(...recorded.filter(Boolean));
 
-    // ?덇굅?? usedTopics媛 ?녿뜕 ?쒖젅 ??λ텇? ?섏씠濡쒕뱶?먯꽌 ?섏쭦?대궦??
+    // 레거시: usedTopics가 없던 시절 저장분은 페이로드에서 되짚어낸다.
     if (!recorded) {
       if (bucket === 'interview') {
         const interview = payload?.tasks?.find((t: any) => t.type === 'interview');
@@ -72,7 +70,7 @@ ${buildInspirationBlock(bucket === 'interview' ? 'speakingQ2' : 'conversation', 
 - Return ONLY a JSON array of strings, no markdown, no explanation`;
 
   const message = await client.messages.create({
-    model: getPremiumModel(),
+    model: 'claude-sonnet-4-6',
     max_tokens: 500,
     messages: [{ role: 'user', content: prompt }],
   });
@@ -99,7 +97,7 @@ export async function GET(req: Request) {
     );
   }
 
-  // listen_repeat? ?섎굹留??먮룞 ?좏깮, interview??怨좊? ???덇쾶 ?щ윭 媛?
+  // listen_repeat은 하나만 자동 선택, interview는 고를 수 있게 여러 개.
   const count = bucket === 'listen_repeat' ? 4 : 3;
 
   try {
@@ -114,8 +112,8 @@ export async function GET(req: Request) {
       existingCount: existing.length,
     });
   } catch (e: any) {
-    // 二쇱젣 異붿쿇??留됲????쒗뿕 ?앹꽦 ?먯껜瑜?紐??섍쾶 ?섎뒗 嫄?怨쇳븳 ?ㅽ뙣??
-    // ?대갚??二쇰릺 ?대뼡 寃쎈줈濡??붾뒗吏???뚮젮以??
+    // 주제 추천이 막혀서 시험 생성 자체를 못 하게 되는 건 과한 실패다.
+    // 폴백을 주되 어떤 경로로 왔는지는 알려준다.
     console.error('SPEAKING SUGGEST TOPICS ERROR:', e);
     const fallback = FALLBACK[bucket].slice(0, count);
     return NextResponse.json({
@@ -129,5 +127,3 @@ export async function GET(req: Request) {
     });
   }
 }
-
-

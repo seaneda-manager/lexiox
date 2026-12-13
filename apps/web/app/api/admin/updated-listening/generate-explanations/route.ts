@@ -1,4 +1,4 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { Anthropic } from "@anthropic-ai/sdk";
 
@@ -15,31 +15,31 @@ export async function POST(req: Request) {
       );
     }
 
-    const prompt = `?뚯꽦 ?ㅽ겕由쏀듃(transcript)? 臾몄젣(question), ?좏깮吏(choices)媛 二쇱뼱議뚯뒿?덈떎.
-媛??좏깮吏瑜?臾몃쾿 援ъ“???곕씪 吏곷룆吏곹빐?섍퀬, ?섎?瑜?遺꾩꽍?댁＜?몄슂.
+    const prompt = `음성 스크립트(transcript)와 문제(question), 선택지(choices)가 주어졌습니다.
+각 선택지를 문법 구조에 따라 직독직해하고, 의미를 분석해주세요.
 
-?뚯꽦 ?ㅽ겕由쏀듃:
+음성 스크립트:
 ${transcript}
 
-臾몄젣: ${question}
+문제: ${question}
 
-?좏깮吏:
+선택지:
 ${choices.map((c: any, i: number) => `${String.fromCharCode(65 + i)}. ${c.text}`).join("\n")}
 
-媛??좏깮吏瑜?"吏곷룆吏곹빐" ?ㅽ??쇰줈 遺꾩꽍?댁＜?몄슂:
-- 臾몃쾿 援ъ“ ?대━湲?(二쇱뼱+?숈궗, ?섏떇????
-- 吏곷룆吏곹빐 諛⑹떇?쇰줈 ?④퀎???댁꽍
-- ?듭떖 ?섎? 媛꾨떒??(1-2臾몄옣)
-- ?좎깮??寃?섏슜?대?濡??뺥솗??以묒떆
+각 선택지를 "직독직해" 스타일로 분석해주세요:
+- 문법 구조 살리기 (주어+동사, 수식어 등)
+- 직독직해 방식으로 단계적 해석
+- 핵심 의미 간단히 (1-2문장)
+- 선생님 검수용이므로 정확도 중시
 
-?묐떟 ?뺤떇:
-A. [吏곷룆吏곹빐 遺꾩꽍]
-B. [吏곷룆吏곹빐 遺꾩꽍]
-C. [吏곷룆吏곹빐 遺꾩꽍]
-D. [吏곷룆吏곹빐 遺꾩꽍]`;
+응답 형식:
+A. [직독직해 분석]
+B. [직독직해 분석]
+C. [직독직해 분석]
+D. [직독직해 분석]`;
 
     const message = await client.messages.create({
-      model: getPremiumModel(),
+      model: "claude-opus-5",
       max_tokens: 1024,
       messages: [
         {
@@ -79,5 +79,3 @@ D. [吏곷룆吏곹빐 遺꾩꽍]`;
     return Response.json({ error: e.message }, { status: 500 });
   }
 }
-
-

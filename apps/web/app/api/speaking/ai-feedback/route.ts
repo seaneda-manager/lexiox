@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServerSupabase } from "@/lib/supabase/server";
 import { logAnthropicUsage } from "@/lib/ai/logAnthropicUsage";
 
@@ -49,32 +47,32 @@ ${script}
 
 Please provide structured feedback in Korean with the following sections:
 
-### 1. ?꾩껜 ?됯? (Overall Assessment)
+### 1. 전체 평가 (Overall Assessment)
 Brief 2-3 sentence overall evaluation.
 
-### 2. Topic Sentence 遺꾩꽍
+### 2. Topic Sentence 분석
 Evaluate the opening topic sentence. Is it clear and direct? Provide an improved version if needed.
 
-### 3. ?댁쑀 & 洹쇨굅 (Reasons & Details)
+### 3. 이유 & 근거 (Reasons & Details)
 Analyze the reasons and supporting details. Are they specific and well-developed?
 
-### 4. 臾몃쾿 & ?쒗쁽 ?ㅻ쪟 (Grammar & Expression Errors)
+### 4. 문법 & 표현 오류 (Grammar & Expression Errors)
 List specific grammar mistakes with corrections. Format each as:
-- ?ㅻ쪟: [wrong] ???섏젙: [correct] (?ㅻ챸)
+- 오류: [wrong] → 수정: [correct] (설명)
 
-### 5. ?댄쐶 & ?쒗쁽 媛쒖꽑 (Vocabulary & Expression Improvements)
+### 5. 어휘 & 표현 개선 (Vocabulary & Expression Improvements)
 Suggest better vocabulary or idiomatic expressions for key phrases.
 
-### 6. 援ъ“ & ?쒓컙 ?쒖슜 (Structure & Time Management)
+### 6. 구조 & 시간 활용 (Structure & Time Management)
 Comment on response structure and completeness within time limits.
 
-### 7. ?듭떖 媛쒖꽑 ?ъ씤??(Key Improvement Points)
+### 7. 핵심 개선 포인트 (Key Improvement Points)
 3 most important things to focus on for the next attempt.
 
 Be specific, encouraging, and practical. Use Korean for explanations but keep English corrections in English.`;
 
     const message = await anthropic.messages.create({
-      model: getPremiumModel(),
+      model: "claude-opus-4-8",
       max_tokens: 2048,
       thinking: { type: "adaptive" },
       messages: [{ role: "user", content: prompt }],
@@ -98,5 +96,3 @@ Be specific, encouraging, and practical. Use Korean for explanations but keep En
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
-
-

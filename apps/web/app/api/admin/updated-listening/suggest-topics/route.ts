@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServiceSupabase } from '@/lib/supabase/service';
 import { buildInspirationBlock } from '@/lib/topicPool';
 import { fetchTestPayloads } from '@/lib/topicPool/usedTopics';
@@ -23,7 +21,7 @@ const KIND_TO_BUCKET: Record<TopicKind, Bucket> = {
   lecture2: 'lecture',
 };
 
-// DB????λ맂 湲곗〈 ?쒗뿕?ㅼ뿉??bucket(conversation/announcement/lecture)蹂꾨줈 ?대? ?곗씤 二쇱젣 議고쉶
+// DB에 저장된 기존 시험들에서 bucket(conversation/announcement/lecture)별로 이미 쓰인 주제 조회
 async function getExistingTopicsByBucket(): Promise<Record<Bucket, string[]>> {
   const sb = getServiceSupabase();
   const payloads = await fetchTestPayloads(sb, 'listening_tests_2026');
@@ -31,7 +29,7 @@ async function getExistingTopicsByBucket(): Promise<Record<Bucket, string[]>> {
   const result: Record<Bucket, string[]> = { conversation: [], announcement: [], lecture: [] };
 
   for (const payload of payloads as any[]) {
-    // ?ㅼ젣 留뚮뱾?댁쭊 ?ㅽ겕由쏀듃 ?쒕ぉ???λ????ｋ뒗??usedTopics媛 ?녿뒗 ????λ텇쨌?낅젰怨??щ씪吏?寃쎌슦 ?鍮?.
+    // 실제 만들어진 스크립트 제목도 장부에 넣는다(usedTopics가 없는 옛 저장분·입력과 달라진 경우 대비).
     const kindToBucket: Record<string, Bucket> = { conversation: 'conversation', announcement: 'announcement', academic_talk: 'lecture' };
     const items = [
       ...(payload?.modules ?? []).flatMap((m: any) => m?.items ?? []),
@@ -47,7 +45,7 @@ async function getExistingTopicsByBucket(): Promise<Record<Bucket, string[]>> {
       const used = payload?.meta?.usedTopics?.[bucket] as string[] | undefined;
       if (used) result[bucket].push(...used.filter(Boolean));
     }
-    // ?덇굅??payload ?명솚
+    // 레거시 payload 호환
     if (payload?.meta) {
       if (payload.meta.conversationTopic) result.conversation.push(payload.meta.conversationTopic);
       if (payload.meta.announcementTopic) result.announcement.push(payload.meta.announcementTopic);
@@ -60,7 +58,7 @@ async function getExistingTopicsByBucket(): Promise<Record<Bucket, string[]>> {
 
 async function callClaudeForTopics(prompt: string): Promise<any> {
   const message = await anthropic.messages.create({
-    model: getPremiumModel(),
+    model: 'claude-sonnet-4-6',
     max_tokens: 800,
     messages: [{ role: 'user', content: prompt }],
   });
@@ -78,7 +76,7 @@ async function callClaudeForTopics(prompt: string): Promise<any> {
   }
 }
 
-// ?? 湲곗〈: kind ?⑥쐞(4媛吏) 媛쒕퀎 ?꾨뱶 異붿쿇 ??????????????????????????????
+// ── 기존: kind 단위(4가지) 개별 필드 추천 ──────────────────────────────
 
 async function suggestTopics(kind: TopicKind, existingTopics: string[]): Promise<string[]> {
   const kindLabel: Record<TopicKind, string> = {
@@ -110,8 +108,12 @@ Generate ${Math.max(4, 5 - existingTopics.length)} new topic suggestions:`;
   return topics.filter((t) => typeof t === 'string' && t.trim().length > 0);
 }
 
-// ?? ?좉퇋: tier ?⑥쐞(module1/hard/easy) ?쇨큵 異붿쿇 ???????????????????????
-// ?ㅼ젣 臾몄젣 ?앹꽦(generate/route.ts)??module1/hard/easy 3洹몃９?쇰줈 ?섎돇??// ?쒕줈 ?ㅻⅨ ?꾨＼?꾪듃濡??앹꽦?섎뒗 寃껉낵 ?숈씪?섍쾶, 二쇱젣 異붿쿇??洹몃９ ?⑥쐞濡?// ??踰덉뿉 諛쏆븘??"?꾩껜 二쇱젣 ?먮룞梨꾩슦湲?媛 ?꾨뱶蹂??쒖감 ?몄텧(理쒕? 10?? ???// 3???몄텧濡??앸굹?꾨줉 ?쒕떎. Announcement??Module 2 Hard/Easy媛 怨듭쑀?섎?濡?// hard ?몄텧?먯꽌 ?④퍡 諛쏅뒗??
+// ── 신규: tier 단위(module1/hard/easy) 일괄 추천 ───────────────────────
+// 실제 문제 생성(generate/route.ts)이 module1/hard/easy 3그룹으로 나뉘어
+// 서로 다른 프롬프트로 생성되는 것과 동일하게, 주제 추천도 그룹 단위로
+// 한 번에 받아서 "전체 주제 자동채우기"가 필드별 순차 호출(최대 10회) 대신
+// 3회 호출로 끝나도록 한다. Announcement는 Module 2 Hard/Easy가 공유하므로
+// hard 호출에서 함께 받는다.
 
 async function suggestTopicsForTier(
   tier: Tier,
@@ -208,7 +210,7 @@ export async function POST(req: Request) {
       ? body.avoid.filter((t): t is string => typeof t === 'string' && t.trim().length > 0)
       : [];
 
-    // ?? tier ?⑥쐞(module1/hard/easy) ?쇨큵 異붿쿇 ??
+    // ── tier 단위(module1/hard/easy) 일괄 추천 ──
     if (body.tier) {
       if (!['module1', 'hard', 'easy'].includes(body.tier)) {
         return NextResponse.json(
@@ -228,7 +230,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ ok: true, tier: body.tier, topics });
     }
 
-    // ?? 湲곗〈: kind ?⑥쐞 媛쒕퀎 ?꾨뱶 異붿쿇 ??
+    // ── 기존: kind 단위 개별 필드 추천 ──
     const { kind } = body;
     if (!kind || !['conversation', 'announcement', 'lecture1', 'lecture2'].includes(kind)) {
       return NextResponse.json(
@@ -256,5 +258,3 @@ export async function POST(req: Request) {
     );
   }
 }
-
-

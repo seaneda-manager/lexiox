@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { randomUUID } from 'crypto';
 import { logAnthropicUsage } from '@/lib/ai/logAnthropicUsage';
 
@@ -26,31 +24,31 @@ export async function POST(req: Request) {
 
     const prompt = `You are an expert Updated TOEFL Writing content creator. Generate a complete Updated TOEFL Writing test JSON with exactly 3 tasks.
 
-Task 1 ??Build a Sentence (10 questions, 6 min 50 sec global timer):
-Optional setting hint (may be empty): "${buildSentenceTopic}" ??use it for AT MOST ONE of the 10 questions (e.g. q1). The other 9 questions must use completely different settings. Never build the whole task around this hint.
+Task 1 — Build a Sentence (10 questions, 6 min 50 sec global timer):
+Optional setting hint (may be empty): "${buildSentenceTopic}" — use it for AT MOST ONE of the 10 questions (e.g. q1). The other 9 questions must use completely different settings. Never build the whole task around this hint.
 Pick 10 DIFFERENT settings, e.g.: campus library, flight delay, dorm roommate, lab report, restaurant order, bank/phone plan, job fair, gym membership, museum trip, group project, apartment repair, weather/commute, online shopping return, doctor appointment.
 
 This task is NOT one themed essay. EVERY question is an independent mini-conversation:
 - Each of the 10 questions has its OWN situation and topic (e.g. a library, a flight delay, a lab, a roommate, a job fair...). Do NOT reuse one situation across questions; the 10 contexts must all differ.
-- contextLeadIn is the other speaker's short line (a question or statement), written like "A: ..." ??the test taker builds the reply that answers it.
+- contextLeadIn is the other speaker's short line (a question or statement), written like "A: ..." — the test taker builds the reply that answers it.
 - CONVERSATION COHERENCE (critical): the built sentence must be a natural, direct reply to the A line, as if you read the two lines aloud as a real dialogue. If A asks a question, B's sentence must answer it or respond to it. If A makes a statement, B's sentence must be a natural reaction or follow-up to that statement. Design A's line FIRST so that B's target structure is the obvious thing to say next; never attach an unrelated A line to a sentence you already wrote.
   BAD: A: "Excuse me, do you work here at the pharmacy?"  B: "Can you recommend a good cold medicine for me?"  (B ignores A's question)
   GOOD: A: "Hello! How can I help you today?"  B: "Can you recommend a good cold medicine for me?"
   Before finalizing each question, re-read A then B once; if B does not clearly follow from A, rewrite A.
 - contextLeadOut is usually "" (empty) because the built sentence IS the whole reply.
 - Each question has:
-  ??tokens: the pieces that form the correct answer, IN CORRECT ORDER
-  ??correctOrder: array of those token ids in the correct order (same order as tokens)
-  ??distractors: 0-2 extra tokens that are NOT part of the answer (see below)
-  ??punctuation: sentence-final punctuation ("?" or "." or "") ??NOT a token
+  • tokens: the pieces that form the correct answer, IN CORRECT ORDER
+  • correctOrder: array of those token ids in the correct order (same order as tokens)
+  • distractors: 0-2 extra tokens that are NOT part of the answer (see below)
+  • punctuation: sentence-final punctuation ("?" or "." or "") — NOT a token
 
-GRAMMAR FOCUS ??this task tests word order and structure, not creativity. Across the 10 questions cover a spread of these (each question tests ONE main structure):
+GRAMMAR FOCUS — this task tests word order and structure, not creativity. Across the 10 questions cover a spread of these (each question tests ONE main structure):
   indirect (embedded) questions ("Could you tell me where the library is?"), relative clauses (who/which/that/whose),
   inverted conditionals / subjunctive ("Had I known..., I would have..."), negative inversion ("Never have I seen..."),
   passive voice, perfect tenses, comparatives, reported speech, "wish"/"would rather" patterns, noun clauses ("what she said"),
   and ordinary wh-questions with auxiliaries. Answers may be statements or questions.
 
-CRITICAL ??how to split into tokens (ETS "words or phrases" rule):
+CRITICAL — how to split into tokens (ETS "words or phrases" rule):
 Split every answer into 5-8 tokens. Each token is {"id","text","type"} where type is "WORD" or "PHRASE".
 
 Use type "WORD" (a single word, never grouped) for anything that carries word-order or
@@ -76,7 +74,7 @@ wrong choice for that slot (wrong tense/form, an extra auxiliary, a wrong prepos
 a second valid answer: with it, the sentence must become ungrammatical or change the meaning. Ids start with "d".
 Questions without distractors use "distractors": []. Distractors are NEVER listed in tokens or correctOrder.
 
-Every token in tokens is used exactly once in the correct answer ??the item is scored all-or-nothing,
+Every token in tokens is used exactly once in the correct answer — the item is scored all-or-nothing,
 1 point, with no partial credit.
 
 - Sentences should be natural English
@@ -91,7 +89,7 @@ Example of a correctly split question (with one distractor):
   correctOrder: ["t1","t2","t3","t4","t5"]   punctuation: "?"
   distractors: [{"id":"d1","text":"did","type":"WORD"}]
 
-Task 2 ??Write an Email (7 minutes):
+Task 2 — Write an Email (7 minutes):
 Topic: "${emailTopic}"
 - recipient: full name and title (e.g., "Professor Sarah Henderson")
 - recipientEmail: realistic academic email (e.g., "s.henderson@university.edu")
@@ -100,12 +98,12 @@ Topic: "${emailTopic}"
 - hints: exactly 3 bullet points describing what the email must include
 - wordLimit: { min: 100, max: 120 }
 
-Task 3 ??Academic Discussion (1 question, Q12, 10 minutes):
+Task 3 — Academic Discussion (1 question, Q12, 10 minutes):
 Topic: "${academicTopic}"
 - professorName: full name with title (e.g., "Dr. Anna Smith")
 - professorPrompt: 1-2 sentence discussion question (thought-provoking, open-ended)
 - studentPosts: exactly 2 students with contrasting viewpoints
-  ??Each: id, author (first name only), content (2-3 sentences, natural student writing)
+  • Each: id, author (first name only), content (2-3 sentences, natural student writing)
 - wordLimit: { min: 120, max: 300 }
 - recommendedTimeSeconds: 600 (10 minutes)
 
@@ -114,7 +112,7 @@ Return ONLY valid JSON, no markdown, no explanation:
 {
   "meta": {
     "id": "auto",
-    "label": "Updated Writing ??[short descriptive label]",
+    "label": "Updated Writing – [short descriptive label]",
     "examEra": "ibt_2026"
   },
   "items": [
@@ -174,7 +172,7 @@ Return ONLY valid JSON, no markdown, no explanation:
   ]
 }`;
 
-    // 援ъ“ 寃利???Build a Sentence???뺣떟???좏겙 id 諛곗뿴?대씪 ?닿툔?섎㈃ 梨꾩젏??遺덇??ν빐吏꾨떎.
+    // 구조 검증 — Build a Sentence는 정답이 토큰 id 배열이라 어긋나면 채점이 불가능해진다.
     const check = (pl: any): string[] => {
       const issues: string[] = [];
       const bs = pl?.items?.find((t: any) => t.taskKind === 'build_a_sentence');
@@ -202,7 +200,7 @@ Return ONLY valid JSON, no markdown, no explanation:
     for (let attempt = 1; attempt <= 3; attempt++) {
       const retryNote = attempt > 1 ? `\n\nYour previous answer failed validation: ${issues.join('; ')}. Fix these and return the full JSON again.` : '';
       const message = await client.messages.create({
-        model: getPremiumModel(),
+        model: 'claude-sonnet-4-6',
         max_tokens: 7500,
         messages: [{ role: 'user', content: prompt + retryNote }],
       });
@@ -216,12 +214,12 @@ Return ONLY valid JSON, no markdown, no explanation:
       if (issues.length === 0) break;
     }
     if (issues.length > 0) {
-      return NextResponse.json({ ok: false, error: `Writing ?앹꽦 寃利??ㅽ뙣 (3???ъ떆????: ${issues.join('; ')}` }, { status: 500 });
+      return NextResponse.json({ ok: false, error: `Writing 생성 검증 실패 (3회 재시도 후): ${issues.join('; ')}` }, { status: 500 });
     }
 
     const id = randomUUID();
     payload.meta.id = id;
-    // 二쇱젣 異붿쿇??以묐났???쇳븷 ???덈룄濡??대쾲???뚮퉬??二쇱젣瑜??④릿??
+    // 주제 추천이 중복을 피할 수 있도록 이번에 소비한 주제를 남긴다.
     payload.meta.usedTopics = {
       build_sentence: buildSentenceTopic?.trim() ? [buildSentenceTopic] : [],
       email: [emailTopic],
@@ -233,5 +231,3 @@ Return ONLY valid JSON, no markdown, no explanation:
     return NextResponse.json({ ok: false, error: e.message }, { status: 500 });
   }
 }
-
-

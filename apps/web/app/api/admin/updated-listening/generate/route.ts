@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { randomUUID } from 'crypto';
 import { createClient } from '@supabase/supabase-js';
 import { shuffleAllChoicesInPayload } from '@/lib/utils/validateAnswerDistribution';
@@ -12,18 +10,20 @@ import { verifyListeningQuestions } from '@/lib/listening/questionQA';
 import { collectUsedTopics, fetchTestPayloads } from '@/lib/topicPool/usedTopics';
 import { buildChooseResponseDiversityBlock, collectChooseResponseUtterances } from '@/lib/listening/diversity';
 
-// ?ㅻ뵒?ㅻ뒗 ???쇱슦?몄뿉???앹꽦?섏? ?딅뒗??(?ㅽ겕由쏀듃/臾몄젣留??앹꽦).
-// ?ㅼ젣 TTS ?앹꽦? admin??edit ?섏씠吏?먯꽌 ?몃옓蹂꾨줈 ?몃━嫄고븯??// /api/admin/updated-listening/generate-audio ?붾뱶?ъ씤????怨녹뿉?쒕쭔 泥섎━?쒕떎.
+// 오디오는 이 라우트에서 생성하지 않는다 (스크립트/문제만 생성).
+// 실제 TTS 생성은 admin이 edit 페이지에서 트랙별로 트리거하는
+// /api/admin/updated-listening/generate-audio 엔드포인트 한 곳에서만 처리한다.
 
 export const runtime = 'nodejs';
-export const maxDuration = 300; // ?앹꽦 3蹂묐젹 + ?뺣떟 釉붾씪?몃뱶 寃利?
+export const maxDuration = 300; // 생성 3병렬 + 정답 블라인드 검증
+
 const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder' });
 
 const CHOOSE_RESPONSE_INSTRUCTIONS = (count: string, difficultyNote: string) => `## TASK 1: Listen and Choose a Response
 Create ${count} individual single-utterance QUESTIONS, grouped under ONE track (id "t1").
 IMPORTANT: This is NOT a comprehension question with a written stem. The student hears ONE
 spoken line (a statement, question, or remark from someone), and the 4 choices are possible
-RESPONSES/REACTIONS to that line ??the student picks whichever response best fits what they
+RESPONSES/REACTIONS to that line — the student picks whichever response best fits what they
 heard. There is NO written question text shown on screen; the audio itself IS the question.
 Each question is a SEPARATE spoken utterance and needs its OWN "transcript" field
 (unlike other tasks, where all questions share one track-level transcript).
@@ -41,7 +41,7 @@ Each question is a SEPARATE spoken utterance and needs its OWN "transcript" fiel
   * Asking for directions, recommendations, advice
   * Disagreeing politely, making excuses, changing plans
   * Borrowing items, returning things, solving problems
-  * Any other common campus/daily life situation ??EXCEPT administrative deadlines/schedule changes (overused)
+  * Any other common campus/daily life situation — EXCEPT administrative deadlines/schedule changes (overused)
 
 For each choice: include trapType (null|word_trap|overstatement|not_mentioned)
 Example trapTypes:
@@ -73,15 +73,15 @@ Examples:
   ]
 }
 Note: In this example, c2 is correct. In other questions, make c1, c3, or c4 correct instead. RANDOMIZE.
-Leave "stem" as an empty string "" ??do not write a meta-question like "What does the speaker imply?".
+Leave "stem" as an empty string "" — do not write a meta-question like "What does the speaker imply?".
 The 4 "choices" must themselves read like natural spoken responses (not descriptions of responses).`;
 
 const RESPONSE_FORMAT_CRITICAL = `CRITICAL:
 - Escape all special characters (quotes, newlines)
 - Return ONLY JSON, no markdown or explanations
-- **Each choice MUST have "correct" boolean ??set EXACTLY ONE choice per question to "correct": true, ALL others to "correct": false (not "isCorrect")**
-- For t1 (choose_response) ONLY: each question in "questions[]" MUST have its own "transcript" field (a single spoken sentence) AND its own "testingSeconds" (15-30). Leave the t1 track-level "transcript" as an empty string and "audioSeconds" as 0 ??audio is generated per-question, not per-track.
-- For all other tracks: keep ONE track-level "transcript" and "audioSeconds" (questions do NOT need their own transcript). Each question in these tracks still needs its own "testingSeconds" (35-45) ??the answer timer resets to this value each time the student moves to a new question.`;
+- **Each choice MUST have "correct" boolean — set EXACTLY ONE choice per question to "correct": true, ALL others to "correct": false (not "isCorrect")**
+- For t1 (choose_response) ONLY: each question in "questions[]" MUST have its own "transcript" field (a single spoken sentence) AND its own "testingSeconds" (15-30). Leave the t1 track-level "transcript" as an empty string and "audioSeconds" as 0 — audio is generated per-question, not per-track.
+- For all other tracks: keep ONE track-level "transcript" and "audioSeconds" (questions do NOT need their own transcript). Each question in these tracks still needs its own "testingSeconds" (35-45) — the answer timer resets to this value each time the student moves to a new question.`;
 
 type ModuleTopics = {
   conversationTopic?: string;
@@ -97,7 +97,7 @@ function buildModule1Prompt(topics: ModuleTopics, existingTopics: string[] = [])
   const { conversationTopic, announcementTopic, lectureTopic1 } = topics;
   return `You are an expert Updated TOEFL iBT Listening (2026 Module 1 - Common Baseline for All Students) content creator.
 
-Generate a complete Module 1 test with this exact structure (INTERMEDIATE difficulty ??all students take this module):
+Generate a complete Module 1 test with this exact structure (INTERMEDIATE difficulty — all students take this module):
 - Task 1: Choose a Response (5-7 individual items)
 - Task 2: Conversation (1 passage, 3-4 questions)
 - Task 3: Announcement (1 passage, 3 questions)
@@ -119,7 +119,7 @@ TOPICS PROVIDED:
 - Announcement topic: "${announcementTopic}"
 - Academic Lecture topic: "${lectureTopic1}"
 
-**DIFFICULTY: INTERMEDIATE** (balance comprehension with moderate academic vocabulary ??not too easy, not too hard)
+**DIFFICULTY: INTERMEDIATE** (balance comprehension with moderate academic vocabulary — not too easy, not too hard)
 
 ---
 
@@ -258,7 +258,7 @@ ${CHOOSE_RESPONSE_INSTRUCTIONS('3-5', 'Difficulty: Hard (requires pragmatic unde
 - Task 3 topic: "${announcementTopic2}"
 - Duration each: 45-70 seconds
 - Exactly 2 questions per passage, each with its own "testingSeconds" (35-45)
-- Difficulty: Hard ??involves rule changes, exceptions, or conditional policies (more complex than a simple factual notice)
+- Difficulty: Hard — involves rule changes, exceptions, or conditional policies (more complex than a simple factual notice)
 
 **Question Types**: detail, purpose, or condition-based inference
 
@@ -481,14 +481,14 @@ async function generateModule(part: 'module1' | 'hard' | 'easy', topics: ModuleT
     part === 'module1' ? buildModule1Prompt(topics, existingTopics) :
     part === 'hard' ? buildHardPrompt(topics, existingTopics) :
     buildEasyPrompt(topics, existingTopics);
-  // Task 1 ?뚯옱 媛뺤젣 諛곗젙(+湲곗〈 諛쒗솕 湲고뵾). ?묐떟 ?뺤떇 吏???욎뿉 ?쇱썙 ?ｌ뼱 JSON 洹쒖튃??留덉?留됱뿉 ?ㅺ쾶 ?쒕떎.
+  // Task 1 소재 강제 배정(+기존 발화 기피). 응답 형식 지시 앞에 끼워 넣어 JSON 규칙이 마지막에 오게 한다.
   const seedCount = part === 'hard' ? 5 : 7;
   const diversity = buildChooseResponseDiversityBlock(seedCount, avoidUtterances);
   const fmtIdx = basePrompt.indexOf('## RESPONSE FORMAT');
   const prompt = fmtIdx > 0 ? basePrompt.slice(0, fmtIdx) + diversity + '\n---\n\n' + basePrompt.slice(fmtIdx) : basePrompt + diversity;
 
   const message = await anthropic.messages.create({
-    model: getPremiumModel(),
+    model: 'claude-sonnet-4-6',
     max_tokens: 16000,
     messages: [{ role: 'user', content: prompt }],
   });
@@ -534,17 +534,17 @@ export async function POST(req: Request) {
       };
     };
 
-    // Validate Module 1 (conversation + 1 lecture + announcement ??3 topics)
+    // Validate Module 1 (conversation + 1 lecture + announcement — 3 topics)
     if (!module1?.conversationTopic?.trim() || !module1?.announcementTopic?.trim() ||
         !module1?.lectureTopic1?.trim()) {
       return NextResponse.json({ ok: false, error: 'Module 1: Conversation/Announcement/Lecture topics required' }, { status: 400 });
     }
 
-    // Validate Module 2 (conversation횞3 + announcement횞2 + lecture횞2 ??7 topics)
+    // Validate Module 2 (conversation×3 + announcement×2 + lecture×2 — 7 topics)
     if (!module2?.conversationTopic?.trim() || !module2?.conversationTopic2?.trim() || !module2?.conversationTopic3?.trim() ||
         !module2?.announcementTopic?.trim() || !module2?.announcementTopic2?.trim() ||
         !module2?.lectureTopic1?.trim() || !module2?.lectureTopic2?.trim()) {
-      return NextResponse.json({ ok: false, error: 'Module 2: All 7 topics required (Conversation횞3, Announcement횞2, Lecture횞2)' }, { status: 400 });
+      return NextResponse.json({ ok: false, error: 'Module 2: All 7 topics required (Conversation×3, Announcement×2, Lecture×2)' }, { status: 400 });
     }
 
     console.log('[Generate] Starting Module 1 + Module 2 (Hard + Easy) generation...');
@@ -554,11 +554,11 @@ export async function POST(req: Request) {
       process.env.NEXT_PUBLIC_SUPABASE_URL || '',
       process.env.SUPABASE_SERVICE_ROLE_KEY || ''
     );
-    // ?꾩껜 ?대젰 ?λ?(usedTopics + ?ㅼ젣 ?ㅽ겕由쏀듃 ?쒕ぉ). 湲곌컙 ?쒗븳 ?놁씠 理쒖떊?쒖쑝濡?紐⑥???
+    // 전체 이력 장부(usedTopics + 실제 스크립트 제목). 기간 제한 없이 최신순으로 모은다.
     const existingPayloads = await fetchTestPayloads(supabase, 'listening_tests_2026');
     const existingTopics = collectUsedTopics(existingPayloads, 150);
 
-    // (二쇱쓽) ?대쾲??諛곗젙??二쇱젣瑜?湲고뵾 紐⑸줉???ｌ쑝硫??꾨＼?꾪듃媛 "??二쇱젣濡??⑤씪"? "?곗? 留덈씪"瑜??숈떆??留먰븳?????ｌ? ?딅뒗??
+    // (주의) 이번에 배정된 주제를 기피 목록에 넣으면 프롬프트가 "이 주제로 써라"와 "쓰지 마라"를 동시에 말한다 → 넣지 않는다.
     const avoidUtterances = collectChooseResponseUtterances(existingPayloads, 40);
 
     // Generate Module 1, Module 2 Hard, and Module 2 Easy in parallel
@@ -583,7 +583,7 @@ export async function POST(req: Request) {
       }, existingTopics, avoidUtterances),
     ]);
 
-    console.log(`[Generate] Items received ??module1: ${module1Items.length}, hard: ${hardItems.length}, easy: ${easyItems.length}`);
+    console.log(`[Generate] Items received — module1: ${module1Items.length}, hard: ${hardItems.length}, easy: ${easyItems.length}`);
 
     if (!module1Items || module1Items.length === 0) {
       throw new Error('Module 1 generation returned no items (Claude response may have been malformed or truncated)');
@@ -597,8 +597,10 @@ export async function POST(req: Request) {
 
     const testId = randomUUID();
 
-    // ???뺣떟 ?꾩튂 臾댁옉?꾪솕 ???⑦꽩 媛먯? 諛⑹떇(validateAndShuffleIfNeeded)? "?꾩껜?곸쑝濡?    // ?뱀젙 ?좏깮吏???좊━?? ?듦퀎???몄쨷??紐??↔퀬, ?≫엳?붾씪???대? ?앹꽦???뺣떟 湲??    // 臾띠쓬 ?덉뿉???щ같?대쭔 ?댁꽌 ?좊┝ ?먯껜??紐?怨좎낀??lib/utils/validateAnswerDistribution.ts
-    // 李멸퀬). 留?臾몄젣??choices 諛곗뿴 ?먯껜瑜?臾댁“嫄??욌뒗 諛⑹떇?쇰줈 援먯껜.
+    // ✅ 정답 위치 무작위화 — 패턴 감지 방식(validateAndShuffleIfNeeded)은 "전체적으로
+    // 특정 선택지에 쏠리는" 통계적 편중을 못 잡고, 잡히더라도 이미 생성된 정답 글자
+    // 묶음 안에서 재배열만 해서 쏠림 자체는 못 고쳤다(lib/utils/validateAnswerDistribution.ts
+    // 참고). 매 문제의 choices 배열 자체를 무조건 섞는 방식으로 교체.
     ensureCorrectChoiceExists(module1Items);
     ensureCorrectChoiceExists(hardItems);
     ensureCorrectChoiceExists(easyItems);
@@ -606,12 +608,13 @@ export async function POST(req: Request) {
     shuffleAllChoicesInPayload(hardItems);
     shuffleAllChoicesInPayload(easyItems);
 
-    // ?ㅻ뵒?ㅻ뒗 ?ш린???앹꽦?섏? ?딅뒗?? ?ㅽ겕由쏀듃/臾몄젣留?留뚮뱾怨? admin??edit ?섏씠吏?먯꽌
-    // ?댁슜??寃?좏븳 ???몃옓蹂꾨줈 "?렒 ?뚯꽦?앹꽦" 踰꾪듉???뚮윭 媛쒕퀎 ?앹꽦?섎룄濡??쒕떎.
-    // (紐⑤뱺 ?ㅻ뵒??愿??濡쒖쭅? generate-audio ?붾뱶?ъ씤????怨녹뿉留??덈룄濡??좎?)
-    // Claude媛 諛섑솚?섎뒗 item?먮룄 ?먯껜 "id": "t1"/"t2"... ?꾨뱶媛 ?ㅼ뼱?덉쑝誘濡?
-    // 諛섎뱶???ㅽ봽?덈뱶 ?ㅼ뿉 id瑜?吏?뺥빐 怨좎쑀 prefix-id濡???뼱?⑥빞 ?쒕떎.
-    // (?ㅽ봽?덈뱶媛 ?ㅼ뿉 ?ㅻ㈃ Claude??id媛 ?닿꺼??Module1/Hard/Easy媛 ?쒕줈 媛숈? id "t3"瑜?    // 怨듭쑀?섍쾶 ?섍퀬, ?쒕줈 ?ㅻⅨ ?몃옓???ㅽ겕由쏀듃/?ㅻ뵒?ㅺ? ?ㅼ꽎?대뒗 ?ш컖??踰꾧렇媛 ?앷릿??
+    // 오디오는 여기서 생성하지 않는다. 스크립트/문제만 만들고, admin이 edit 페이지에서
+    // 내용을 검토한 뒤 트랙별로 "🎧 음성생성" 버튼을 눌러 개별 생성하도록 한다.
+    // (모든 오디오 관련 로직은 generate-audio 엔드포인트 한 곳에만 있도록 유지)
+    // Claude가 반환하는 item에도 자체 "id": "t1"/"t2"... 필드가 들어있으므로,
+    // 반드시 스프레드 뒤에 id를 지정해 고유 prefix-id로 덮어써야 한다.
+    // (스프레드가 뒤에 오면 Claude의 id가 이겨서 Module1/Hard/Easy가 서로 같은 id "t3"를
+    // 공유하게 되고, 서로 다른 트랙의 스크립트/오디오가 뒤섞이는 심각한 버그가 생긴다)
     const buildTracks = (items: any[], prefix: string) =>
       items.map((item, i) => ({
         ...item,
@@ -624,7 +627,7 @@ export async function POST(req: Request) {
     let hardTracks = buildTracks(hardItems, 'm2h');
     let easyTracks = buildTracks(easyItems, 'm2e');
 
-    // ???뺣떟 釉붾씪?몃뱶 寃利??ㅽ겕由쏀듃留?蹂닿퀬 ?ㅼ떆 ????ㅼ? ?議?. ?ㅽ뙣?대룄 ?앹꽦? ?깃났 泥섎━.
+    // ✅ 정답 블라인드 검증(스크립트만 보고 다시 풀어 키와 대조). 실패해도 생성은 성공 처리.
     let qa: unknown = null;
     try {
       qa = await verifyListeningQuestions([module1Tracks, hardTracks, easyTracks], anthropic);
@@ -672,9 +675,9 @@ export async function POST(req: Request) {
   }
 }
 
-// ??Claude媛 ?뺣떟???섎굹???쒖떆 ????臾몄젣媛 ?덉쑝硫??쒕Ь) 臾댁옉?꾨줈 ?섎굹瑜??뺣떟 泥섎━?쒕떎.
-// 遺꾪룷瑜?留욎텛??濡쒖쭅(shuffleAllChoicesInPayload)怨쇰뒗 蹂꾧컻???덉쟾?μ튂 ??洹멸굔 ?대? ?덈뒗
-// ?뺣떟???대뵒???볦쓣吏 ?욌뒗 寃껊퓧?대씪,?좎큹???뺣떟 ?쒖떆媛 ?녿뒗 臾몄젣??紐?怨좎튇??
+// ✅ Claude가 정답을 하나도 표시 안 한 문제가 있으면(드묾) 무작위로 하나를 정답 처리한다.
+// 분포를 맞추는 로직(shuffleAllChoicesInPayload)과는 별개의 안전장치 — 그건 이미 있는
+// 정답을 어디에 놓을지 섞는 것뿐이라,애초에 정답 표시가 없는 문제는 못 고친다.
 function ensureCorrectChoiceExists(items: any[]): void {
   items.forEach((item: any) => {
     if (!Array.isArray(item.questions)) return;
@@ -687,5 +690,3 @@ function ensureCorrectChoiceExists(items: any[]): void {
     });
   });
 }
-
-

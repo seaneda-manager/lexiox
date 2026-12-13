@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 type ValidationIssue = {
   index: number;
@@ -45,7 +43,7 @@ export async function POST(request: NextRequest) {
 
     // Prepare validation prompt
     const wordsJson = words
-      .map((w, idx) => `${idx}: "${w.word}" ??"${w.meaning}"`)
+      .map((w, idx) => `${idx}: "${w.word}" → "${w.meaning}"`)
       .join("\n");
 
     const prompt = `You are a Korean-English vocabulary validator. Analyze these word-meaning pairs and identify issues.
@@ -53,11 +51,11 @@ export async function POST(request: NextRequest) {
 VALIDATION RULES:
 1. Comma (,) or semicolon (;) separates multiple meanings (both are valid)
 2. Parentheses (...) are modifiers/examples, NOT separate meanings
-   - "(?쒓컙, ???깆쓣) ?뚮퉬?섎떎" = 1 valid meaning
-   - "(紐낆궗)" alone without other meaning = ERROR
+   - "(시간, 돈 등을) 소비하다" = 1 valid meaning
+   - "(명사)" alone without other meaning = ERROR
 3. Ellipsis (...) is a placeholder, part of the meaning
-   - "...瑜?紐낆떆?섎떎" = 1 valid meaning
-   - "...瑜? alone without verb/adjective = ERROR
+   - "...를 명시하다" = 1 valid meaning
+   - "...를" alone without verb/adjective = ERROR
 4. Check for broken Korean characters (mojibake)
 5. Each meaning should be complete after removing parentheses
 6. No leading/trailing commas, no double commas, no trailing ellipsis
@@ -93,7 +91,7 @@ Examples of issues to detect:
 Return ONLY the JSON array, no explanation.`;
 
     const message = await client.messages.create({
-      model: getPremiumModel(),
+      model: "claude-sonnet-4-6",
       max_tokens: 4000,
       messages: [
         {
@@ -143,5 +141,3 @@ Return ONLY the JSON array, no explanation.`;
     );
   }
 }
-
-

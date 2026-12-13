@@ -85,9 +85,8 @@ def outline(text, weight, color):
     chrome = shutil.which("chrome") or r"C:\Program Files\Google\Chrome\Application\chrome.exe"
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
         page, pdf = Path(tmp) / "t.html", Path(tmp) / "t.pdf"
-        width = max(1200, 130 * len(text) + 80)
         page.write_text(
-            f'<meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>@page{{size:{width}px 300px;margin:0}}'
+            f'<meta charset="utf-8"><link rel="stylesheet" href="{FONT}"><style>@page{{size:1200px 300px;margin:0}}'
             f"body{{margin:40px;font:{weight} 120px/1.4 Pretendard;color:{color};white-space:nowrap}}</style>{text}",
             encoding="utf-8")
         subprocess.run(

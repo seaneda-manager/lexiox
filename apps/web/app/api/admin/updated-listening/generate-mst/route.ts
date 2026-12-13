@@ -1,10 +1,8 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 // apps/web/app/api/admin/updated-listening/generate-mst/route.ts
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { ElevenLabsClient } from "elevenlabs";
 import { createClient } from "@supabase/supabase-js";
 import { randomUUID } from "crypto";
@@ -53,7 +51,7 @@ type Composition = {
   academicLecture: number;    // 4 questions each
 };
 
-// 湲곕낯 援ъ꽦 ??admin??composition????蹂대궡硫???媛믪쓣 ?
+// 기본 구성 — admin이 composition을 안 보내면 이 값을 씀
 const DEFAULT_COMPOSITION: Record<Part, Composition> = {
   module1: { chooseBestResponse: 8, conversation: 4, announcement: 0, academicLecture: 1 },
   hard: { chooseBestResponse: 3, conversation: 2, announcement: 0, academicLecture: 2 },
@@ -75,18 +73,18 @@ function totalItems(c: Composition): number {
   return c.chooseBestResponse + c.conversation + c.announcement + c.academicLecture;
 }
 
-const CHOOSE_BEST_RESPONSE_SPEC = (n: number) => `"choose_best_response" ??generate ${n} items. Each item is ONE short spoken prompt (a question or statement) + exactly 1 question with 4 choices (the 4 choices ARE the possible spoken responses; stem "Choose the best response.").
+const CHOOSE_BEST_RESPONSE_SPEC = (n: number) => `"choose_best_response" — generate ${n} items. Each item is ONE short spoken prompt (a question or statement) + exactly 1 question with 4 choices (the 4 choices ARE the possible spoken responses; stem "Choose the best response.").
 Cover these sub-categories, one per item where possible (cycle through them again with a fresh scenario if you need more than 8): request, auxiliary_verb_question, where_question, informative_statement, who_question, be_verb_question, how_question, advisory_statement.
-Answer design ??MIX styles, don't make every one indirect or every one direct:
-- Sometimes indirect (implicature/condition/deflection) ??e.g. Q: "How many sessions are going to be offered this semester in total?" A: "It depends mainly on the professor's teaching schedule." / Q: "Would you mind helping me set up the projector?" A: "Let me wrap up this email first."
-- Sometimes fairly direct, naturally phrased ??e.g. Q: "Where is the desk to register for membership?" A: "I believe it's in the main lobby." / Q: "Who is attending the board meeting tomorrow?" A: "The executives will be there."
-- Distractors answer the WRONG dimension of the question (time instead of place, person instead of reason, etc.) ??make them genuinely tempting.`;
+Answer design — MIX styles, don't make every one indirect or every one direct:
+- Sometimes indirect (implicature/condition/deflection) — e.g. Q: "How many sessions are going to be offered this semester in total?" A: "It depends mainly on the professor's teaching schedule." / Q: "Would you mind helping me set up the projector?" A: "Let me wrap up this email first."
+- Sometimes fairly direct, naturally phrased — e.g. Q: "Where is the desk to register for membership?" A: "I believe it's in the main lobby." / Q: "Who is attending the board meeting tomorrow?" A: "The executives will be there."
+- Distractors answer the WRONG dimension of the question (time instead of place, person instead of reason, etc.) — make them genuinely tempting.`;
 
-const CONVERSATION_SPEC = (n: number) => `"conversation" ??generate ${n} items. Each is a natural 2-speaker spoken exchange (~100-150 words), 2 questions per item (types like main_topic and detail/attitude ??e.g. "What event are the speakers discussing?", "What does the woman think about the layoffs?"). Choices should be well-crafted and non-trivial ??distractors paraphrase something said but distort it subtly (wrong speaker, wrong degree, wrong cause).`;
+const CONVERSATION_SPEC = (n: number) => `"conversation" — generate ${n} items. Each is a natural 2-speaker spoken exchange (~100-150 words), 2 questions per item (types like main_topic and detail/attitude — e.g. "What event are the speakers discussing?", "What does the woman think about the layoffs?"). Choices should be well-crafted and non-trivial — distractors paraphrase something said but distort it subtly (wrong speaker, wrong degree, wrong cause).`;
 
-const ANNOUNCEMENT_SPEC = (n: number) => `"announcement" ??generate ${n} items. Each is a short single-speaker spoken announcement or message in a campus context (classroom announcement, student meeting announcement, club/dorm notice, etc.), ~80-120 words, 2 questions per item (detail/purpose types).`;
+const ANNOUNCEMENT_SPEC = (n: number) => `"announcement" — generate ${n} items. Each is a short single-speaker spoken announcement or message in a campus context (classroom announcement, student meeting announcement, club/dorm notice, etc.), ~80-120 words, 2 questions per item (detail/purpose types).`;
 
-const LECTURE_SPEC = (n: number) => `"academic_lecture" ??generate ${n} item(s). Each is a professor monologue (~220-280 words) on an academic topic, with exactly 4 questions per item, covering: main_topic (e.g. "What can researchers learn about ~ from this lecture?" / "What is the lecture mainly about?"), a detail/inference type, a function/reason type (e.g. "Why does the speaker mention ~?"), and an organization/prediction type (e.g. "What aspect of ~ will the speaker discuss next?").`;
+const LECTURE_SPEC = (n: number) => `"academic_lecture" — generate ${n} item(s). Each is a professor monologue (~220-280 words) on an academic topic, with exactly 4 questions per item, covering: main_topic (e.g. "What can researchers learn about ~ from this lecture?" / "What is the lecture mainly about?"), a detail/inference type, a function/reason type (e.g. "Why does the speaker mention ~?"), and an organization/prediction type (e.g. "What aspect of ~ will the speaker discuss next?").`;
 
 function buildPrompt(part: Part, topic: string, comp: Composition): { prompt: string; expectedItems: number } {
   const sections: string[] = [];
@@ -100,8 +98,8 @@ function buildPrompt(part: Part, topic: string, comp: Composition): { prompt: st
 
   const branchNote =
     part === "module1"
-      ? "Stage 1 (Module 1) ??always administered to every student."
-      : `Stage 2 ??${part.toUpperCase()} branch (administered only to students who scored ${part === "hard" ? "at or above" : "below"} the Stage 1 cutoff). Make the content noticeably ${part === "hard" ? "harder" : "easier"} than typical Stage 1 material.`;
+      ? "Stage 1 (Module 1) — always administered to every student."
+      : `Stage 2 — ${part.toUpperCase()} branch (administered only to students who scored ${part === "hard" ? "at or above" : "below"} the Stage 1 cutoff). Make the content noticeably ${part === "hard" ? "harder" : "easier"} than typical Stage 1 material.`;
 
   return {
     expectedItems,
@@ -131,13 +129,13 @@ export async function POST(req: Request) {
 
     const composition: Composition = { ...DEFAULT_COMPOSITION[part], ...(body.composition ?? {}) };
     if (totalItems(composition) === 0) {
-      return NextResponse.json({ ok: false, error: "composition????ぉ ???⑹씠 0?낅땲?? }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "composition의 항목 수 합이 0입니다" }, { status: 400 });
     }
 
     const { prompt, expectedItems } = buildPrompt(part, topic, composition);
 
     const stream = client.messages.stream({
-      model: getPremiumModel(),
+      model: "claude-sonnet-4-6",
       max_tokens: Math.min(32000, 4000 + expectedItems * 900),
       messages: [{ role: "user", content: prompt }],
     });
@@ -150,7 +148,7 @@ export async function POST(req: Request) {
 
     if (!Array.isArray(parsed.items) || parsed.items.length !== expectedItems) {
       return NextResponse.json(
-        { ok: false, error: `紐⑤뜽???덉긽(${expectedItems}媛?怨??ㅻⅨ 媛쒖닔(${parsed.items?.length ?? 0}媛?????ぉ??諛섑솚?덉뒿?덈떎.` },
+        { ok: false, error: `모델이 예상(${expectedItems}개)과 다른 개수(${parsed.items?.length ?? 0}개)의 항목을 반환했습니다.` },
         { status: 500 }
       );
     }
@@ -181,7 +179,7 @@ export async function POST(req: Request) {
       })),
     }));
 
-    // ???뺣떟 ?꾩튂 臾댁옉?꾪솕 ??留?臾몄젣 choices瑜?臾댁“嫄??욎뼱???뱀젙 ?좏깮吏 ?좊┝ 諛⑹?
+    // ✅ 정답 위치 무작위화 — 매 문제 choices를 무조건 섞어서 특정 선택지 쏠림 방지
     shuffleAllChoicesInPayload(items);
 
     // Generate audio for each item
@@ -230,5 +228,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: err?.message ?? "Unknown error" }, { status: 500 });
   }
 }
-
-

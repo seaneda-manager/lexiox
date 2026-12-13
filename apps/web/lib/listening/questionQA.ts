@@ -1,13 +1,13 @@
-﻿/**
- * ?덈줈 ?앹꽦??Listening 臾명빆???뺣떟 釉붾씪?몃뱶 寃利?
+/**
+ * 새로 생성한 Listening 문항의 정답 블라인드 검증.
  *
- * ?ㅽ겕由쏀듃(transcript)留?蹂닿퀬 AI媛 臾몄젣瑜?"?ㅼ떆 ?쇰떎". ?뺣떟 ?ㅼ? ?ㅻⅤ硫???踰??????蹂??ㅼ뿉?? * ?ㅻⅤ硫?q.meta.qa.keyVerified=false 濡??쒖떆??寃????癒쇱? 蹂닿쾶 ?쒕떎.
- * (?ㅼ젣 ?곗씠??媛먯궗?먯꽌 ?ㅺ? ??댁쭊 臾명빆???뚯뒪?몃떦 理쒕? ?덈컲源뚯? ?섏삩 ?곸씠 ?덉뼱 異붽?????2026-11-13)
- * ?뺣떟 ?쒖떆媛 ?섎굹???녿뒗 臾명빆? solver ?듭쑝濡??꾩떆 ?ㅻ? ?몄슦怨?meta.qa.keySource='solver' 濡??쒖떆?쒕떎.
- * ?몄텧遺?먯꽌 try/catch濡?媛먯떥 ?앹꽦 ?먯껜???ㅽ뙣?섏? ?딄쾶 ?쒕떎. payload瑜?吏곸젒 ?섏젙?쒕떎.
+ * 스크립트(transcript)만 보고 AI가 문제를 "다시 푼다". 정답 키와 다르면 한 번 더 풀어 본 뒤에도
+ * 다르면 q.meta.qa.keyVerified=false 로 표시해 검수 때 먼저 보게 한다.
+ * (실제 데이터 감사에서 키가 틀어진 문항이 테스트당 최대 절반까지 나온 적이 있어 추가함 — 2026-11-13)
+ * 정답 표시가 하나도 없는 문항은 solver 답으로 임시 키를 세우고 meta.qa.keySource='solver' 로 표시한다.
+ * 호출부에서 try/catch로 감싸 생성 자체는 실패하지 않게 한다. payload를 직접 수정한다.
  */
 import type Anthropic from "@anthropic-ai/sdk";
-import { getPremiumModel } from "@/lib/ai/models";
 
 export type ListeningQAStats = { checked: number; verified: number; mismatched: number; keyFilled: number; errors: number };
 
@@ -27,32 +27,21 @@ function collect(items: any[], out: Ref[]): void {
 async function solve(client: Anthropic, ref: Ref): Promise<number | null> {
   const { q, transcript, kind } = ref;
   const stem = q.stem?.trim() || "Choose the most natural and appropriate response to what you heard.";
-  const questionsText = `QUESTION: ${stem}
+  const prompt = `You are taking the TOEFL Listening section (${kind}). Answer using ONLY the transcript.
+
+TRANSCRIPT:
+${transcript}
+
+QUESTION: ${stem}
 
 CHOICES:
 ${q.choices.map((c: any, i: number) => `${String.fromCharCode(65 + i)}. ${c.text}`).join("\n")}
 
 Reply with JSON only: {"answer":"A|B|C|D"}`;
-
   const msg = await client.messages.create({
-    model: getPremiumModel(),
+    model: "claude-sonnet-4-6",
     max_tokens: 60,
-    messages: [
-      {
-        role: "user",
-        content: [
-          {
-            type: "text" as const,
-            text: `You are taking the TOEFL Listening section (${kind}). Answer using ONLY the transcript.\n\nTRANSCRIPT:\n${transcript}`,
-            cache_control: { type: "ephemeral" as const },
-          },
-          {
-            type: "text" as const,
-            text: questionsText,
-          },
-        ],
-      },
-    ],
+    messages: [{ role: "user", content: prompt }],
   });
   const text = msg.content[0]?.type === "text" ? msg.content[0].text : "";
   const m = text.match(/\{[\s\S]*\}/);
@@ -74,7 +63,7 @@ async function pool<T>(items: T[], limit: number, fn: (x: T) => Promise<void>) {
   );
 }
 
-/** trackGroups: ?앹꽦???몃옓 諛곗뿴??module1/hard/easy). */
+/** trackGroups: 생성된 트랙 배열들(module1/hard/easy). */
 export async function verifyListeningQuestions(trackGroups: any[][], client: Anthropic): Promise<ListeningQAStats> {
   const refs: Ref[] = [];
   trackGroups.forEach((g) => collect(g, refs));
@@ -90,7 +79,8 @@ export async function verifyListeningQuestions(trackGroups: any[][], client: Ant
         return;
       }
       if (keyIdx >= 0 && pick !== keyIdx) {
-        const second = await solve(client, ref); // ?ㅽ깘 以꾩씠湲? ?낅┰?곸쑝濡???踰???        if (second === keyIdx) pick = second;
+        const second = await solve(client, ref); // 오탐 줄이기: 독립적으로 한 번 더
+        if (second === keyIdx) pick = second;
       }
       stats.checked++;
       if (keyIdx < 0) {
@@ -109,5 +99,3 @@ export async function verifyListeningQuestions(trackGroups: any[][], client: Ant
   });
   return stats;
 }
-
-

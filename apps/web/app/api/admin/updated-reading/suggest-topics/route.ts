@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServiceSupabase } from '@/lib/supabase/service';
 import { buildInspirationBlock } from '@/lib/topicPool';
 import { collectUsedTopics, fetchTestPayloads } from '@/lib/topicPool/usedTopics';
@@ -45,7 +43,7 @@ ${kind === 'daily_life' ? '' : buildInspirationBlock('reading', 5, 'en', existin
 Generate ${Math.max(4, 5 - existingTopics.length)} new topic suggestions:`;
 
   const message = await anthropic.messages.create({
-    model: getPremiumModel(),
+    model: 'claude-sonnet-4-6',
     max_tokens: 500,
     messages: [{ role: 'user', content: prompt }],
   });
@@ -56,7 +54,7 @@ Generate ${Math.max(4, 5 - existingTopics.length)} new topic suggestions:`;
   }
 
   try {
-    // Claude媛 ```json ?쒖뒪???욌뮘 ?ㅻ챸??遺숈뿬??諛곗뿴留?戮묒븘 ?뚯떛?쒕떎.
+    // Claude가 ```json 펜스나 앞뒤 설명을 붙여도 배열만 뽑아 파싱한다.
     const m = content.text.match(/\[[\s\S]*\]/);
     const topics = JSON.parse(m ? m[0] : content.text);
     if (!Array.isArray(topics)) throw new Error('Expected array of topics');
@@ -80,7 +78,7 @@ export async function POST(req: Request) {
 
     const sb = getServiceSupabase();
 
-    // ?꾩껜 ?대젰 ?λ?(usedTopics + ?ㅼ젣 吏臾??쒕ぉ) ???좏삎 援щ텇 ?놁씠 紐⑤몢 ?쇳븳??
+    // 전체 이력 장부(usedTopics + 실제 지문 제목) — 유형 구분 없이 모두 피한다.
     const existingTopics: string[] = collectUsedTopics(await fetchTestPayloads(sb, 'reading_tests_2026'), 150);
 
     if (Array.isArray(avoid)) {
@@ -97,5 +95,3 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: err?.message ?? 'Unknown error' }, { status: 500 });
   }
 }
-
-

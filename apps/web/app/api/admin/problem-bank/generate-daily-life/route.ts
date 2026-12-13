@@ -1,10 +1,8 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import { getServerSupabase } from '@/lib/supabase/server';
 import Anthropic from '@anthropic-ai/sdk';
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 export const runtime = 'nodejs';
 export const maxDuration = 60;
@@ -25,11 +23,11 @@ interface Question {
 /**
  * POST /api/admin/problem-bank/generate-daily-life
  *
- * Daily Life 臾몄젣 ?먮룞 ?앹꽦 (?대찓?? 怨듭?, SNS ??
+ * Daily Life 문제 자동 생성 (이메일, 공지, SNS 등)
  *
  * Request:
  * {
- *   "content": "?대찓??怨듭?/SNS ?먮Ц",
+ *   "content": "이메일/공지/SNS 원문",
  *   "topic": "Library Hours",
  *   "difficulty": "easy" | "core" | "hard",
  *   "contextType": "email" | "notice" | "social_post" | "web_article" | "other"
@@ -56,29 +54,31 @@ export async function POST(req: Request) {
 
     const client = new Anthropic();
 
-    const systemPrompt = `?뱀떊? TOEFL ?쇱긽 ?앺솢 ?쎄린 臾몄젣 異쒖젣 ?꾨Ц媛?낅땲??
+    const systemPrompt = `당신은 TOEFL 일상 생활 읽기 문제 출제 전문가입니다.
 
-二쇱뼱吏?吏㏃? 吏臾??대찓?? 怨듭?, SNS ???먯꽌 3~4媛쒖쓽 媛앷???臾몄젣瑜??앹꽦?섏꽭??
+주어진 짧은 지문(이메일, 공지, SNS 등)에서 3~4개의 객관식 문제를 생성하세요.
 
-## 洹쒖튃:
+## 규칙:
 
-1. **臾몄젣 媛쒖닔**: 3~4媛?2. **?좏깮吏**: 媛?臾몄젣??4媛?3. **?뺣떟 遺꾪룷**: A/B/C/D 洹좊벑 遺꾪룷 (AAAA, BBBB, ABCD ?⑦꽩 湲덉?)
-4. **臾몄젣 ?좏삎**: ?몃? ?ы빆 ?댄빐, 異붾줎, 紐⑹쟻 ?뚯븙 ???ㅼ뼇?섍쾶
-5. **吏臾??쒖슜**: ?꾩껜 吏臾몄쓽 ?몃? ?댁슜 臾산린
+1. **문제 개수**: 3~4개
+2. **선택지**: 각 문제당 4개
+3. **정답 분포**: A/B/C/D 균등 분포 (AAAA, BBBB, ABCD 패턴 금지)
+4. **문제 유형**: 세부 사항 이해, 추론, 목적 파악 등 다양하게
+5. **지문 활용**: 전체 지문의 세부 내용 묻기
 
-## JSON ?뺤떇:
+## JSON 형식:
 
 \`\`\`json
 {
   "questions": [
     {
       "number": 1,
-      "stem": "臾몄젣 吏덈Ц",
+      "stem": "문제 질문",
       "choices": [
-        { "text": "?좏깮吏 A", "is_correct": true },
-        { "text": "?좏깮吏 B", "is_correct": false },
-        { "text": "?좏깮吏 C", "is_correct": false },
-        { "text": "?좏깮吏 D", "is_correct": false }
+        { "text": "선택지 A", "is_correct": true },
+        { "text": "선택지 B", "is_correct": false },
+        { "text": "선택지 C", "is_correct": false },
+        { "text": "선택지 D", "is_correct": false }
       ]
     },
     ...
@@ -86,24 +86,22 @@ export async function POST(req: Request) {
 }
 \`\`\`
 
-JSON留?諛섑솚?섏꽭??`;
+JSON만 반환하세요.`;
 
-    const userPrompt = `?ㅼ쓬 ${contextType} 吏臾몄쑝濡?Daily Life 臾몄젣瑜??앹꽦?섏꽭??
+    const userPrompt = `다음 ${contextType} 지문으로 Daily Life 문제를 생성하세요:
 
-吏臾?
+지문:
 """
 ${content}
 """
 
-二쇱젣: ${topic}
-?쒖씠?? ${difficulty}`;
+주제: ${topic}
+난이도: ${difficulty}`;
 
     const message = await client.messages.create({
-      model: getPremiumModel(),
+      model: 'claude-opus-5',
       max_tokens: 2000,
-      system: [
-        cachedSystemPrompt(systemPrompt),
-      ],
+      system: systemPrompt,
       messages: [{ role: 'user', content: userPrompt }],
     });
 
@@ -123,13 +121,14 @@ ${content}
       throw new Error(`Expected 3~4 questions, got ${parsed.questions.length}`);
     }
 
-    // DB?????    const supabase = await getServerSupabase();
+    // DB에 저장
+    const supabase = await getServerSupabase();
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) {
       return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    // ?뺣떟 遺꾪룷 ?뺤씤
+    // 정답 분포 확인
     const answerDist = parsed.questions.map((q: any) =>
       q.choices.findIndex((c: any) => c.is_correct)
     );
@@ -164,7 +163,7 @@ ${content}
       );
     }
 
-    console.log('[GenerateDL] ??Saved problem:', savedProblem.id);
+    console.log('[GenerateDL] ✅ Saved problem:', savedProblem.id);
 
     return NextResponse.json({
       ok: true,
@@ -187,5 +186,3 @@ ${content}
     );
   }
 }
-
-

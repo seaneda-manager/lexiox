@@ -1,9 +1,7 @@
-﻿export const dynamic = 'force-dynamic';
+export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
-import { getPremiumModel } from '@/lib/ai/models';
-import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 type WritingTask = {
   id: string;
@@ -45,7 +43,7 @@ Return ONLY valid JSON array (no markdown, no extra text):
   {
     "korean": "Korean interpretation of the sentence",
     "english": "Full English sentence with the target word",
-    "grammar": "Grammatical structure (e.g., '3?뺤떇', 'Passive voice', 'Conditional clause')",
+    "grammar": "Grammatical structure (e.g., '3형식', 'Passive voice', 'Conditional clause')",
     "hints": ["word1", "word2", "word3", "word4", "word5"],
     "missingWord": "the_target_word"
   },
@@ -64,7 +62,7 @@ CRITICAL RULES:
 Generate now:`;
 
     const message = await client.messages.create({
-      model: getPremiumModel(),
+      model: "claude-sonnet-4-6",
       max_tokens: 2000,
       messages: [
         {
@@ -104,5 +102,3 @@ Generate now:`;
     );
   }
 }
-
-
