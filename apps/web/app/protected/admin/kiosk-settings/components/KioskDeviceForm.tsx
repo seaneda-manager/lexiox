@@ -12,6 +12,7 @@ interface KioskDeviceFormProps {
 export default function KioskDeviceForm({ device, onClose, onSaved }: KioskDeviceFormProps) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
     device_name: device?.device_name || '',
     device_type: device?.device_type || 'windows',
@@ -159,14 +160,24 @@ export default function KioskDeviceForm({ device, onClose, onSaved }: KioskDevic
               Kiosk 비밀번호 {device && '(변경 시에만 입력)'}
               {!device && <span className="text-red-600">*</span>}
             </label>
-            <input
-              type="password"
-              name="kiosk_password"
-              value={formData.kiosk_password}
-              onChange={handleChange}
-              placeholder={device ? '변경하지 않으면 공백으로 두세요' : '비밀번호 입력'}
-              className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
-            />
+            <div className="flex gap-2">
+              <input
+                type={showPassword ? 'text' : 'password'}
+                name="kiosk_password"
+                autoComplete="new-password"
+                value={formData.kiosk_password}
+                onChange={handleChange}
+                placeholder={device ? '변경하지 않으면 공백으로 두세요' : '비밀번호 입력'}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="shrink-0 px-4 py-2 border border-gray-300 rounded-lg text-gray-900 hover:bg-gray-50"
+              >
+                {showPassword ? '숨기기' : '보기'}
+              </button>
+            </div>
             <p className="text-sm text-gray-500 mt-1">
               학생이 Kiosk를 나갈 때 입력해야 하는 비밀번호입니다.
             </p>

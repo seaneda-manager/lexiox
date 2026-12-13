@@ -1,6 +1,5 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
+import { requireKioskAdmin } from '@/lib/kiosk/requireKioskAdmin';
 import { createHash, randomBytes } from 'crypto';
 import { UpdateKioskDeviceInput } from '@/lib/types/kiosk';
 
@@ -18,53 +17,8 @@ export async function PUT(
 ) {
   try {
     const { id } = await params;
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll();
-          },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          },
-        },
-      }
-    );
-
-    // 사용자 인증 확인
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    // 기기 소유권 확인
-    const { data: device } = await supabase
-      .from('kiosk_devices')
-      .select('organization_id')
-      .eq('id', id)
-      .single();
-
-    if (!device) {
-      return NextResponse.json({ error: 'Device not found' }, { status: 404 });
-    }
-
-    const { data: member } = await supabase
-      .from('organization_members')
-      .select('role')
-      .eq('user_id', user.id)
-      .eq('organization_id', device.organization_id)
-      .single();
-
-    if (!member || !['admin', 'owner'].includes(member.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const { supabase, denied } = await requireKioskAdmin();
+    if (denied) return denied;
 
     const body: UpdateKioskDeviceInput = await request.json();
     const updateData: any = {};
@@ -115,53 +69,8 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params;
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll();
-          },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          },
-        },
-      }
-    );
-
-    // 사용자 인증 확인
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    // 기기 소유권 확인
-    const { data: device } = await supabase
-      .from('kiosk_devices')
-      .select('organization_id')
-      .eq('id', id)
-      .single();
-
-    if (!device) {
-      return NextResponse.json({ error: 'Device not found' }, { status: 404 });
-    }
-
-    const { data: member } = await supabase
-      .from('organization_members')
-      .select('role')
-      .eq('user_id', user.id)
-      .eq('organization_id', device.organization_id)
-      .single();
-
-    if (!member || !['admin', 'owner'].includes(member.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
+    const { supabase, denied } = await requireKioskAdmin();
+    if (denied) return denied;
 
     // 기기 삭제
     const { error } = await supabase.from('kiosk_devices').delete().eq('id', id);

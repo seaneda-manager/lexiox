@@ -1,56 +1,10 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
 import { NextRequest, NextResponse } from 'next/server';
+import { KIOSK_ORG_ID, requireKioskAdmin } from '@/lib/kiosk/requireKioskAdmin';
 
 export async function GET(request: NextRequest) {
   try {
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll();
-          },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          },
-        },
-      }
-    );
-
-    // 사용자 인증 확인
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
-    if (!user) {
-      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
-    }
-
-    // Admin 권한 확인
-    const { data: member } = await supabase
-      .from('organization_members')
-      .select('role')
-      .eq('user_id', user.id)
-      .single();
-
-    if (!member || !['admin', 'owner'].includes(member.role)) {
-      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
-    }
-
-    // 조직 ID 조회
-    const { data: orgMember } = await supabase
-      .from('organization_members')
-      .select('organization_id')
-      .eq('user_id', user.id)
-      .single();
-
-    if (!orgMember) {
-      return NextResponse.json({ error: 'Organization not found' }, { status: 400 });
-    }
+    const { supabase, denied } = await requireKioskAdmin();
+    if (denied) return denied;
 
     // 쿼리 파라미터
     const { searchParams } = new URL(request.url);
@@ -77,7 +31,7 @@ export async function GET(request: NextRequest) {
       `,
         { count: 'exact' }
       )
-      .eq('kiosk_devices.organization_id', orgMember.organization_id);
+      .eq('kiosk_devices.organization_id', KIOSK_ORG_ID);
 
     if (deviceId) {
       query = query.eq('kiosk_device_id', deviceId);
