@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import QRCode from 'qrcode.react';
+import { QRCodeSVG } from 'qrcode.react';
 import { KioskDevice } from '@/lib/types/kiosk';
 
 interface QRModalProps {
@@ -51,6 +51,7 @@ export default function QRModal({ device, onClose }: QRModalProps) {
     try {
       setLoading(true);
       setError(null);
+      setTimeRemaining(600);
 
       const response = await fetch('/api/admin/kiosk/generate-qr', {
         method: 'POST',
@@ -114,7 +115,7 @@ export default function QRModal({ device, onClose }: QRModalProps) {
           <>
             {/* QR 코드 */}
             <div className="mb-6 flex justify-center p-4 bg-gray-100 rounded-lg">
-              <QRCode value={qrData.qr_data} size={256} level="H" />
+              <QRCodeSVG value={qrData.qr_data} size={256} level="H" />
             </div>
 
             {/* PIN 코드 */}
@@ -158,7 +159,7 @@ export default function QRModal({ device, onClose }: QRModalProps) {
               <ol className="list-decimal list-inside space-y-1">
                 <li>기기에서 Kiosk 앱 실행</li>
                 <li>PIN 입력 화면에서 위의 PIN 코드 입력</li>
-                <li>또는 QR 코드 스캔</li>
+                <li>Windows 앱은 PIN 숫자를 직접 입력</li>
                 <li>자동 등록 완료!</li>
               </ol>
             </div>

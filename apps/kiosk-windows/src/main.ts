@@ -1,212 +1,224 @@
-import { app, BrowserWindow, Menu } from 'electron';
+import { createHash } from 'crypto';
+import { app, BrowserWindow, globalShortcut, ipcMain, IpcMainInvokeEvent, Menu, powerMonitor, session } from 'electron';
+import fs from 'fs';
 import path from 'path';
-import isDev from 'electron-is-dev';
 
-let mainWindow: BrowserWindow | null = null;
-let inactivityTimer: NodeJS.Timeout | null = null;
-const INACTIVITY_TIMEOUT = 30 * 60 * 1000; // 30분 (기본값, 서버에서 받음)
+interface Settings {
+  device_name: string;
+  auto_logout_minutes: number;
+  password_hash: string;
+  password_salt: string;
+}
+type Config = Settings & { token: string };
 
-class KioskWindow {
-  private window: BrowserWindow | null = null;
-  private isPasswordPromptOpen = false;
+const SERVER_URL = process.env.LEXIOX_URL || 'https://www.lexiox.com';
+// 개발·점검용: 잠그지 않고 일반 창으로 연다.
+const WINDOWED = process.argv.includes('--windowed');
+const EXIT_SHORTCUT = 'CommandOrControl+Shift+Q';
 
-  constructor() {
-    this.createWindow();
-    this.setupKeyboardShortcuts();
-    this.startInactivityTimer();
-  }
+let main: BrowserWindow | null = null;
+let unlock: BrowserWindow | null = null;
+let config: Config | null = null;
+let allowQuit = false;
+let idleCleared = false;
 
-  private createWindow(): void {
-    this.window = new BrowserWindow({
-      webPreferences: {
-        preload: path.join(__dirname, 'preload.js'),
-        nodeIntegration: false,
-        contextIsolation: true,
-        enableRemoteModule: false,
-      },
-      fullscreen: true, // 전체 화면
-      autoHideMenuBar: true,
-      frame: false, // 프레임 제거
-    });
+const configPath = () => path.join(app.getPath('userData'), 'kiosk.json');
+const page = (name: string) => path.join(__dirname, '../public', name);
 
-    // 렉시옥스 로드 (또는 로컬 개발 서버)
-    const kioskUrl = isDev
-      ? 'http://localhost:3000/'
-      : `file://${path.join(__dirname, '../public/index.html')}`;
-
-    this.window.loadURL(kioskUrl);
-
-    if (isDev) {
-      this.window.webContents.openDevTools(); // 개발 모드에서만 개발자 도구
-    }
-
-    this.window.on('closed', () => {
-      this.window = null;
-      this.stopInactivityTimer();
-    });
-
-    // Alt+Tab, Windows 키 등 차단
-    this.disableSystemShortcuts();
-  }
-
-  /**
-   * 시스템 단축키 차단 (Kiosk 모드 보안)
-   */
-  private disableSystemShortcuts(): void {
-    if (!this.window) return;
-
-    this.window.webContents.on('before-input-event', (event, input) => {
-      // Alt+Tab 차단
-      if (input.alt && input.key.toLowerCase() === 'tab') {
-        event.preventDefault();
-      }
-
-      // Windows 키 차단
-      if (input.key === 'Super' || input.key === 'Meta') {
-        event.preventDefault();
-      }
-
-      // Alt+F4 차단 (나가기는 비밀번호만으로)
-      if (input.alt && input.key === 'F4') {
-        event.preventDefault();
-      }
-
-      // Ctrl+Alt+Delete 비활성화 (일부 시스템에서만 가능)
-      if (input.control && input.alt && input.key.toLowerCase() === 'delete') {
-        event.preventDefault();
-      }
-
-      // F11 (전체화면) 차단
-      if (input.key === 'F11') {
-        event.preventDefault();
-      }
-
-      // F12 (개발자 도구) 차단
-      if (input.key === 'F12') {
-        event.preventDefault();
-      }
-    });
-  }
-
-  /**
-   * 비활동 타이머 시작
-   */
-  private startInactivityTimer(): void {
-    this.resetInactivityTimer();
-
-    if (this.window) {
-      // 마우스/키보드 활동 감지
-      this.window.webContents.on('before-input-event', () => {
-        this.resetInactivityTimer();
-      });
-
-      this.window.on('mouse-move', () => {
-        this.resetInactivityTimer();
-      });
-    }
-  }
-
-  /**
-   * 비활동 타이머 리셋
-   */
-  private resetInactivityTimer(): void {
-    if (inactivityTimer) {
-      clearTimeout(inactivityTimer);
-    }
-
-    inactivityTimer = setTimeout(() => {
-      if (!this.isPasswordPromptOpen && this.window) {
-        // 자동 로그아웃 (IPC를 통해 렌더러에 알림)
-        this.window.webContents.send('kiosk:auto-logout');
-      }
-    }, INACTIVITY_TIMEOUT);
-  }
-
-  /**
-   * 비활동 타이머 정지
-   */
-  private stopInactivityTimer(): void {
-    if (inactivityTimer) {
-      clearTimeout(inactivityTimer);
-      inactivityTimer = null;
-    }
-  }
-
-  /**
-   * 비밀번호 프롬프트 표시
-   */
-  public showPasswordPrompt(): void {
-    this.isPasswordPromptOpen = true;
-    if (this.window) {
-      this.window.webContents.send('kiosk:show-password-prompt');
-    }
-  }
-
-  /**
-   * 비밀번호 프롬프트 숨기기
-   */
-  public hidePasswordPrompt(): void {
-    this.isPasswordPromptOpen = false;
-  }
-
-  /**
-   * 메뉴 비활성화 (Kiosk 모드)
-   */
-  private disableMenu(): void {
-    // 우클릭 컨텍스트 메뉴 비활성화
-    if (this.window) {
-      this.window.webContents.on('context-menu', (e) => {
-        e.preventDefault();
-      });
-    }
-
-    // 메뉴바 제거
-    Menu.setApplicationMenu(null);
-  }
-
-  /**
-   * 초기화 완료 후 메뉴 비활성화
-   */
-  public onReady(): void {
-    this.disableMenu();
-  }
-
-  /**
-   * 창이 활성화되면 (다른 앱에서 돌아올 때)
-   */
-  public onWindowFocus(): void {
-    if (this.window) {
-      this.window.setFullScreen(true);
-      this.window.focus();
-    }
+function loadConfig(): Config | null {
+  try {
+    return JSON.parse(fs.readFileSync(configPath(), 'utf-8'));
+  } catch {
+    return null;
   }
 }
 
-// Electron 앱 초기화
-app.on('ready', () => {
-  const kiosk = new KioskWindow();
-  mainWindow = kiosk.window;
-  kiosk.onReady();
-});
+function saveConfig(next: Config | null) {
+  config = next;
+  if (next) fs.writeFileSync(configPath(), JSON.stringify(next));
+  else fs.rmSync(configPath(), { force: true });
+  if (app.isPackaged && !WINDOWED) app.setLoginItemSettings({ openAtLogin: !!next });
+}
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
-    app.quit();
+async function api(route: string, body: object = {}, token = config?.token) {
+  const res = await fetch(`${SERVER_URL}/api/kiosk/${route}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: `Bearer ${token}` } : {}) },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(5000),
+  });
+  return { status: res.status, data: (await res.json().catch(() => ({}))) as any };
+}
+
+function isAllowed(url: string) {
+  try {
+    const { origin, protocol, hostname } = new URL(url);
+    if (origin === new URL(SERVER_URL).origin) return true;
+    return protocol === 'https:' && (hostname === 'lexiox.com' || hostname.endsWith('.lexiox.com'));
+  } catch {
+    return false;
   }
-});
+}
 
-app.on('activate', () => {
-  if (mainWindow === null && !mainWindow?.isVisible()) {
-    // 창 복구
-  }
-});
+const locked = () => !!config && !WINDOWED;
 
-// 개발 모드에서 Ctrl+R (새로고침) 허용
-app.on('web-contents-created', (event, contents) => {
+function showHome() {
+  if (!main) return;
+  main.setKiosk(locked());
+  if (config) void main.loadURL(SERVER_URL).catch(() => {});
+  else void main.loadFile(page('setup.html'));
+}
+
+function createWindow() {
+  main = new BrowserWindow({
+    width: 1280,
+    height: 800,
+    kiosk: locked(),
+    autoHideMenuBar: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), devTools: WINDOWED },
+  });
+
+  const contents = main.webContents;
+  contents.setWindowOpenHandler(({ url }) => {
+    if (isAllowed(url)) void contents.loadURL(url);
+    return { action: 'deny' };
+  });
+  contents.on('will-navigate', (event, url) => {
+    if (!isAllowed(url)) event.preventDefault();
+  });
+  contents.on('did-fail-load', (_event, code, _desc, _url, isMainFrame) => {
+    if (isMainFrame && code !== -3) void main?.loadFile(page('offline.html'));
+  });
   contents.on('before-input-event', (event, input) => {
-    if (isDev && input.control && input.key.toLowerCase() === 'r') {
-      // 개발 모드: 새로고침 허용
-      return;
+    if (locked() && ((input.alt && input.key === 'F4') || input.key === 'F11' || input.key === 'F12')) {
+      event.preventDefault();
     }
   });
+  // 렉시옥스 화면 위에 나가기 버튼을 올린다.
+  contents.on('did-finish-load', () => {
+    if (!config || contents.getURL().startsWith('file:')) return;
+    void contents.executeJavaScript(`
+      if (!document.getElementById('kiosk-exit')) {
+        const b = document.createElement('button');
+        b.id = 'kiosk-exit';
+        b.textContent = '키오스크 나가기';
+        b.style.cssText = 'position:fixed;left:8px;bottom:8px;z-index:2147483647;padding:6px 10px;border:0;border-radius:6px;background:#374151;color:#fff;font-size:12px;opacity:.6;cursor:pointer';
+        b.onclick = () => window.kiosk.requestExit();
+        document.body.appendChild(b);
+      }
+    `);
+  });
+
+  main.on('close', (event) => {
+    if (locked() && !allowQuit) event.preventDefault();
+  });
+  main.on('closed', () => {
+    main = null;
+  });
+  showHome();
+}
+
+function openUnlock() {
+  if (!main) return;
+  if (!config) return app.quit();
+  if (unlock) return unlock.focus();
+  unlock = new BrowserWindow({
+    parent: main,
+    modal: true,
+    width: 380,
+    height: 240,
+    frame: false,
+    resizable: false,
+    alwaysOnTop: true,
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), devTools: WINDOWED },
+  });
+  void unlock.loadFile(page('unlock.html'));
+  unlock.on('closed', () => {
+    unlock = null;
+  });
+}
+
+// PIN 입력과 암호 확인은 앱에 들어 있는 화면에서만 받는다.
+const fromLocalPage = (event: IpcMainInvokeEvent) => !!event.senderFrame?.url.startsWith('file:');
+
+ipcMain.handle('pair', async (event, pin: string) => {
+  if (!fromLocalPage(event)) return { error: '허용되지 않은 요청' };
+  try {
+    const { status, data } = await api('register', { pin_code: pin, device_type: 'windows' }, '');
+    if (status !== 201) return { error: data.error || `연결 실패 (${status})` };
+    saveConfig(data as Config);
+    void api('login').catch(() => {});
+    showHome();
+    return {};
+  } catch {
+    return { error: '서버에 연결할 수 없습니다. 인터넷을 확인하세요.' };
+  }
 });
+
+ipcMain.handle('unlock', async (event, password: string) => {
+  if (!fromLocalPage(event) || !config) return false;
+  const hash = createHash('sha256').update(password + config.password_salt).digest('hex');
+  if (hash !== config.password_hash) {
+    await new Promise((resolve) => setTimeout(resolve, 2000));
+    return false;
+  }
+  allowQuit = true;
+  await api('logout').catch(() => {});
+  await session.defaultSession.clearStorageData();
+  app.quit();
+  return true;
+});
+
+ipcMain.handle('request-exit', () => openUnlock());
+ipcMain.handle('close-unlock', () => unlock?.close());
+ipcMain.handle('retry', () => showHome());
+
+// 서버에서 암호·설정 변경을 받는다. 인터넷이 끊겨도 저장된 설정으로 잠금은 유지된다.
+async function sync() {
+  if (!config) return;
+  try {
+    const { status, data } = await api('sync');
+    if (status === 200) saveConfig({ ...(data as Settings), token: config.token });
+    else if (status === 401) {
+      // 관리자가 기기를 삭제했거나 새로 연결한 경우: 연결 해제
+      saveConfig(null);
+      await session.defaultSession.clearStorageData();
+      showHome();
+    }
+  } catch {
+    // 오프라인
+  }
+}
+
+// 자리를 비우면 학생 로그인을 지우고 처음 화면으로 돌아간다.
+async function checkIdle() {
+  if (!config) return;
+  if (powerMonitor.getSystemIdleTime() < config.auto_logout_minutes * 60) {
+    idleCleared = false;
+  } else if (!idleCleared) {
+    idleCleared = true;
+    await session.defaultSession.clearStorageData();
+    showHome();
+  }
+}
+
+if (!app.requestSingleInstanceLock()) {
+  app.quit();
+} else {
+  app.on('second-instance', () => main?.focus());
+  app.whenReady().then(async () => {
+    Menu.setApplicationMenu(null);
+    config = loadConfig();
+    if (config) await session.defaultSession.clearStorageData();
+    createWindow();
+    globalShortcut.register(EXIT_SHORTCUT, openUnlock);
+    if (config) {
+      void sync();
+      void api('login').catch(() => {});
+    }
+    setInterval(sync, 60_000);
+    setInterval(checkIdle, 30_000);
+  });
+  app.on('will-quit', () => globalShortcut.unregisterAll());
+  app.on('window-all-closed', () => app.quit());
+}

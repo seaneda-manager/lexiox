@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><title>LEXiOX Kiosk</title><style>body{font-family:"Segoe UI",sans-serif;background:#f3f4f6;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;gap:12px;text-align:center}input{font-size:20px;padding:10px;border:1px solid #d1d5db;border-radius:8px;text-align:center}button{font-size:16px;padding:10px 20px;border:0;border-radius:8px;background:#2563eb;color:#fff;cursor:pointer}p{margin:0;color:#4b5563}#msg{color:#dc2626;min-height:1.2em}</style></head>
+<body>
+<p>나가기 암호</p>
+<form id="f"><input id="pw" type="password" autofocus></form>
+<div><button id="ok">확인</button> <button id="cancel" style="background:#6b7280">취소</button></div>
+<p id="msg"></p>
+<script>
+  const pw = document.getElementById('pw');
+  const msg = document.getElementById('msg');
+  async function submit() {
+    msg.textContent = '확인 중...';
+    if (!(await window.kiosk.unlock(pw.value))) {
+      msg.textContent = '암호가 틀렸습니다';
+      pw.value = '';
+      pw.focus();
+    }
+  }
+  document.getElementById('f').onsubmit = (e) => { e.preventDefault(); submit(); };
+  document.getElementById('ok').onclick = submit;
+  document.getElementById('cancel').onclick = () => window.kiosk.closeUnlock();
+  onkeydown = (e) => { if (e.key === 'Escape') window.kiosk.closeUnlock(); };
+</script>
+</body></html>

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireKioskAdmin } from '@/lib/kiosk/requireKioskAdmin';
-import { randomBytes } from 'crypto';
+import { randomInt } from 'crypto';
+import { sha256 } from '@/lib/kiosk/device';
 
 /**
  * QR 코드 & PIN 생성 API
@@ -13,7 +14,7 @@ interface GenerateQRRequest {
 
 interface GenerateQRResponse {
   status: 'success' | 'error';
-  pin_code?: string; // 4-6자리 숫자
+  pin_code?: string; // 8자리 숫자
   qr_data?: string; // JSON 문자열 (device_id + pin_code)
   expires_at?: string; // 10분 후
   message?: string;
@@ -42,25 +43,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '기기를 찾을 수 없습니다' }, { status: 404 });
     }
 
-    // PIN 코드 생성 (4자리 숫자)
-    const pinCode = Math.floor(1000 + Math.random() * 9000).toString();
-
-    // QR 데이터 생성 (JSON)
-    const qrData = JSON.stringify({
-      type: 'kiosk_registration',
-      device_id,
-      pin_code: pinCode,
-      timestamp: new Date().toISOString(),
-      expires_at: new Date(Date.now() + 10 * 60 * 1000).toISOString(), // 10분 후
-    });
-
-    // PIN 저장 (임시 테이블에 저장, 실제로는 Redis 사용 권장)
-    // 현재는 메모리에만 저장하므로, 프로덕션에서는 Redis 사용
+    // PIN 은 해시만 저장한다. 10분 동안 한 번만 쓸 수 있다.
+    const pinCode = randomInt(10_000_000, 100_000_000).toString();
     const expiresAt = new Date(Date.now() + 10 * 60 * 1000);
 
-    // 기기 메타데이터에 PIN 저장 (임시)
-    // 실제로는 별도 PIN 저장소가 필요
-    console.log(`[QR/PIN 발급] 기기: ${device.device_name}, PIN: ${pinCode}`);
+    const { error: pinError } = await supabase
+      .from('kiosk_devices')
+      .update({ pairing_pin_hash: sha256(pinCode), pairing_pin_expires_at: expiresAt.toISOString() })
+      .eq('id', device_id);
+    if (pinError) {
+      console.error('Kiosk PIN save error:', pinError);
+      return NextResponse.json({ error: pinError.message }, { status: 500 });
+    }
+
+    const qrData = JSON.stringify({ type: 'kiosk_registration', device_id, pin_code: pinCode });
 
     const response: GenerateQRResponse = {
       status: 'success',

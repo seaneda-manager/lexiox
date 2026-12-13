@@ -1,68 +1,38 @@
-import { createServerClient } from '@supabase/ssr';
-import { cookies } from 'next/headers';
+import { randomBytes } from 'crypto';
 import { NextRequest, NextResponse } from 'next/server';
-import { createHash } from 'crypto';
+import { deviceSettings, sha256 } from '@/lib/kiosk/device';
+import { getServiceSupabase } from '@/lib/supabase/service';
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { device_id_unique, device_type, pin_code } = body;
-
-    if (!device_id_unique || !device_type) {
-      return NextResponse.json({ error: '필수 정보 누락' }, { status: 400 });
-    }
-
-    const cookieStore = await cookies();
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() {
-            return cookieStore.getAll();
-          },
-          setAll(cookiesToSet) {
-            cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options)
-            );
-          },
-        },
-      }
-    );
-
-    // 기기가 이미 등록되어 있는지 확인
-    const { data: existing } = await supabase
-      .from('kiosk_devices')
-      .select('id, organization_id')
-      .eq('device_id_unique', device_id_unique)
-      .single();
-
-    if (existing) {
-      return NextResponse.json(
-        {
-          status: 'already_registered',
-          device_id: existing.id,
-          organization_id: existing.organization_id,
-          message: '이미 등록된 기기입니다.',
-        },
-        { status: 200 }
-      );
-    }
-
-    // PIN 코드가 유효한지 확인
-    // (실제로는 Admin이 발급한 임시 PIN을 검증해야 함)
-    // 여기서는 단순 예시 - 실제 구현 필요
-
-    return NextResponse.json(
-      {
-        status: 'success',
-        message: '기기가 등록되었습니다.',
-        device_id: device_id_unique,
-      },
-      { status: 201 }
-    );
-  } catch (error) {
-    console.error('POST /api/kiosk/register error:', error);
-    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
+  const { pin_code, device_type } = await request.json().catch(() => ({}));
+  if (typeof pin_code !== 'string' || !/^\d{8}$/.test(pin_code) || !['windows', 'android'].includes(device_type)) {
+    return NextResponse.json({ error: 'PIN 8자리를 입력하세요' }, { status: 400 });
   }
+
+  const token = randomBytes(32).toString('hex');
+  // 조건부 update 한 번으로 처리해 PIN 은 한 번만 쓸 수 있다.
+  const { data: device, error } = await getServiceSupabase()
+    .from('kiosk_devices')
+    .update({
+      device_token_hash: sha256(token),
+      pairing_pin_hash: null,
+      pairing_pin_expires_at: null,
+      last_sync: new Date().toISOString(),
+    })
+    .eq('pairing_pin_hash', sha256(pin_code))
+    .gt('pairing_pin_expires_at', new Date().toISOString())
+    .eq('device_type', device_type)
+    .eq('is_active', true)
+    .select('device_name, auto_logout_minutes, kiosk_password_hash, kiosk_password_salt')
+    .maybeSingle();
+
+  if (error) {
+    console.error('POST /api/kiosk/register error:', error);
+    return NextResponse.json({ error: '서버 오류' }, { status: 500 });
+  }
+  if (!device) {
+    return NextResponse.json({ error: 'PIN이 틀렸거나 만료되었습니다' }, { status: 404 });
+  }
+
+  return NextResponse.json({ token, ...deviceSettings(device) }, { status: 201 });
 }
