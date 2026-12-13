@@ -1,0 +1,733 @@
+[
+ {
+  "id": "880fb9cf-793f-479b-bf6f-67753d5dafb6",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+  "translation_ko": "인정과 보상을 개인적으로 만드는 것은 당신의 투자에 대해 훨씬 더 큰 감정적 수익을 가져온다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "문장 주어를 동명사구로 전환하고 'emotional bang for your buck'을 'emotional returns on your investment'로 바꾸어 구조 변환 및 어휘 치환 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Making",
+       "recognition",
+       "and rewards",
+       "personal",
+       "yields",
+       "far greater",
+       "emotional",
+       "returns",
+       "on your",
+       "investment"
+      ],
+      "label": "A",
+      "answer": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+      "wordCount": 13
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:11:54.539564+00:00"
+ },
+ {
+  "id": "d1ae179b-fe2d-44b2-a8d1-d50a08fe3d54",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "Leaders are urged to understand the preferences of every individual so that they can make recognition personally meaningful to each person in their group.",
+  "translation_ko": "리더들은 그룹 내 모든 개인의 선호를 이해하여 각자에게 인정이 개인적으로 의미 있도록 만들도록 권고된다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "명사(preference→preferences)와 형용사(personal→personally, meaning→meaningful)의 품사 파생 변환 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "Leaders are urged to {A} so that they can {B} to each person in their group.",
+    "blanks": [
+     {
+      "given": [
+       "understand",
+       "preference",
+       "every",
+       "individual"
+      ],
+      "label": "A",
+      "answer": "understand the preferences of every individual",
+      "wordCount": 6
+     },
+     {
+      "given": [
+       "make",
+       "recognition",
+       "personal",
+       "meaning"
+      ],
+      "label": "B",
+      "answer": "make recognition personally meaningful",
+      "wordCount": 4
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\nYou get a lot more emotional bang for your buck when you make recognition and rewards personal.\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:11:54.539564+00:00"
+ },
+ {
+  "id": "1f46d0b5-c725-4562-974c-902a6cd43771",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+  "translation_ko": "인정과 보상을 개인화하면 투자 대비 훨씬 더 큰 감정적 수익을 얻을 수 있다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "목적어절을 동명사 주어 구문으로 전환하고 'bang for your buck'을 'returns on your investment'로 바꾸는 구조 변형 연습을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Making",
+       "recognition",
+       "and rewards",
+       "personal",
+       "yields",
+       "far greater",
+       "emotional",
+       "returns",
+       "on your",
+       "investment"
+      ],
+      "label": "A",
+      "answer": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+      "wordCount": 13
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:12:21.899928+00:00"
+ },
+ {
+  "id": "8a9eb6c5-5a99-43b9-8247-9e1aca7349df",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "Leaders should be sensitive to individual preferences in order to make recognition personally meaningful for each person in their group.",
+  "translation_ko": "리더는 개인적 선호에 민감하게 반응함으로써 그룹 내 각 사람에게 인정이 개인적으로 의미 있도록 만들어야 한다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "명사·형용사·부사 간 파생 변환(preference→sensitive, personal→meaningful 등)을 활용해 문장을 재구성하는 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "Leaders should {A} in order to {B} for each person in their group.",
+    "blanks": [
+     {
+      "given": [
+       "sensitive",
+       "individual",
+       "preference",
+       "be"
+      ],
+      "label": "A",
+      "answer": "be sensitive to individual preferences",
+      "wordCount": 5
+     },
+     {
+      "given": [
+       "make",
+       "recognition",
+       "personal",
+       "meaning"
+      ],
+      "label": "B",
+      "answer": "make recognition personally meaningful",
+      "wordCount": 4
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\nYou get a lot more emotional bang for your buck when you make recognition and rewards personal.\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:12:21.899928+00:00"
+ },
+ {
+  "id": "8b11bb3e-04f0-44ef-aa7f-00c69f69d3ef",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Personalizing recognition and rewards yields far greater emotional returns on your investment",
+  "translation_ko": "인정과 보상을 개인화하면 투자 대비 훨씬 더 큰 정서적 효과를 얻을 수 있다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "부사절(when you make ~)을 동명사 주어 구문으로 전환하고 'bang for your buck'을 'emotional returns on your investment'로 바꾸는 구조 변환 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Personalizing",
+       "recognition",
+       "and rewards",
+       "yields",
+       "far greater",
+       "emotional returns",
+       "on your",
+       "investment"
+      ],
+      "label": "A",
+      "answer": "Personalizing recognition and rewards yields far greater emotional returns on your investment",
+      "wordCount": 12
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:20:00.592704+00:00"
+ },
+ {
+  "id": "088312df-6ecd-4401-9f00-dbee7b117649",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "Leaders are urged to closely understand the preferences of every individual so that they can make recognition personally meaningful for each person in their group.",
+  "translation_ko": "리더들은 그룹 내 각 사람에게 인정이 개인적으로 의미 있도록 만들기 위해 모든 개인의 선호를 면밀히 이해할 것을 권고받는다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "형용사(close → closely)와 명사(preference, meaning)를 각각 부사·형용사로 변환하고, 본문의 핵심 논지를 조건-결과 구조로 재진술하는 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "Leaders are urged to {A} so that they can {B} for each person in their group.",
+    "blanks": [
+     {
+      "given": [
+       "close",
+       "understand",
+       "preference",
+       "every",
+       "individual"
+      ],
+      "label": "A",
+      "answer": "closely understand the preferences of every individual",
+      "wordCount": 7
+     },
+     {
+      "given": [
+       "make",
+       "recognition",
+       "personal",
+       "meaning"
+      ],
+      "label": "B",
+      "answer": "make recognition personally meaningful",
+      "wordCount": 4
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\nYou get a lot more emotional bang for your buck when you make recognition and rewards personal.\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:20:00.592704+00:00"
+ },
+ {
+  "id": "cda77045-120e-4a07-8909-eec95de1848f",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Personalizing recognition and rewards yields far greater emotional returns for the effort invested",
+  "translation_ko": "인정과 보상을 개인화하면 투자한 노력 대비 훨씬 더 큰 감정적 효과를 얻을 수 있다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "부사절(when you make ~)을 동명사 주어 구문으로 전환하고 관용 표현을 대체 어휘로 바꾸는 구조 변환 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Personalizing",
+       "recognition",
+       "and rewards",
+       "yields",
+       "far greater",
+       "emotional returns",
+       "for the",
+       "effort invested"
+      ],
+      "label": "A",
+      "answer": "Personalizing recognition and rewards yields far greater emotional returns for the effort invested",
+      "wordCount": 13
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:20:18.871167+00:00"
+ },
+ {
+  "id": "b25a9ab1-602d-4935-a2e0-67b6b1d762bd",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "Leaders are urged to personally connect with others so that they can make recognition meaningfully tailored for every member of their group.",
+  "translation_ko": "리더들은 그룹의 모든 구성원을 위해 인정을 의미 있게 맞춤화할 수 있도록 다른 사람들과 개인적으로 연결될 것을 권고받는다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "형용사(personal → personally)와 명사(meaning → meaningfully, tailor → tailored)의 품사 전환 및 어형 변화를 통해 어휘 활용 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "Leaders are urged to {A} so that they can {B} for every member of their group.",
+    "blanks": [
+     {
+      "given": [
+       "personal",
+       "connect",
+       "other",
+       "with"
+      ],
+      "label": "A",
+      "answer": "personally connect with others",
+      "wordCount": 4
+     },
+     {
+      "given": [
+       "meaning",
+       "recognition",
+       "tailor",
+       "make"
+      ],
+      "label": "B",
+      "answer": "make recognition meaningfully tailored",
+      "wordCount": 4
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\nYou get a lot more emotional bang for your buck when you make recognition and rewards personal.\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:20:18.871167+00:00"
+ },
+ {
+  "id": "3f02dae1-0dbf-476a-beae-7195f5e92757",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "People's tendency to engage with surprising, provocative, and disturbing news has been documented by numerous researchers, boosting such content's reach",
+  "translation_ko": "놀랍고, 자극적이며, 불안한 뉴스에 반응하는 사람들의 경향은 수많은 연구자들에 의해 기록되어 왔으며, 그러한 콘텐츠의 도달 범위를 높인다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "능동태 절을 수동태 구문으로 전환하고, 분사구문(thereby increasing)을 현재분사구(boosting)로 재구성하는 문장 변형 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "People's tendency",
+       "to engage",
+       "with surprising,",
+       "provocative, and",
+       "disturbing news",
+       "has been documented",
+       "by numerous researchers,",
+       "boosting such",
+       "content's reach"
+      ],
+      "label": "A",
+      "answer": "People's tendency to engage with surprising, provocative, and disturbing news has been documented by numerous researchers, boosting such content's reach",
+      "wordCount": 20
+     }
+    ],
+    "context": "News consumption on social media is not necessarily influenced by users' judgement of news quality. The behavior of people on social media is, to a great extent, socially motivated. Thus, information quality may not be a key determinant of engagement for social media users. For instance, the partisan selective exposure and selective sharing literature suggests that an individual's partisan identity plays a critical role in message exposure and sharing. Because content sharing is visible to the followers of a user and publicly available to others, those with a strong political identity may share posts that are favorable to their own group, with little consideration of news quality. In addition, social media users may follow or share content for entertainment value rather than informational value. ________"
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:21:11.891835+00:00"
+ },
+ {
+  "id": "99c86223-d02d-40c1-8bdb-7aacd5bdd841",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "On social media, users' news engagement is largely driven by socially motivated partisan identity and entertainment rather than by objective judgement of information quality.",
+  "translation_ko": "소셜 미디어에서 사용자들의 뉴스 참여는 정보의 질에 대한 객관적인 판단보다는 사회적으로 동기 부여된 당파적 정체성과 오락적 가치에 의해 주로 이끌린다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "지문 전체의 핵심 대조 구조(사회적 동기 vs. 정보 품질)를 파악하고, 주어진 어휘의 품사 및 형태를 변형하여 요약 문장을 완성하는 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "On social media, users' news engagement is largely driven by {A} rather than by {B}.",
+    "blanks": [
+     {
+      "given": [
+       "social",
+       "motivate",
+       "partisan",
+       "identity",
+       "entertain"
+      ],
+      "label": "A",
+      "answer": "socially motivated partisan identity and entertainment",
+      "wordCount": 6
+     },
+     {
+      "given": [
+       "objective",
+       "judge",
+       "information",
+       "quality"
+      ],
+      "label": "B",
+      "answer": "objective judgement of information quality",
+      "wordCount": 5
+     }
+    ],
+    "context": "News consumption on social media is not necessarily influenced by users' judgement of news quality. The behavior of people on social media is, to a great extent, socially motivated. Thus, information quality may not be a key determinant of engagement for social media users. For instance, the partisan selective exposure and selective sharing literature suggests that an individual's partisan identity plays a critical role in message exposure and sharing. Because content sharing is visible to the followers of a user and publicly available to others, those with a strong political identity may share posts that are favorable to their own group, with little consideration of news quality. In addition, social media users may follow or share content for entertainment value rather than informational value. Many previous studies have shown that people respond to novel, sensational, and alarming news content, thereby increasing its visibility."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:21:11.891835+00:00"
+ },
+ {
+  "id": "cec7b2ae-35a9-4742-9d4b-5589897a5584",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "People's tendency to engage with surprising, sensational, and frightening news content makes such stories more widely seen",
+  "translation_ko": "놀랍고, 선정적이며, 무서운 뉴스 콘텐츠에 반응하는 사람들의 경향이 그러한 기사들을 더 널리 보이게 만든다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "'thereby + 분사구문'으로 연결된 문장을 '명사구 주어 + 사역동사(make)' 구조로 변환하고 형용사 어휘를 교체하는 연습을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "People's",
+       "tendency",
+       "to engage",
+       "with surprising,",
+       "sensational,",
+       "and frightening",
+       "news content",
+       "makes such",
+       "stories more",
+       "widely seen"
+      ],
+      "label": "A",
+      "answer": "People's tendency to engage with surprising, sensational, and frightening news content makes such stories more widely seen",
+      "wordCount": 17
+     }
+    ],
+    "context": "News consumption on social media is not necessarily influenced by users' judgement of news quality. The behavior of people on social media is, to a great extent, socially motivated. Thus, information quality may not be a key determinant of engagement for social media users. For instance, the partisan selective exposure and selective sharing literature suggests that an individual's partisan identity plays a critical role in message exposure and sharing. Because content sharing is visible to the followers of a user and publicly available to others, those with a strong political identity may share posts that are favorable to their own group, with little consideration of news quality. In addition, social media users may follow or share content for entertainment value rather than informational value. ________"
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:21:23.263195+00:00"
+ },
+ {
+  "id": "4ac48311-461f-46a4-ba25-29d48fa727a5",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "On social media, users are largely driven by social and partisan motivations rather than by objective news quality, so they may share sensational or entertaining content regardless of its informational value.",
+  "translation_ko": "소셜 미디어에서 사용자들은 객관적인 뉴스 품질보다는 주로 사회적·당파적 동기에 의해 움직이기 때문에, 정보적 가치와 무관하게 선정적이거나 오락적인 콘텐츠를 공유할 수 있다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "명사(motivation)·형용사(sensational)·동사(drive, entertain) 등 품사 전환 및 어형 변화를 적용하여 지문의 핵심 개념을 재구성하는 연습을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "On social media, users are largely {A} rather than by objective news quality, so they may {B} regardless of its informational value.",
+    "blanks": [
+     {
+      "given": [
+       "drive",
+       "social",
+       "partisan",
+       "motivate"
+      ],
+      "label": "A",
+      "answer": "driven by social and partisan motivations",
+      "wordCount": 6
+     },
+     {
+      "given": [
+       "share",
+       "sensation",
+       "entertain",
+       "content"
+      ],
+      "label": "B",
+      "answer": "share sensational or entertaining content",
+      "wordCount": 5
+     }
+    ],
+    "context": "News consumption on social media is not necessarily influenced by users' judgement of news quality. The behavior of people on social media is, to a great extent, socially motivated. Thus, information quality may not be a key determinant of engagement for social media users. For instance, the partisan selective exposure and selective sharing literature suggests that an individual's partisan identity plays a critical role in message exposure and sharing. Because content sharing is visible to the followers of a user and publicly available to others, those with a strong political identity may share posts that are favorable to their own group, with little consideration of news quality. In addition, social media users may follow or share content for entertainment value rather than informational value. Many previous studies have shown that people respond to novel, sensational, and alarming news content, thereby increasing its visibility."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:21:23.263195+00:00"
+ },
+ {
+  "id": "aa1b5f9e-3235-4bd7-8791-91d0d64831e5",
+  "passage_id": "3b335597-36ad-435c-bb02-2ce4f72057f0",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Stimulating the brain region responsible for sympathy and closeness to others, these bodily sensations play a crucial role",
+  "translation_ko": "공감과 타인과의 친밀감을 담당하는 뇌 영역을 자극하면서, 이러한 신체 감각들은 중요한 역할을 한다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "목적어절을 분사구문으로 전환하고 주어를 뒤로 보내는 문장 구조 변환 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Stimulating",
+       "the brain",
+       "region responsible",
+       "for sympathy",
+       "and closeness",
+       "to others,",
+       "these bodily",
+       "sensations play",
+       "a crucial",
+       "role"
+      ],
+      "label": "A",
+      "answer": "Stimulating the brain region responsible for sympathy and closeness to others, these bodily sensations play a crucial role",
+      "wordCount": 18
+     }
+    ],
+    "context": "One of the best ways to soothe ourselves is by extending empathy.\nIt is impossible to be angry and compassionate at the same time.\nTo activate empathy on command, we must know what we feel in our body when we are empathetic.\nWe can watch for the beating of our heart, the smile on our face, the calm we feel.\n________\nThey will happen when we are in harmony with our children and last only a few seconds at first, but over time, we can stretch these moments.\nWith practice, we can find empathy even when we are upset with our young teenager or they are angry at us, if we remember not to take their behavior personally."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:23:07.116854+00:00"
+ },
+ {
+  "id": "baf00920-6174-4d1d-acd5-b0cc90968e1c",
+  "passage_id": "3b335597-36ad-435c-bb02-2ce4f72057f0",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Stimulating the brain region responsible for sympathy and closeness to others, these bodily sensations play a crucial role",
+  "translation_ko": "공감과 타인과의 친밀감을 담당하는 뇌 영역을 자극하면서, 이러한 신체적 감각들은 중요한 역할을 한다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "목적어절(the part of our brain that feels ~)을 분사구문 앞으로 이동하고 동사구를 명사구로 전환하는 문장 변형 훈련",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Stimulating",
+       "the brain",
+       "region responsible",
+       "for sympathy",
+       "and closeness",
+       "to others,",
+       "these bodily",
+       "sensations play",
+       "a crucial",
+       "role"
+      ],
+      "label": "A",
+      "answer": "Stimulating the brain region responsible for sympathy and closeness to others, these bodily sensations play a crucial role",
+      "wordCount": 18
+     }
+    ],
+    "context": "One of the best ways to soothe ourselves is by extending empathy.\nIt is impossible to be angry and compassionate at the same time.\nTo activate empathy on command, we must know what we feel in our body when we are empathetic.\nWe can watch for the beating of our heart, the smile on our face, the calm we feel.\n________\nThey will happen when we are in harmony with our children and last only a few seconds at first, but over time, we can stretch these moments.\nWith practice, we can find empathy even when we are upset with our young teenager or they are angry at us, if we remember not to take their behavior personally."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:23:37.992017+00:00"
+ },
+ {
+  "id": "3f901ae0-f17a-46c6-a2fa-053b247f114e",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+  "translation_ko": "인정과 보상을 개인화하면 투자 대비 훨씬 더 큰 정서적 효과를 얻을 수 있다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "절 구조(when 부사절 + 주절)를 동명사 주어 + 능동 동사 구조로 변환하고 'bang for your buck'을 'returns on your investment'로 바꾸는 구조 전환 연습을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Making",
+       "recognition",
+       "and rewards",
+       "personal",
+       "yields",
+       "far greater",
+       "emotional",
+       "returns",
+       "on your",
+       "investment"
+      ],
+      "label": "A",
+      "answer": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+      "wordCount": 13
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:24:43.714266+00:00"
+ },
+ {
+  "id": "19c0d64a-e60b-4567-b310-05398a7b7c27",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "cond",
+  "order_index": 11,
+  "sentence_en": "Leaders should pay close attention to individual preferences in order to make rewards personally meaningful to others through recognition.",
+  "translation_ko": "리더는 인정을 통해 보상을 다른 사람들에게 개인적으로 의미 있게 만들기 위해 개인의 선호에 세심한 주의를 기울여야 한다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "명사(preference)와 형용사(personal→personally, meaningful)의 품사 전환 및 동사 활용(prefer, reward)을 통해 어휘 변형 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "Leaders should {A} in order to {B} through recognition.",
+    "blanks": [
+     {
+      "given": [
+       "pay",
+       "close",
+       "attention",
+       "individual",
+       "prefer"
+      ],
+      "label": "A",
+      "answer": "pay close attention to individual preferences",
+      "wordCount": 6
+     },
+     {
+      "given": [
+       "make",
+       "reward",
+       "personal",
+       "meaning",
+       "other"
+      ],
+      "label": "B",
+      "answer": "make rewards personally meaningful to others",
+      "wordCount": 6
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\nYou get a lot more emotional bang for your buck when you make recognition and rewards personal.\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:24:43.714266+00:00"
+ },
+ {
+  "id": "20d5d968-cf17-4cb2-bfe5-6157394b6aaa",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "rewrite",
+  "order_index": 10,
+  "sentence_en": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+  "translation_ko": "인정과 보상을 개인적으로 만드는 것은 당신의 투자에 대해 훨씬 더 큰 감정적 수익을 낳는다.",
+  "tags": [
+   "시험형"
+  ],
+  "reason": "동사구 주어(You get … when ~) 구조를 동명사 주어 + 능동 동사 구조로 전환하고 관용적 표현을 환언하는 변형 능력을 훈련한다.",
+  "payload": {
+   "bank": [],
+   "exam": {
+    "frame": "{A}",
+    "blanks": [
+     {
+      "given": [
+       "Making",
+       "recognition",
+       "and rewards",
+       "personal",
+       "yields",
+       "far greater",
+       "emotional",
+       "returns",
+       "on your",
+       "investment"
+      ],
+      "label": "A",
+      "answer": "Making recognition and rewards personal yields far greater emotional returns on your investment",
+      "wordCount": 13
+     }
+    ],
+    "context": "When we ask people to tell us about the most meaningful recognition they've received, they consistently say that it's \"personal.\"\nThey say that it feels special.\nThat's why it's so important for you as a leader to pay attention to the likes and dislikes of each and every individual in your group.\n________\nStep into the shoes of other people and ask yourself, \"What do I wish someone would do to celebrate and recognize my contribution?\"\nLet your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.\nThis means that you have to get close enough to others to know about what would make recognition meaningful to them."
+   },
+   "parts": []
+  },
+  "is_published": false,
+  "created_at": "2026-12-10T09:25:10.701424+00:00"
+ }
+]

@@ -1,8 +1,10 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 // apps/web/app/api/admin/updated-listening/generate-mst-from-scripts/route.ts
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { randomUUID } from "crypto";
 import { shuffleAllChoicesInPayload } from "@/lib/utils/validateAnswerDistribution";
 
@@ -13,19 +15,19 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeho
 
 type Part = "module1" | "hard" | "easy";
 
-// admin이 안 넘기면 이 기본값 사용 (choose_best_response 개수만 지정하면 되고,
-// conversation/announcement/academic_lecture는 붙여넣은 스크립트 배열 길이로 결정됨)
+// admin?????섍린硫???湲곕낯媛??ъ슜 (choose_best_response 媛쒖닔留?吏?뺥븯硫??섍퀬,
+// conversation/announcement/academic_lecture??遺숈뿬?ｌ? ?ㅽ겕由쏀듃 諛곗뿴 湲몄씠濡?寃곗젙??
 const DEFAULT_CBR_COUNT: Record<Part, number> = { module1: 8, hard: 3, easy: 3 };
 
-const CHOOSE_BEST_RESPONSE_SPEC = (n: number) => `"choose_best_response" — generate ${n} items from scratch. Each item is ONE short spoken prompt (a question or statement) + exactly 1 question with 4 choices (the 4 choices ARE the possible spoken responses; stem "Choose the best response.").
+const CHOOSE_BEST_RESPONSE_SPEC = (n: number) => `"choose_best_response" ??generate ${n} items from scratch. Each item is ONE short spoken prompt (a question or statement) + exactly 1 question with 4 choices (the 4 choices ARE the possible spoken responses; stem "Choose the best response.").
 Cover these sub-categories, one per item where possible (cycle through them again with a fresh scenario if you need more than 8): request, auxiliary_verb_question, where_question, informative_statement, who_question, be_verb_question, how_question, advisory_statement.
-Answer design — MIX styles, don't make every one indirect or every one direct:
-- Sometimes indirect (implicature/condition/deflection) — e.g. Q: "How many sessions are going to be offered this semester in total?" A: "It depends mainly on the professor's teaching schedule." / Q: "Would you mind helping me set up the projector?" A: "Let me wrap up this email first."
-- Sometimes fairly direct, naturally phrased — e.g. Q: "Where is the desk to register for membership?" A: "I believe it's in the main lobby." / Q: "Who is attending the board meeting tomorrow?" A: "The executives will be there."
-- Distractors answer the WRONG dimension of the question (time instead of place, person instead of reason, etc.) — make them genuinely tempting.`;
+Answer design ??MIX styles, don't make every one indirect or every one direct:
+- Sometimes indirect (implicature/condition/deflection) ??e.g. Q: "How many sessions are going to be offered this semester in total?" A: "It depends mainly on the professor's teaching schedule." / Q: "Would you mind helping me set up the projector?" A: "Let me wrap up this email first."
+- Sometimes fairly direct, naturally phrased ??e.g. Q: "Where is the desk to register for membership?" A: "I believe it's in the main lobby." / Q: "Who is attending the board meeting tomorrow?" A: "The executives will be there."
+- Distractors answer the WRONG dimension of the question (time instead of place, person instead of reason, etc.) ??make them genuinely tempting.`;
 
 function scriptSection(kind: "conversation" | "announcement" | "academic_lecture", idx: number, script: string, qCount: number, qGuidance: string): string {
-  return `${kind.toUpperCase()} ITEM ${idx} — given transcript (use exactly as written — do not repeat it in your output):
+  return `${kind.toUpperCase()} ITEM ${idx} ??given transcript (use exactly as written ??do not repeat it in your output):
 """
 ${script}
 """
@@ -42,7 +44,7 @@ function buildPrompt(
 ): { prompt: string; expectedItems: number } {
   const sections: string[] = [];
 
-  if (cbrCount > 0) sections.push(`SECTION A — ${CHOOSE_BEST_RESPONSE_SPEC(cbrCount)}`);
+  if (cbrCount > 0) sections.push(`SECTION A ??${CHOOSE_BEST_RESPONSE_SPEC(cbrCount)}`);
 
   conversations.forEach((script, i) =>
     sections.push(
@@ -51,7 +53,7 @@ function buildPrompt(
         i,
         script,
         2,
-        `types like main_topic and detail/attitude — e.g. "What event are the speakers discussing?", "What does the woman think about ~?". Choices should be well-crafted and non-trivial: distractors paraphrase something said but distort it subtly (wrong speaker, wrong degree, wrong cause).`
+        `types like main_topic and detail/attitude ??e.g. "What event are the speakers discussing?", "What does the woman think about ~?". Choices should be well-crafted and non-trivial: distractors paraphrase something said but distort it subtly (wrong speaker, wrong degree, wrong cause).`
       )
     )
   );
@@ -75,20 +77,20 @@ function buildPrompt(
   const expectedItems = cbrCount + conversations.length + announcements.length + lectures.length;
   const branchNote =
     part === "module1"
-      ? "Stage 1 (Module 1) — always administered to every student."
-      : `Stage 2 — ${part.toUpperCase()} branch (administered only to students who scored ${part === "hard" ? "at or above" : "below"} the Stage 1 cutoff). Make the choose_best_response items you generate noticeably ${part === "hard" ? "harder" : "easier"} than typical Stage 1 material.`;
+      ? "Stage 1 (Module 1) ??always administered to every student."
+      : `Stage 2 ??${part.toUpperCase()} branch (administered only to students who scored ${part === "hard" ? "at or above" : "below"} the Stage 1 cutoff). Make the choose_best_response items you generate noticeably ${part === "hard" ? "harder" : "easier"} than typical Stage 1 material.`;
 
   return {
     expectedItems,
     prompt: `You are an expert Updated TOEFL iBT 2026 Listening content creator. Generate content for ${branchNote} Overall theme/topic guidance for the newly-written choose_best_response items: "${topic}".
 
-The conversation/announcement/academic_lecture transcripts below were already finalized by a human editor — for those, only generate the missing questions. For choose_best_response, generate everything from scratch.
+The conversation/announcement/academic_lecture transcripts below were already finalized by a human editor ??for those, only generate the missing questions. For choose_best_response, generate everything from scratch.
 
 ${sections.join("\n\n")}
 
 QUESTION format: { "id": "...", "number": N (1-based within its item), "type": "...", "stem": "...", "choices": [{"id":"...","text":"...","correct":bool}, ...exactly 4 choices, exactly 1 correct] }
 
-Return ONLY valid JSON, no markdown fences. "items" must have exactly ${expectedItems} entries, in this order: ${cbrCount} choose_best_response (each with its own "transcript" you invented), then ${conversations.length} conversation, then ${announcements.length} announcement, then ${lectures.length} academic_lecture (the given-script entries need only "questions" — no transcript/title needed, we already have those):
+Return ONLY valid JSON, no markdown fences. "items" must have exactly ${expectedItems} entries, in this order: ${cbrCount} choose_best_response (each with its own "transcript" you invented), then ${conversations.length} conversation, then ${announcements.length} announcement, then ${lectures.length} academic_lecture (the given-script entries need only "questions" ??no transcript/title needed, we already have those):
 {
   "items": [
     // choose_best_response entries: { "taskKind": "choose_best_response", "title": "...", "transcript": "...", "questions": [...1 question] }
@@ -123,16 +125,16 @@ export async function POST(req: Request) {
     const lectures = body.lectures ?? [];
 
     if (conversations.some((s) => !s?.trim()) || announcements.some((s) => !s?.trim()) || lectures.some((s) => !s?.trim())) {
-      return NextResponse.json({ ok: false, error: "빈 스크립트가 있습니다" }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "鍮??ㅽ겕由쏀듃媛 ?덉뒿?덈떎" }, { status: 400 });
     }
     if (cbrCount + conversations.length + announcements.length + lectures.length === 0) {
-      return NextResponse.json({ ok: false, error: "생성할 항목이 없습니다" }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "?앹꽦????ぉ???놁뒿?덈떎" }, { status: 400 });
     }
 
     const { prompt, expectedItems } = buildPrompt(part, topic, cbrCount, conversations, announcements, lectures);
 
     const stream = client.messages.stream({
-      model: "claude-sonnet-4-6",
+      model: getPremiumModel(),
       max_tokens: Math.min(32000, 3000 + expectedItems * 700),
       messages: [{ role: "user", content: prompt }],
     });
@@ -145,7 +147,7 @@ export async function POST(req: Request) {
 
     if (!Array.isArray(parsed.items) || parsed.items.length !== expectedItems) {
       return NextResponse.json(
-        { ok: false, error: `모델이 예상(${expectedItems}개)과 다른 개수(${parsed.items?.length ?? 0}개)의 항목을 반환했습니다.` },
+        { ok: false, error: `紐⑤뜽???덉긽(${expectedItems}媛?怨??ㅻⅨ 媛쒖닔(${parsed.items?.length ?? 0}媛?????ぉ??諛섑솚?덉뒿?덈떎.` },
         { status: 500 }
       );
     }
@@ -205,7 +207,7 @@ export async function POST(req: Request) {
     pushScripted("announcement", announcements);
     pushScripted("academic_lecture", lectures);
 
-    // ✅ 정답 위치 무작위화 — 매 문제 choices를 무조건 섞어서 특정 선택지 쏠림 방지
+    // ???뺣떟 ?꾩튂 臾댁옉?꾪솕 ??留?臾몄젣 choices瑜?臾댁“嫄??욎뼱???뱀젙 ?좏깮吏 ?좊┝ 諛⑹?
     shuffleAllChoicesInPayload(items);
 
     return NextResponse.json({ ok: true, part, items });
@@ -214,3 +216,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: err?.message ?? "Unknown error" }, { status: 500 });
   }
 }
+
+

@@ -1,0 +1,3868 @@
+[
+ {
+  "id": "165171e4-f0c7-4009-be43-da2e05bd8823",
+  "passage_id": "ab2d190c-6f06-46f2-94f0-98df3d452455",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "A well-told brand story uses characters through whose eyes the customer can see the world and be empathetic for the character.",
+  "translation_ko": "잘 이야기된 브랜드 스토리는 그 캐릭터의 눈을 통해 고객이 세상을 볼 수 있고 그 캐릭터에 공감할 수 있게 하는 캐릭터들을 사용합니다.",
+  "tags": [
+   "전치사+관계대명사",
+   "분사(과거)",
+   "5형식"
+  ],
+  "reason": "'through whose eyes'라는 고난도 전치사+관계대명사 구조가 핵심이며, 어순 재배열 문제로 출제하기에 매우 적합한 문장이다.",
+  "payload": {
+   "bank": [
+    "A well-told brand story",
+    "uses characters",
+    "through whose eyes",
+    "the customer can see the world",
+    "and be empathetic",
+    "for the character."
+   ],
+   "parts": [
+    {
+     "en": "A well-told brand story uses characters",
+     "correct": 1,
+     "options": [
+      "잘 이야기된 브랜드 스토리는 캐릭터들을 활용한다는 의미로, 'well-told'는 'characters'를 수식하는 복합 과거분사이다.",
+      "잘 이야기된 브랜드 스토리는 캐릭터들을 활용한다는 의미로, 'well-told'는 'brand story'를 수식하는 복합 과거분사이다.",
+      "잘 이야기된 브랜드 스토리는 캐릭터들을 활용한다는 의미로, 'uses characters'는 5형식 구조의 목적어와 목적격보어 관계이다."
+     ]
+    },
+    {
+     "en": "through whose eyes",
+     "correct": 1,
+     "options": [
+      "'through whose eyes'는 관계부사 구조로, 장소나 방식을 나타내며 선행사 없이 독립적으로 쓰인 표현이다.",
+      "'through whose eyes'는 '전치사+관계대명사' 구조로, 선행사 characters의 눈을 통해서라는 의미로 뒤 절을 수식한다.",
+      "'through whose eyes'는 '전치사+관계대명사' 구조로, 선행사 customer의 눈을 통해서라는 의미로 뒤 절을 수식한다."
+     ]
+    },
+    {
+     "en": "the customer can see the world",
+     "correct": 1,
+     "options": [
+      "관계대명사절 내의 주절로, 고객이 (자신의 눈으로) 세상을 직접 본다는 의미이다.",
+      "관계대명사절 내의 주절로, 고객이 (캐릭터의 눈을 통해) 세상을 볼 수 있다는 의미이다.",
+      "관계대명사절 내의 주절로, 브랜드가 고객에게 세상을 보여준다는 사역의 의미이다."
+     ]
+    },
+    {
+     "en": "and be empathetic for the character.",
+     "correct": 2,
+     "options": [
+      "앞의 'can see the world'와 병렬 구조를 이루며, 고객이 캐릭터를 위해 감정을 보여줘야 한다는 의무의 의미이다.",
+      "앞의 'can see the world'와 병렬 구조를 이루며, 캐릭터가 고객에게 공감할 수 있다는 의미이다.",
+      "앞의 'can see the world'와 병렬 구조를 이루며, 고객이 그 캐릭터에 공감할 수 있다는 의미이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:32:25.502099+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "155e8f23-d50f-4908-9f86-cd4a9421f3d3",
+  "passage_id": "ab2d190c-6f06-46f2-94f0-98df3d452455",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Authentic brand storytelling shifts power to consumers by inviting them on a transformational journey through honest, emotionally wrapped stories.",
+  "translation_ko": "진정성 있는 브랜드 스토리텔링은 정직하고 감정으로 감싼 이야기를 통해 소비자들을 변화의 여정으로 초대함으로써 권력을 소비자에게로 이동시킨다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '진정성 있는 스토리텔링의 소비자 중심 권력 이동'을 한 문장으로 압축하여 조건부 영작 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Authentic brand storytelling",
+    "shifts power to consumers",
+    "by inviting them",
+    "on a transformational journey",
+    "through honest,",
+    "emotionally wrapped stories."
+   ],
+   "parts": [
+    {
+     "en": "Authentic brand storytelling shifts power to consumers",
+     "correct": 0,
+     "options": [
+      "진정성 있는 브랜드 스토리텔링이 권력을 소비자에게 이동시킨다는 의미로, 지문의 핵심 주장을 담은 주절이다.",
+      "진정성 있는 브랜드 스토리텔링이 권력을 소비자로부터 빼앗는다는 의미로, 지문의 핵심 주장을 담은 주절이다.",
+      "진정성 있는 브랜드 스토리텔링이 소비자의 권력을 마케터에게 이동시킨다는 의미로, 지문의 핵심 주장을 담은 주절이다."
+     ]
+    },
+    {
+     "en": "by inviting them on a transformational journey",
+     "correct": 2,
+     "options": [
+      "'by+-ing' 구조로 브랜드가 직접 변화의 여정을 경험하는 목적을 나타내며, 'them'은 brands를 가리킨다.",
+      "'by+-ing' 구조로 소비자를 변화의 여정에 초대함으로써라는 수단·방법을 나타내며, 'them'은 marketers를 가리킨다.",
+      "'by+-ing' 구조로 소비자를 변화의 여정에 초대함으로써라는 수단·방법을 나타내며, 'them'은 consumers를 가리킨다."
+     ]
+    },
+    {
+     "en": "through honest, emotionally wrapped stories.",
+     "correct": 1,
+     "options": [
+      "'through'는 장소를 나타내는 전치사로, 이야기 속을 직접 통과하는 물리적 행위를 묘사하며 'honest'는 customers를 수식한다.",
+      "'through'는 수단을 나타내는 전치사로, 정직하고 감정으로 감싸진 이야기를 통해서라는 의미이며 'emotionally wrapped'는 stories를 수식한다.",
+      "'through'는 수단을 나타내는 전치사로, 정직하고 감정으로 감싸진 이야기를 통해서라는 의미이며 'emotionally wrapped'는 journey를 수식한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:32:25.502099+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "05e35030-1422-44a1-aa68-6cd236f0ce17",
+  "passage_id": "f54dc931-b3c7-4e4a-b615-e40758d1de35",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Many police and government investigators counter that journalists are no different from anyone else and shouldn't have the privilege of protecting people who may be lawbreakers.",
+  "translation_ko": "많은 경찰과 정부 조사관들은 언론인들이 다른 누구와도 다르지 않으며 법을 위반했을지도 모르는 사람들을 보호하는 특권을 가져서는 안 된다고 반박합니다.",
+  "tags": [
+   "관계대명사",
+   "비교구문",
+   "주장동사+that절"
+  ],
+  "reason": "'no different from'이라는 비교 표현과 'who may be lawbreakers'라는 관계대명사절이 동시에 포함되어 있어 어순 배열 및 구조 파악 문제로 출제하기에 적합하고, 아직 드릴 표시가 없어 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "Many police and government investigators",
+    "counter that journalists",
+    "are no different from anyone else",
+    "and shouldn't have the privilege",
+    "of protecting people",
+    "who may be lawbreakers."
+   ],
+   "parts": [
+    {
+     "en": "Many police and government investigators counter",
+     "correct": 2,
+     "options": [
+      "많은 경찰과 정부 조사관들이 주장한다는 의미로, counter는 여기서 argue와 동일하게 단순히 '주장하다'는 뜻의 자동사로 쓰였다.",
+      "많은 경찰과 정부 조사관들을 수식하는 구로, counter는 뒤에 오는 that절의 주어 역할을 하는 명사로 쓰였다.",
+      "많은 경찰과 정부 조사관들이 반박한다는 의미로, counter는 여기서 '반론을 제기하다'라는 뜻의 타동사로 쓰여 that절을 목적어로 취한다."
+     ]
+    },
+    {
+     "en": "that journalists are no different from anyone else",
+     "correct": 1,
+     "options": [
+      "언론인들이 다른 사람과 다르지 않다는 내용으로, 'no different from'은 'not more different than'과 동일한 의미이며 앞 문장 전체를 수식하는 독립 분사구문이다.",
+      "언론인들이 다른 누구와도 다르지 않다는 내용으로, 'no different from'은 '~와 전혀 다르지 않다'는 뜻의 비교 표현이며 counter의 목적어인 that절의 첫 번째 절이다.",
+      "언론인들이 누구보다도 다르다는 내용으로, 'no different from'은 '~보다 전혀 다르다'는 뜻의 부정 비교 표현이며 counter를 수식하는 부사절이다."
+     ]
+    },
+    {
+     "en": "and shouldn't have the privilege",
+     "correct": 2,
+     "options": [
+      "그리고 언론인들은 그 특권을 가져야 한다는 의미로, shouldn't는 여기서 의무를 나타내는 약한 부정으로 '~하지 않는 편이 낫다'는 뜻이다.",
+      "그리고 특권을 가져서는 안 된다는 의미로, shouldn't have는 과거 사실에 대한 후회를 나타내는 완료형 조동사 표현으로 쓰였다.",
+      "그리고 언론인들은 그 특권을 가져서는 안 된다는 의미로, that절 안에서 앞 절과 등위접속사 and로 연결된 두 번째 술어부이다."
+     ]
+    },
+    {
+     "en": "of protecting people",
+     "correct": 0,
+     "options": [
+      "사람들을 보호하는 것이라는 의미로, 'the privilege of -ing'에서 of는 privilege의 내용을 설명하는 동격의 전치사이며 protecting은 동명사이다.",
+      "사람들을 보호하는 것이라는 의미로, of protecting에서 protecting은 현재분사로 people을 직접 수식하는 형용사 역할을 한다.",
+      "사람들을 보호함으로써라는 의미로, of protecting은 수단을 나타내는 부사적 전치사구로 shouldn't have를 수식한다."
+     ]
+    },
+    {
+     "en": "who may be lawbreakers.",
+     "correct": 0,
+     "options": [
+      "법을 위반했을지도 모르는 사람들이라는 의미로, who는 people을 선행사로 하는 주격 관계대명사이며 may be는 현재의 가능성을 나타낸다.",
+      "법을 위반했을지도 모르는 사람들이라는 의미로, who는 journalists를 선행사로 하는 주격 관계대명사이며 may be는 약한 추측을 나타낸다.",
+      "법을 위반한 사람들이라는 의미로, who may be는 실현된 사실을 나타내는 직설법 표현이며 who는 protecting의 목적격 관계대명사이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:33:08.384036+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "a42c088c-4ca2-4977-8100-5183b0c8f3b6",
+  "passage_id": "f54dc931-b3c7-4e4a-b615-e40758d1de35",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Journalists claim the right to protect sources, while authorities argue this privilege should not exempt reporters from the law.",
+  "translation_ko": "언론인들은 취재원을 보호할 권리를 주장하는 반면, 당국은 이 특권이 기자들을 법에서 면제해서는 안 된다고 주장한다.",
+  "tags": [
+   "요약문",
+   "while 대조절",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 대립 구도(언론인의 취재원 보호 권리 주장 vs. 당국의 반박)를 while을 활용한 대조 구문으로 압축하여, 조건부 완성 서술형에서 주어진 단어(claim, protect, exempt, law 등)를 활용해 완성하도록 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Journalists claim the right",
+    "to protect sources,",
+    "while authorities argue",
+    "this privilege should not",
+    "exempt reporters",
+    "from the law."
+   ],
+   "parts": [
+    {
+     "en": "Journalists claim the right to protect sources,",
+     "correct": 2,
+     "options": [
+      "언론인들이 취재원을 보호할 권리를 주장한다는 의미로, to protect는 claim의 목적을 나타내는 부사적 용법의 to부정사로 문장 전체를 수식한다.",
+      "언론인들이 취재원을 보호한다고 주장한다는 의미로, claim the right는 '권리를 행사하다'라는 뜻의 숙어이며 to protect는 sources의 목적격보어이다.",
+      "언론인들이 취재원을 보호할 권리를 주장한다는 의미로, 'the right to protect'에서 to protect는 right를 수식하는 형용사적 용법의 to부정사이다."
+     ]
+    },
+    {
+     "en": "while authorities argue",
+     "correct": 1,
+     "options": [
+      "당국이 주장하는 동안이라는 의미로, while은 두 행위가 동시에 일어남을 나타내는 시간의 접속사이며 argue는 진행 중인 동작을 강조한다.",
+      "반면 당국은 주장한다는 의미로, while은 두 절의 내용이 대조됨을 나타내는 접속사이며 authorities는 경찰 및 정부 조사관들을 포괄하는 주어이다.",
+      "반면 당국은 주장한다는 의미로, while은 조건을 나타내는 접속사이며 authorities는 앞 절의 journalists와 동일한 대상을 가리킨다."
+     ]
+    },
+    {
+     "en": "this privilege should not exempt reporters",
+     "correct": 2,
+     "options": [
+      "이 특권이 기자들을 면제해야 한다는 의미로, should not은 여기서 약한 부정 추측을 나타내며 exempt는 자동사로 쓰였다.",
+      "이 특권이 기자들을 보호해서는 안 된다는 의미로, exempt reporters는 'protect reporters from'과 동일한 표현이며 should not은 강한 금지를 나타낸다.",
+      "이 특권이 기자들을 면제해서는 안 된다는 의미로, exempt는 '~을 면제하다'라는 뜻의 타동사이며 argue의 목적어인 that절(that 생략)의 술어이다."
+     ]
+    },
+    {
+     "en": "from the law.",
+     "correct": 0,
+     "options": [
+      "법으로부터라는 의미로, 'exempt A from B' 구조에서 from the law는 면제되는 대상(법적 의무)을 나타내는 전치사구이다.",
+      "법에 반하여라는 의미로, from the law는 reporters를 수식하는 형용사구이며 법을 어기는 기자들을 묘사한다.",
+      "법에 따라서라는 의미로, from은 여기서 근거를 나타내는 전치사이며 the law는 취재원 보호법을 구체적으로 가리킨다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:33:08.384036+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "4da93a00-a0f7-4b46-8754-b90143073862",
+  "passage_id": "8ecda60d-ec37-4b12-9f55-ab4c0155e86a",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Mobile technology has made it possible to record and produce music on the move.",
+  "translation_ko": "모바일 기술은 이동 중에도 음악을 녹음하고 프로듀싱하는 것을 가능하게 만들었습니다.",
+  "tags": [
+   "5형식",
+   "가목적어-진목적어",
+   "사역동사"
+  ],
+  "reason": "'make+목적어+형용사' 5형식 구조에서 가목적어 it과 진목적어 to부정사를 구별하는 문제로 출제 가능성이 높으며, 아직 드릴 횟수가 적어 신선도가 있다.",
+  "payload": {
+   "bank": [
+    "Mobile technology",
+    "has made",
+    "it possible",
+    "to record and produce",
+    "music",
+    "on the move"
+   ],
+   "parts": [
+    {
+     "en": "Mobile technology",
+     "correct": 0,
+     "options": [
+      "모바일 기술이라는 뜻으로 이 문장의 주어 역할을 한다.",
+      "모바일 기술이라는 뜻으로 이 문장에서 목적어 역할을 한다.",
+      "모바일 기술이라는 뜻으로 뒤에 오는 it을 수식하는 형용사 역할을 한다."
+     ]
+    },
+    {
+     "en": "has made it possible",
+     "correct": 0,
+     "options": [
+      "'make+가목적어 it+형용사 possible' 구조로, '~을 가능하게 만들었다'는 뜻의 5형식 술어 역할을 한다.",
+      "'has made'가 완료 수동태로 쓰여 '가능하게 만들어졌다'는 뜻의 술어 역할을 한다.",
+      "'make+직접목적어 it+부사 possible' 구조로, it이 앞 문장 전체를 받는 대명사 역할을 한다."
+     ]
+    },
+    {
+     "en": "to record and produce music",
+     "correct": 1,
+     "options": [
+      "possible을 수식하는 부사적 용법의 to부정사구로, '음악을 녹음하고 프로듀싱하기 위해'를 의미한다.",
+      "has made의 진목적어인 to부정사구로, '음악을 녹음하고 프로듀싱하는 것'을 의미한다.",
+      "mobile technology를 수식하는 형용사적 용법의 to부정사구로, '음악을 녹음하고 프로듀싱할'을 의미한다."
+     ]
+    },
+    {
+     "en": "on the move",
+     "correct": 1,
+     "options": [
+      "'움직임 위에서'라는 뜻의 전치사구로, music을 수식하는 형용사구 역할을 한다.",
+      "'이동 중에'라는 뜻의 전치사구로, 음악을 녹음하고 프로듀싱하는 상황을 수식하는 부사구 역할을 한다.",
+      "'이동하기 위해'라는 뜻의 전치사구로, to record and produce를 수식하는 목적의 부사구 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:33:36.263856+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "ffb149d8-27b2-4938-b5c6-c672cf73b99d",
+  "passage_id": "8ecda60d-ec37-4b12-9f55-ab4c0155e86a",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Technology has transformed how we make and enjoy music, making home production and on-the-go recording possible.",
+  "translation_ko": "기술은 우리가 음악을 만들고 즐기는 방식을 변화시켰으며, 집에서의 제작과 이동 중 녹음을 가능하게 했습니다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '기술이 음악의 창작·향유 방식을 혁신했다'를 분사구문으로 압축하여 조건 완성형 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Technology has transformed",
+    "how we make",
+    "and enjoy music,",
+    "making home production",
+    "and on-the-go recording",
+    "possible"
+   ],
+   "parts": [
+    {
+     "en": "Technology has transformed",
+     "correct": 1,
+     "options": [
+      "기술이 변화되었다는 뜻으로 수동 완료 구조의 주절 술어 역할을 한다.",
+      "기술이 변화시켰다는 뜻으로 이 요약문의 주절 주어+술어 역할을 한다.",
+      "기술이 변화시키고 있다는 뜻으로 현재진행 시제의 주절 술어 역할을 한다."
+     ]
+    },
+    {
+     "en": "how we make and enjoy music,",
+     "correct": 2,
+     "options": [
+      "'우리가 음악을 만들고 즐기는 방식'이라는 뜻으로 부사절로서 transformed를 수식하는 역할을 한다.",
+      "'우리가 음악을 만들고 즐기는 방법'이라는 뜻으로 technology를 수식하는 관계부사절 역할을 한다.",
+      "'우리가 음악을 만들고 즐기는 방식'이라는 뜻으로 transformed의 목적어인 명사절 역할을 한다."
+     ]
+    },
+    {
+     "en": "making home production and on-the-go recording",
+     "correct": 0,
+     "options": [
+      "'집에서의 제작과 이동 중 녹음을 가능하게 만들면서'라는 뜻으로 결과를 나타내는 분사구문의 의미상 주어 역할을 한다.",
+      "'집에서의 제작과 이동 중 녹음이 만들어지면서'라는 뜻으로 수동의 의미를 가진 분사구문 역할을 한다.",
+      "'집에서의 제작과 이동 중 녹음을 만들기 위해'라는 뜻으로 목적을 나타내는 분사구문 역할을 한다."
+     ]
+    },
+    {
+     "en": "possible.",
+     "correct": 2,
+     "options": [
+      "home production을 수식하는 형용사로 '가능한 집에서의 제작'이라는 뜻의 역할을 한다.",
+      "making의 부사어로 '가능하게'라는 뜻의 부사 역할을 한다.",
+      "making의 목적격 보어로 '가능한'이라는 뜻의 형용사 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:33:36.263856+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "396780f3-6f36-458f-b6f2-bc22173431cb",
+  "passage_id": "110cb2f8-6516-48bb-a675-9b0a3d7d5db9",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Short breaks from a task can prevent habituation, help us maintain focus, and reactivate our commitment to a goal.",
+  "translation_ko": "과제로부터의 짧은 휴식은 둔감화를 방지하고, 우리가 집중력을 유지하도록 도우며, 목표에 대한 우리의 전념을 재활성화할 수 있습니다.",
+  "tags": [
+   "병렬구조",
+   "5형식",
+   "주제문"
+  ],
+  "reason": "세 개의 동사구(prevent, help us maintain, reactivate)가 병렬로 나열되고 'help+목적어+동사원형' 5형식 구조가 포함되어 있어 어순 배열 및 형태 완성 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Short breaks from a task",
+    "can prevent habituation,",
+    "help us maintain focus,",
+    "and reactivate",
+    "our commitment",
+    "to a goal."
+   ],
+   "parts": [
+    {
+     "en": "Short breaks from a task",
+     "correct": 0,
+     "options": [
+      "'과제로부터의 짧은 휴식'이라는 의미로 이 문장의 주어 역할을 한다.",
+      "'짧은 휴식을 취하는 과제'라는 의미로 task를 수식하는 형용사구 역할을 한다.",
+      "'과제를 짧게 쉬는 것'이라는 의미로 동명사구 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "can prevent habituation,",
+     "correct": 2,
+     "options": [
+      "'습관화를 예방해야 한다'는 의미로 의무의 조동사 must를 대신하는 술부를 이룬다.",
+      "'둔감화가 방지될 수 있다'는 의미로 수동태 구조의 첫 번째 술부를 이룬다.",
+      "'둔감화를 방지할 수 있다'는 의미로 조동사 can과 함께 첫 번째 술부를 이룬다."
+     ]
+    },
+    {
+     "en": "help us maintain focus,",
+     "correct": 1,
+     "options": [
+      "'우리의 집중력 유지를 도움으로써'라는 의미로 분사구문으로 쓰인 부사구를 이룬다.",
+      "'우리가 집중력을 유지하도록 돕다'는 의미로 help+목적어+동사원형의 5형식 구조를 이룬다.",
+      "'우리가 집중력을 유지하는 것을 도우려고'라는 의미로 to부정사를 이용한 목적 부사구를 이룬다."
+     ]
+    },
+    {
+     "en": "and reactivate",
+     "correct": 2,
+     "options": [
+      "접속사 and가 help와 reactivate만을 연결하여 help us maintain focus and reactivate를 하나의 덩어리로 만든다.",
+      "접속사 and 뒤에 새로운 주어가 생략된 절을 이끌며 독립적인 절의 술어동사를 도입한다.",
+      "접속사 and로 앞의 세 동사(prevent, help, reactivate)를 병렬 연결하며 세 번째 술어동사를 도입한다."
+     ]
+    },
+    {
+     "en": "our commitment to a goal.",
+     "correct": 1,
+     "options": [
+      "'목표를 위한 우리의 약속'이라는 의미로 앞 절 전체를 가리키는 동격어 역할을 한다.",
+      "'목표에 대한 우리의 전념'이라는 의미로 reactivate의 목적어 역할을 한다.",
+      "'우리의 목표를 향한 헌신으로'라는 의미로 reactivate를 수식하는 부사구 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:34:08.97598+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "6903d26c-f02c-4b13-bd42-b914897e1434",
+  "passage_id": "110cb2f8-6516-48bb-a675-9b0a3d7d5db9",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Taking short, frequent breaks from a task prevents habituation and helps maintain focus effectively.",
+  "translation_ko": "과제로부터 짧고 빈번한 휴식을 취하는 것은 둔감화를 방지하고 효과적으로 집중력을 유지하는 데 도움을 준다.",
+  "tags": [
+   "요약문",
+   "동명사 주어",
+   "병렬구조"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '짧은 휴식의 효과'를 동명사 주어와 병렬 술어 구조로 압축하여, 조건부 서술형(주어진 단어 활용·어수 배열)으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Taking short, frequent breaks",
+    "from a task",
+    "prevents habituation",
+    "and helps",
+    "maintain focus",
+    "effectively."
+   ],
+   "parts": [
+    {
+     "en": "Taking short, frequent breaks from a task",
+     "correct": 2,
+     "options": [
+      "'짧고 빈번한 휴식을 취하면서 과제를 하는 것'이라는 의미로 동시동작을 나타내는 분사구문 역할을 한다.",
+      "'과제로부터 짧고 빈번하게 쉬어야 하는 것'이라는 의미로 to부정사구 주어 역할을 한다.",
+      "'과제로부터 짧고 빈번한 휴식을 취하는 것'이라는 의미로 동명사구 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "prevents habituation",
+     "correct": 1,
+     "options": [
+      "'둔감화를 방지하면서'라는 의미로 주절에 연결되는 분사구문 역할을 한다.",
+      "'둔감화를 방지한다'는 의미로 동명사 주어에 호응하는 단수 술어동사구 역할을 한다.",
+      "'둔감화가 방지된다'는 의미로 수동태 술어동사구 역할을 한다."
+     ]
+    },
+    {
+     "en": "and helps",
+     "correct": 0,
+     "options": [
+      "접속사 and가 prevents와 helps를 병렬 연결하며 같은 주어에 대한 두 번째 단수 술어동사를 도입한다.",
+      "접속사 and가 새로운 주어를 도입하여 복수 술어동사 help를 이끄는 등위절을 시작한다.",
+      "접속사 and가 앞 절 전체와 뒤 절을 인과 관계로 연결하는 등위접속사로 쓰였다."
+     ]
+    },
+    {
+     "en": "maintain focus",
+     "correct": 0,
+     "options": [
+      "'집중력을 유지하다'는 의미로 helps의 목적어인 동사원형구 역할을 한다.",
+      "'집중력을 유지하기 위해'라는 의미로 helps를 수식하는 to부정사 부사구 역할을 한다.",
+      "'집중력을 유지하는 것'이라는 의미로 helps의 목적어인 동명사구 역할을 한다."
+     ]
+    },
+    {
+     "en": "effectively.",
+     "correct": 0,
+     "options": [
+      "'효과적으로'라는 의미의 부사로 문장 전체의 술어동사(prevents, helps)를 동시에 수식한다.",
+      "'효과적인'이라는 의미의 형용사로 focus를 뒤에서 수식하는 형용사 역할을 한다.",
+      "'효율적으로'라는 의미로 오직 maintain만을 수식하는 부사 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:34:08.97598+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "3291bf04-0d4d-493c-b9e2-d20d0526065c",
+  "passage_id": "8b510138-8523-4930-95fa-82313d1cb8c2",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "There is a similar story about the great Richard Feynman, who, on receiving his Nobel Prize in the mid-sixties, was asked by a journalist if he could explain what his prize-winning work was in a single sentence.",
+  "translation_ko": "60년대 중반에 노벨상을 받으면서 한 저널리스트로부터 그의 수상작이 무엇인지 단 한 문장으로 설명할 수 있는지 질문을 받았던 위대한 리처드 파인만에 대한 비슷한 이야기가 있습니다.",
+  "tags": [
+   "유도부사 도치",
+   "관계대명사 계속적 용법",
+   "간접의문문"
+  ],
+  "reason": "'There is' 도치 구문, 관계대명사 who의 계속적 용법, 'on+동명사' 분사구문, 간접의문문이 복합적으로 등장하는 고난도 문장으로, 어순 배열 및 조건 완성 서술형 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "There is a similar story",
+    "about the great Richard Feynman,",
+    "who, on receiving his Nobel Prize",
+    "in the mid-sixties,",
+    "was asked by a journalist",
+    "if he could explain",
+    "what his prize-winning work was",
+    "in a single sentence."
+   ],
+   "parts": [
+    {
+     "en": "There is a similar story about the great Richard Feynman,",
+     "correct": 0,
+     "options": [
+      "'There is' 도치 구문으로 '위대한 리처드 파인만에 대한 비슷한 이야기가 있다'는 의미이며, 주어는 'a similar story'이다.",
+      "'There is'는 형식주어 구문으로 'a similar story'가 가주어이고 뒤에 진주어 역할의 절이 이어짐을 나타낸다.",
+      "'There is'는 장소 부사어 'there'와 동사 'is'의 결합으로 파인만이 그 장소에 존재함을 뜻한다."
+     ]
+    },
+    {
+     "en": "who, on receiving his Nobel Prize in the mid-sixties,",
+     "correct": 2,
+     "options": [
+      "'who'는 'story'를 선행사로 받는 관계대명사이며, 'on receiving'은 '~을 받은 후에'라는 결과를 나타내는 분사구문이다.",
+      "'who'는 Richard Feynman을 선행사로 받는 관계대명사이며, 'on receiving'은 '~을 받기 위해'라는 목적을 나타내는 전치사구이다.",
+      "'who'는 Richard Feynman을 선행사로 받는 관계대명사이며, 'on receiving'은 '~을 받으면서'라는 의미의 'on+동명사' 구문이다."
+     ]
+    },
+    {
+     "en": "was asked by a journalist",
+     "correct": 1,
+     "options": [
+      "'was asked by'는 주절의 동사로서 'There is a similar story'의 주어인 'story'가 질문을 받았음을 서술한다.",
+      "'was asked by'는 수동태 구문으로 파인만이 저널리스트에게 질문을 받았다는 의미이며, 관계사절의 동사 역할을 한다.",
+      "'was asked by'는 수동태 구문으로 파인만이 저널리스트에게 질문을 했다는 능동의 의미를 수동 형태로 표현한 것이다."
+     ]
+    },
+    {
+     "en": "if he could explain what his prize-winning work was",
+     "correct": 2,
+     "options": [
+      "'if'는 간접의문문을 이끄는 접속사이며, 'what his prize-winning work was'는 'if절'의 조건을 보충 설명하는 부사절이다.",
+      "'if'는 조건을 나타내는 접속사로 '만약 그가 설명할 수 있다면'의 의미이며, 'what his prize-winning work was'는 주어 역할을 한다.",
+      "'if'는 간접의문문을 이끄는 접속사로 '~인지 아닌지'의 의미이며, 'what his prize-winning work was'는 명사절로 explain의 목적어이다."
+     ]
+    },
+    {
+     "en": "in a single sentence.",
+     "correct": 0,
+     "options": [
+      "'in a single sentence'는 '단 한 문장으로'라는 의미의 부사구로 설명의 방식·수단을 나타낸다.",
+      "'in a single sentence'는 '하나의 문장으로 이루어진'이라는 의미로 'prize-winning work'를 수식하는 전치사구이다.",
+      "'in a single sentence'는 '단 하나의 문장 안에서'라는 의미로 파인만의 수상작이 담긴 범위를 한정하는 형용사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:34:47.940202+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "965c6eae-d621-4116-a6e3-f11f91b8c0a0",
+  "passage_id": "8b510138-8523-4930-95fa-82313d1cb8c2",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Both Higgs and Feynman refused to simplify their complex scientific work into a brief explanation for the public.",
+  "translation_ko": "힉스와 파인만 모두 자신들의 복잡한 과학적 연구를 대중을 위해 간단한 설명으로 단순화하기를 거부했습니다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "병렬구조"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '심오한 과학적 개념은 짧게 요약될 수 없다'는 내용을 두 인물의 공통된 반응으로 압축한 문장으로, 조건부 요약 완성 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Both Higgs and Feynman",
+    "refused to simplify",
+    "their complex scientific work",
+    "into a brief explanation",
+    "for the public."
+   ],
+   "parts": [
+    {
+     "en": "Both Higgs and Feynman",
+     "correct": 0,
+     "options": [
+      "'Both A and B' 구문으로 힉스와 파인만 두 사람 모두를 주어로 제시하며 병렬 관계를 나타낸다.",
+      "'Both Higgs and Feynman'은 삽입구로 주절의 주어와 별개로 두 과학자를 부연 설명하는 역할을 한다.",
+      "'Both A and B'는 'A 또는 B 중 하나'를 선택하는 의미로 힉스나 파인만 가운데 한 명이 주어임을 나타낸다."
+     ]
+    },
+    {
+     "en": "refused to simplify their complex scientific work",
+     "correct": 1,
+     "options": [
+      "'refused to simplify'는 'refuse'가 동명사를 목적어로 취하는 구조로 '단순화하는 것을 거부했다'는 의미이다.",
+      "'refused to simplify'는 'refuse+to부정사' 구문으로 '단순화하기를 거부했다'는 의미이며, 주어의 행동을 서술하는 동사구이다.",
+      "'refused to simplify their complex scientific work'에서 'their'는 대중(the public)을 가리키며, 대중의 복잡한 과학 연구를 단순화하기 거부했다는 의미이다."
+     ]
+    },
+    {
+     "en": "into a brief explanation",
+     "correct": 1,
+     "options": [
+      "'into a brief explanation'은 'explanation'을 수식하는 형용사구로 '간단하게 설명된'이라는 의미를 가진다.",
+      "'into a brief explanation'은 '간단한 설명으로(의 형태로)'라는 의미로 simplify의 변환 방향을 나타내는 전치사구이다.",
+      "'into a brief explanation'은 '간단한 설명 안으로'라는 장소의 의미로 과학 연구가 설명 속에 포함됨을 나타내는 부사구이다."
+     ]
+    },
+    {
+     "en": "for the public.",
+     "correct": 0,
+     "options": [
+      "'for the public'은 '대중을 위해'라는 의미의 부사구로 설명의 대상이 일반 대중임을 나타낸다.",
+      "'for the public'은 '대중에 의해'라는 행위자를 나타내는 전치사구로 대중이 설명을 요구했음을 의미한다.",
+      "'for the public'은 'explanation'을 수식하는 형용사구로 '공개적인 설명'이라는 의미를 가진다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:34:47.940202+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "358114ee-b6c0-420b-a174-716ee6fd0b97",
+  "passage_id": "79d17625-9be4-470a-8e48-f60121bf1c9a",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "His dedication to truthfulness was so profound that he earned the nickname \"Honest Abe\".",
+  "translation_ko": "정직함에 대한 그의 헌신은 너무나 깊어서 그는 '정직한 에이브'라는 별명을 얻었습니다.",
+  "tags": [
+   "so~that 구문",
+   "주제 뒷받침",
+   "인과관계"
+  ],
+  "reason": "so~that 결과 구문은 고등 내신 서술형에서 어순 배열과 완성형 모두로 자주 출제되며, 문장 길이도 적절하고 아직 고빈도 플래그가 없어 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "His dedication to truthfulness",
+    "was so profound",
+    "that he earned",
+    "the nickname",
+    "\"Honest Abe\""
+   ],
+   "parts": [
+    {
+     "en": "His dedication to truthfulness",
+     "correct": 2,
+     "options": [
+      "'그의 정직함을 위한 헌신'이라는 의미로 dedication이 truthfulness를 수식하는 형용사 역할을 한다.",
+      "'정직함에 헌신적인 그'라는 의미로 His가 truthfulness를 수식하는 소유격 역할을 한다.",
+      "'정직함에 대한 그의 헌신'이라는 의미로 문장의 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "was so profound",
+     "correct": 1,
+     "options": [
+      "'그토록 유명했다'는 의미로 profound를 '잘 알려진'으로 해석하여 명성을 나타내는 술어 역할을 한다.",
+      "'너무나 깊었다'는 의미로 so~that 구문에서 원인·정도를 나타내는 술어 역할을 한다.",
+      "'매우 심오하게'라는 의미로 profound가 부사로 쓰여 뒤에 오는 that절을 수식하는 역할을 한다."
+     ]
+    },
+    {
+     "en": "that he earned",
+     "correct": 2,
+     "options": [
+      "앞 명사 profound를 수식하는 관계대명사 that으로, '그가 얻었던 깊은 헌신'이라는 의미를 나타낸다.",
+      "'~하기 위해 그가 얻은'이라는 의미로 목적을 나타내는 that절을 이끄는 접속사 역할을 한다.",
+      "so~that 구문에서 결과절을 이끄는 접속사 that으로, '그 결과 그는 얻었다'는 의미를 나타낸다."
+     ]
+    },
+    {
+     "en": "the nickname \"Honest Abe\"",
+     "correct": 0,
+     "options": [
+      "동사 earned의 직접목적어로, '정직한 에이브'라는 별명을 가리킨다.",
+      "동사 earned의 간접목적어로, 별명을 받은 대상을 가리키는 역할을 한다.",
+      "earned의 주격보어로, 링컨이 별명 자체가 되었음을 설명하는 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:35:20.460466+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "70f71dab-d9c4-4603-962d-4f8758404daf",
+  "passage_id": "79d17625-9be4-470a-8e48-f60121bf1c9a",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Abraham Lincoln exemplified integrity by remaining steadfast in his fight against slavery, earning him the nickname 'Honest Abe'.",
+  "translation_ko": "에이브러햄 링컨은 노예제에 맞선 싸움에서 확고함을 유지함으로써 진실성을 보여주었고, 그 결과 '정직한 에이브'라는 별명을 얻었습니다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "by+-ing"
+  ],
+  "reason": "지문 전체의 핵심 인물과 주제(링컨의 integrity)를 by -ing 분사구문과 결과의 분사구문으로 압축하여, 조건부 완성형 서술형에 적합한 구조와 어휘를 담고 있다.",
+  "payload": {
+   "bank": [
+    "Abraham Lincoln exemplified integrity",
+    "by remaining steadfast",
+    "in his fight against slavery,",
+    "earning him",
+    "the nickname",
+    "'Honest Abe'"
+   ],
+   "parts": [
+    {
+     "en": "Abraham Lincoln exemplified integrity",
+     "correct": 1,
+     "options": [
+      "'에이브러햄 링컨은 진실성을 처음 만들었다'는 의미로 exemplified를 '창시했다'로 해석하여 주절 역할을 한다.",
+      "'에이브러햄 링컨은 진실성을 전형적으로 보여주었다'는 의미로 문장의 주절 역할을 한다.",
+      "'진실성이 에이브러햄 링컨을 보여주었다'는 의미로 integrity가 주어 역할을 한다고 잘못 파악한 것이다."
+     ]
+    },
+    {
+     "en": "by remaining steadfast in his fight against slavery",
+     "correct": 2,
+     "options": [
+      "'노예제에 맞선 싸움에서 확고하게 남겨진'이라는 의미로 remaining을 수동의 과거분사로 해석한 수식어 역할을 한다.",
+      "'그의 확고한 노예제 반대 싸움 곁에서'라는 의미로 by를 위치를 나타내는 전치사로 잘못 해석한 것이다.",
+      "'노예제에 맞선 싸움에서 확고함을 유지함으로써'라는 의미로 수단·방법을 나타내는 by+-ing 전치사구 역할을 한다."
+     ]
+    },
+    {
+     "en": "earning him the nickname",
+     "correct": 0,
+     "options": [
+      "'그에게 별명을 얻게 해 주면서'라는 의미로 결과를 나타내는 분사구문이며, earning은 5형식 구조(earn+목적어+목적보어)로 쓰였다.",
+      "'그 별명을 얻기 위해'라는 의미로 목적을 나타내는 to부정사구를 대신하는 분사구문 역할을 한다.",
+      "'그가 별명을 받았기 때문에'라는 의미로 이유를 나타내는 분사구문이며, him이 의미상 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "'Honest Abe'",
+     "correct": 2,
+     "options": [
+      "문장 전체의 주격보어로, 링컨의 정체성을 설명하는 역할을 한다.",
+      "earning의 간접목적어로, 별명을 전달받는 대상을 가리킨다.",
+      "earning의 5형식 구조에서 목적보어(별명)에 해당하며, '정직한 에이브'를 가리킨다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:35:20.460466+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "53b2a427-4dbe-4f5e-8a00-73dad3a10b42",
+  "passage_id": "dbe11964-4805-4d61-b7ce-ab977cde598b",
+  "kind": "summary",
+  "order_index": 0,
+  "sentence_en": "Private donor support, unlike NSF grants, allowed the author to fund a postdoc working on quantum theory foundations.",
+  "translation_ko": "NSF 보조금과 달리 개인 기부자의 지원 덕분에 저자는 양자 이론의 기초를 연구하는 박사후연구원에게 자금을 지원할 수 있었습니다.",
+  "tags": [
+   "요약문",
+   "비교대조",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 논지인 '개인 기부자 지원 덕분에 NSF로는 불가능했던 포스트닥 지원이 가능했다'를 한 문장으로 압축한 요약형 서술형 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Private donor support,",
+    "unlike NSF grants,",
+    "allowed the author",
+    "to fund a postdoc",
+    "working on quantum theory foundations."
+   ],
+   "parts": [
+    {
+     "en": "Private donor support, unlike NSF grants,",
+     "correct": 2,
+     "options": [
+      "'Private donor support'는 문장의 목적어이며, 'unlike NSF grants'는 동사 'allowed'를 수식하는 부사구이다.",
+      "'unlike NSF grants'는 관계절로 NSF 보조금이 개인 기부와 유사하지 않음을 설명하며, 주어를 수식하는 형용사절이다.",
+      "'unlike NSF grants'는 전치사구로 NSF 보조금과의 대조를 나타내며, '개인 기부자의 지원이 NSF 보조금과 달리'라는 의미의 부사적 수식어 역할을 한다."
+     ]
+    },
+    {
+     "en": "allowed the author",
+     "correct": 0,
+     "options": [
+      "'allowed'는 5형식 동사로 목적어 'the author'가 다음에 오는 to부정사의 의미상 주어임을 나타낸다.",
+      "'allowed'는 지각동사로 'the author'가 뒤에 오는 현재분사의 행위를 인식함을 나타내는 5형식 구조이다.",
+      "'allowed the author'에서 'the author'는 간접목적어이며, 뒤에 직접목적어가 별도로 이어지는 4형식 구조이다."
+     ]
+    },
+    {
+     "en": "to fund a postdoc",
+     "correct": 2,
+     "options": [
+      "'to fund a postdoc'에서 'a postdoc'은 to부정사의 의미상 주어로, 포스트닥 연구원이 자금을 조달하는 주체임을 나타낸다.",
+      "'to fund'는 목적을 나타내는 부사적 to부정사로, 저자가 포스트닥 자리를 구하기 위한 목적을 설명한다.",
+      "'to fund'는 'allowed'의 목적격 보어로 쓰인 to부정사이며, 저자가 포스트닥에게 자금을 지원하는 행위를 나타낸다."
+     ]
+    },
+    {
+     "en": "working on quantum theory foundations.",
+     "correct": 1,
+     "options": [
+      "'working on quantum theory foundations'는 동명사구로 문장의 진짜 주어 역할을 하며, 양자 이론 기초 연구가 허용된 행위임을 나타낸다.",
+      "'working on quantum theory foundations'는 현재분사구로 'a postdoc'을 수식하며, 그 포스트닥이 양자 이론의 기초를 연구하고 있음을 나타낸다.",
+      "'working on quantum theory foundations'는 분사구문으로 주절의 주어인 'the author'가 양자 이론 기초를 연구하는 상황을 묘사한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:36:23.033421+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "b1c768d8-3505-4585-8ab3-dcd1fa3591da",
+  "passage_id": "773d5412-a648-4a51-9542-94bc3da42124",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "The idea of an unchanging Universe was so deeply rooted that even Albert Einstein, usually willing to entertain new ideas, accepted it without question.",
+  "translation_ko": "변하지 않는 우주라는 생각은 너무나 깊게 뿌리박혀 있어서, 대개 새로운 아이디어들을 기꺼이 받아들이려 했던 앨버트 아인슈타인조차도 그것을 의문 없이 받아들였습니다.",
+  "tags": [
+   "so~that 구문",
+   "분사구문/삽입어구",
+   "주제문"
+  ],
+  "reason": "so~that 결과 구문과 'usually willing to entertain new ideas'라는 분사구 삽입이 동시에 등장해 어순 재배열 및 조건부 완성 문제로 출제하기에 최적인 구조이며, 지문의 핵심 주장을 담고 있어 서술형 단골 소재이다.",
+  "payload": {
+   "bank": [
+    "The idea of an unchanging Universe",
+    "was so deeply rooted",
+    "that even Albert Einstein,",
+    "usually willing to entertain new ideas,",
+    "accepted it",
+    "without question."
+   ],
+   "parts": [
+    {
+     "en": "The idea of an unchanging Universe was so deeply rooted",
+     "correct": 1,
+     "options": [
+      "'변하지 않는 우주라는 생각이 매우 깊이 뿌리박혀 있었다'는 의미로, so가 강조 부사로 쓰여 뒤에 that절 없이 문장이 완결된다.",
+      "'변하지 않는 우주라는 생각이 너무나 깊이 뿌리박혀 있었다'는 의미로, so~that 구문의 원인·정도 절에 해당한다.",
+      "'변하지 않는 우주라는 생각이 너무 깊이 뿌리내렸다'는 의미로, so that 이하가 목적(~하기 위해)을 나타내는 부사절을 이끈다."
+     ]
+    },
+    {
+     "en": "that even Albert Einstein, usually willing to entertain new ideas,",
+     "correct": 1,
+     "options": [
+      "'그래서 새로운 생각을 늘 기꺼이 제안하던 앨버트 아인슈타인조차도'라는 의미로, willing to entertain이 the idea를 수식하는 관계절 역할을 한다.",
+      "'그래서 평소에 새로운 생각을 기꺼이 받아들이던 앨버트 아인슈타인조차도'라는 의미로, so~that의 결과절을 이끌며 삽입된 분사구가 Einstein을 수식한다.",
+      "'비록 평소에 새로운 생각을 즐겨 받아들이는 아인슈타인이었지만'이라는 의미로, that이 양보의 접속사로 쓰여 대조를 나타낸다."
+     ]
+    },
+    {
+     "en": "accepted it without question.",
+     "correct": 0,
+     "options": [
+      "'그것(변하지 않는 우주라는 생각)을 의문 없이 받아들였다'는 의미로, so~that 결과절의 주절 동사부이며 it은 the idea of an unchanging Universe를 가리킨다.",
+      "'그것을 당연히 받아들였다'는 의미로, without question이 'of course'와 같은 강조 표현으로 쓰여 주어의 태도를 묘사한다.",
+      "'그것을 질문 없이 수용했다'는 의미로, it은 앞 문장의 equations(방정식)를 가리키며 without question은 방법의 부사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:37:00.477178+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "89d20755-2b5a-47b3-b5de-c10ef2320b83",
+  "passage_id": "773d5412-a648-4a51-9542-94bc3da42124",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "The long-held belief in a static Universe was so strong that even Einstein initially accepted it without doubt.",
+  "translation_ko": "정적인 우주에 대한 오랫동안 지속된 믿음은 너무나 강해서, 아인슈타인조차 처음에는 그것을 의심 없이 받아들였다.",
+  "tags": [
+   "요약문",
+   "so~that 구문",
+   "주제 통합"
+  ],
+  "reason": "지문 전체의 핵심인 '변하지 않는 우주에 대한 믿음이 아인슈타인의 판단에도 영향을 미쳤다'는 내용을 so~that 구조로 압축하여, 조건(주어진 단어·어형 변화 허용) 완성형 요약 서술형 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "The long-held belief",
+    "in a static Universe",
+    "was so strong",
+    "that even Einstein",
+    "initially accepted it",
+    "without doubt."
+   ],
+   "parts": [
+    {
+     "en": "The long-held belief in a static Universe",
+     "correct": 2,
+     "options": [
+      "'정적인 우주를 오랫동안 고집해 온 신념'이라는 의미로, long-held가 Universe를 수식하며 belief가 그 결과를 나타내는 명사로 쓰였다.",
+      "'오랫동안 고정된 우주 안에 존재하는 믿음'이라는 의미로, in a static Universe가 장소를 나타내는 전치사구로 쓰여 belief의 위치를 묘사한다.",
+      "'정적인 우주에 대해 오랫동안 유지되어 온 믿음'이라는 의미로, long-held가 belief를 수식하는 복합 형용사이고 in a static Universe가 belief의 내용을 한정하는 전치사구이다."
+     ]
+    },
+    {
+     "en": "was so strong",
+     "correct": 0,
+     "options": [
+      "'너무나 강했다'는 의미로, so~that 결과 구문에서 정도를 나타내는 보어 역할을 하며 뒤의 that절과 짝을 이룬다.",
+      "'그렇게 강했다'는 의미로, so가 앞 문장의 내용을 받는 대용어로 쓰여 비교의 기준을 나타낸다.",
+      "'매우 강했다'는 의미로, so가 단순 강조 부사로 쓰여 that절 없이 문장을 완결시킨다."
+     ]
+    },
+    {
+     "en": "that even Einstein",
+     "correct": 2,
+     "options": [
+      "'아인슈타인이 그렇게 생각했기 때문에'라는 의미로, that이 이유를 나타내는 접속사로 쓰여 원인절을 이끈다.",
+      "'비록 아인슈타인이라 할지라도'라는 의미로, that이 양보의 접속사로 쓰여 대조적 상황을 나타낸다.",
+      "'그래서 아인슈타인조차도'라는 의미로, so~that의 결과절을 도입하며 even이 아인슈타인을 강조하여 예외적 상황을 부각한다."
+     ]
+    },
+    {
+     "en": "initially accepted it without doubt.",
+     "correct": 1,
+     "options": [
+      "'처음에 그것을 의심하며 받아들였다'는 의미로, without doubt가 아인슈타인의 내적 갈등을 나타내는 부사구로 쓰였다.",
+      "'처음에는 그것을 의심 없이 받아들였다'는 의미로, initially가 시간 부사로 쓰여 나중에 생각이 바뀔 수 있음을 암시하며 it은 the belief를 가리킨다.",
+      "'결국 그것을 의심하지 않고 받아들였다'는 의미로, initially가 '결국'에 해당하는 부사로 쓰이고 it은 the Universe를 가리킨다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:37:00.477178+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "66b6047f-5449-4dfc-9e28-ae095b9a90a5",
+  "passage_id": "481a3c14-4369-48c5-8f15-5dca9293c2f4",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Studies of evolution now recognize that adaptation is almost always too slow a process to cope with any but the most gradual environmental changes.",
+  "translation_ko": "진화에 대한 연구들은 이제 적응이 가장 점진적인 환경 변화를 제외하고는 그 어떤 것에도 대처하기에는 거의 항상 너무 느린 과정이라는 것을 인식합니다.",
+  "tags": [
+   "too ~ to 구문",
+   "명사절(that절)",
+   "주제문"
+  ],
+  "reason": "'too ~ a process to cope with'라는 고급 어순 구조와 'any but the most gradual'이라는 까다로운 표현이 결합되어, 어순 배열형 및 빈칸 완성형 서술형으로 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "Studies of evolution",
+    "now recognize",
+    "that adaptation",
+    "is almost always",
+    "too slow a process",
+    "to cope with any",
+    "but the most gradual",
+    "environmental changes."
+   ],
+   "parts": [
+    {
+     "en": "Studies of evolution now recognize",
+     "correct": 0,
+     "options": [
+      "'진화 연구들이 이제 인식한다'는 의미로, 주어(Studies of evolution)와 동사(recognize)로 이루어진 주절의 핵심 구조이다.",
+      "'진화 연구들이 현재 인정받는다'는 의미로, recognize가 수동태로 사용된 구조이다.",
+      "'진화 연구들이 이제 인식한다'는 의미이며, recognize는 여기서 '알아보다(식별하다)'는 뜻으로 쓰인 자동사이다."
+     ]
+    },
+    {
+     "en": "that adaptation is almost always",
+     "correct": 0,
+     "options": [
+      "recognize의 목적어 역할을 하는 명사절을 이끄는 접속사 that으로 시작하며, '적응이 거의 항상 ~이다'라는 절의 주어와 서술어 일부를 형성한다.",
+      "관계대명사 that이 선행사 없이 쓰인 구조로, adaptation을 수식하는 형용사절을 이끈다.",
+      "that은 앞의 evolution을 선행사로 받는 관계대명사로, 뒤에서 evolution을 보충 설명하는 역할을 한다."
+     ]
+    },
+    {
+     "en": "too slow a process",
+     "correct": 0,
+     "options": [
+      "'너무 느린 과정'이라는 의미로, 'too + 형용사 + a + 명사' 어순의 구조이며 뒤의 to부정사와 함께 '~하기에 너무 느린'이라는 의미를 완성한다.",
+      "'매우 느린 과정'이라는 의미로, too가 강조 부사로 쓰여 slow를 수식하지만 부정적 의미는 없는 구조이다.",
+      "'너무 느린 과정'이라는 의미이며, 'a too slow process'와 동일한 구조로 형용사가 명사 앞에 위치한 일반적인 형용사적 수식이다."
+     ]
+    },
+    {
+     "en": "to cope with any",
+     "correct": 1,
+     "options": [
+      "to cope with는 목적을 나타내는 to부정사로, '어떤 것이든 대처하기 위해서'라는 뜻으로 Studies of evolution을 수식한다.",
+      "'~에 대처하기에'라는 의미의 to부정사구로, 앞의 too slow와 함께 'too ~ to' 구문을 이루며 결과·정도를 나타낸다.",
+      "to cope with any는 조건을 나타내는 부사적 to부정사로, '만약 어떤 것에든 대처한다면'이라는 가정의 의미를 가진다."
+     ]
+    },
+    {
+     "en": "but the most gradual environmental changes.",
+     "correct": 2,
+     "options": [
+      "'하지만 가장 점진적인 환경 변화들'이라는 의미로, but은 앞 절과 뒤 절을 연결하는 등위접속사로 쓰였다.",
+      "'가장 점진적인 환경 변화들뿐만 아니라'는 의미로, but이 'not only A but B' 구조의 일부로 사용되었다.",
+      "'가장 점진적인 환경 변화를 제외하고는'이라는 의미로, 'any but ~'에서 but은 except의 의미를 가진 전치사이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:37:36.558556+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "07ebd357-7f97-4d26-8d55-b5fa619515f5",
+  "passage_id": "481a3c14-4369-48c5-8f15-5dca9293c2f4",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Because adaptation is too slow for sudden change, species unable to migrate or adjust to new conditions face extinction.",
+  "translation_ko": "적응은 갑작스러운 변화에 대응하기에 너무 느리기 때문에, 이주하거나 새로운 조건에 적응하지 못하는 종은 멸종에 직면한다.",
+  "tags": [
+   "요약문",
+   "because절",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 논지—적응의 한계와 이주 불가 시 멸종 위기—를 한 문장으로 압축한 요약문으로, 조건부 단어 제시 및 글자 수 제한 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Because adaptation",
+    "is too slow",
+    "for sudden change,",
+    "species unable to migrate",
+    "or adjust to new conditions",
+    "face extinction."
+   ],
+   "parts": [
+    {
+     "en": "Because adaptation is too slow for sudden change,",
+     "correct": 1,
+     "options": [
+      "'적응이 갑작스러운 변화에 너무 느리다는 것 때문에'라는 의미로, because절이 명사절로 쓰여 주어 역할을 한다.",
+      "'적응은 갑작스러운 변화에 대응하기에 너무 느리기 때문에'라는 의미로, because가 이끄는 이유의 부사절이다.",
+      "'적응이 갑작스러운 변화보다 너무 느릴 때'라는 의미로, because가 시간을 나타내는 접속사로 쓰인 부사절이다."
+     ]
+    },
+    {
+     "en": "species unable to migrate or adjust to new conditions",
+     "correct": 2,
+     "options": [
+      "'종들이 새로운 조건으로 이주하거나 적응할 수 없다'는 의미로, unable이 서술어 역할을 하는 주격 보어이다.",
+      "'새로운 조건에 이주하거나 적응하지 못하는 종'이라는 의미이며, unable to가 new conditions를 수식하는 부사구로 쓰였다.",
+      "'새로운 조건에 이주하거나 적응하지 못하는 종'이라는 의미로, unable to migrate or adjust가 species를 후위 수식하는 형용사구이다."
+     ]
+    },
+    {
+     "en": "face extinction.",
+     "correct": 0,
+     "options": [
+      "'멸종에 직면한다'는 의미로, 주어인 species에 대한 서술어 동사구이다.",
+      "'멸종을 직면시킨다'는 의미로, face는 목적어를 취하는 사역동사로 쓰였다.",
+      "'멸종에 직면해 왔다'는 의미로, face는 현재완료 시제로 쓰여 과거부터 현재까지의 상태를 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:37:36.558556+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "b6742c1c-d9cc-4e5d-84a2-8bb7bee2fbee",
+  "passage_id": "a2d66ac5-bfd2-4eb8-964f-d38394c73816",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "By the time he graduated from high school, Marshall had taken six years of French, memorizing vocabulary and usually acing the exams.",
+  "translation_ko": "그가 고등학교를 졸업했을 때쯤에, 마샬은 어휘를 암기하고 대개 시험에서 최고 점수를 받으면서 6년간의 프랑스어를 이수한 상태였다.",
+  "tags": [
+   "분사구문",
+   "by the time 시간부사절",
+   "과거완료"
+  ],
+  "reason": "'By the time' 시간 부사절과 과거완료(had taken), 그리고 동시동작을 나타내는 분사구문(memorizing ~ acing)이 함께 쓰인 복합 구조로, 어순 배열 및 형태 완성 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "By the time he graduated",
+    "from high school,",
+    "Marshall had taken",
+    "six years of French,",
+    "memorizing vocabulary",
+    "and usually acing the exams."
+   ],
+   "parts": [
+    {
+     "en": "By the time he graduated from high school,",
+     "correct": 0,
+     "options": [
+      "'그가 고등학교를 졸업했을 때쯤에'라는 의미의 시간 부사절로, 주절의 사건이 이 시점까지 완료되었음을 나타낸다.",
+      "'그가 고등학교를 졸업한 이후로'라는 의미의 부사절로, 주절 동작이 졸업 이후에 시작되었음을 나타낸다.",
+      "'그가 고등학교를 졸업하기 위해서'라는 목적의 부사절로, 주절의 행동의 목적을 설명한다."
+     ]
+    },
+    {
+     "en": "Marshall had taken six years of French,",
+     "correct": 2,
+     "options": [
+      "단순 과거 시제로 마샬이 6년 동안 프랑스어 수업을 들었다는 사실을 서술하는 주절이다.",
+      "현재완료 시제로 마샬이 지금까지 6년간 프랑스어를 공부해 왔음을 나타내는 주절이다.",
+      "과거완료 시제(had taken)를 사용하여 졸업 시점까지 마샬이 6년간 프랑스어를 이수해 온 상태를 나타내는 주절이다."
+     ]
+    },
+    {
+     "en": "memorizing vocabulary",
+     "correct": 1,
+     "options": [
+      "어휘 암기가 완료된 후 다음 행동으로 이어지는 연속 동작을 나타내는 분사구문이다.",
+      "주절의 주어 Marshall이 프랑스어를 이수하는 동안 어휘를 암기했다는 동시 동작을 나타내는 분사구문이다.",
+      "마샬이 어휘를 암기해야 했던 이유를 설명하는 원인·이유의 분사구문이다."
+     ]
+    },
+    {
+     "en": "and usually acing the exams.",
+     "correct": 2,
+     "options": [
+      "주절 동사 had taken과 and로 연결되어 시험에서 최고 점수를 받은 별개의 사실을 추가하는 동사구이다.",
+      "'usually acing the exams'가 'memorizing vocabulary'의 결과를 나타내는 분사구문으로, 암기의 결과로 시험을 잘 봤음을 의미한다.",
+      "앞의 분사구문 'memorizing vocabulary'와 and로 병렬 연결되어, 시험에서 대개 최고 점수를 받았다는 동시 동작을 추가로 나타내는 분사구문이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:38:09.007296+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "77b4ed14-8d4b-4f29-8c41-4cb134ed9461",
+  "passage_id": "a2d66ac5-bfd2-4eb8-964f-d38394c73816",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Unlike Marshall who only memorized French, Albert gained fluency by actually using the language in authentic situations.",
+  "translation_ko": "단지 프랑스어를 암기하기만 한 마샬과 달리, 알버트는 실제 상황에서 그 언어를 직접 사용함으로써 유창함을 얻었다.",
+  "tags": [
+   "요약문",
+   "비교·대조",
+   "주제문"
+  ],
+  "reason": "암기 중심 학습(Marshall)과 실제 사용 중심 학습(Albert)의 대조를 통해 지문 전체의 핵심 주장을 담고 있어, 조건부 영작 요약 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Unlike Marshall",
+    "who only memorized French,",
+    "Albert gained fluency",
+    "by actually using the language",
+    "in authentic situations."
+   ],
+   "parts": [
+    {
+     "en": "Unlike Marshall who only memorized French,",
+     "correct": 2,
+     "options": [
+      "접속사 unlike가 이끄는 절로, 마샬이 프랑스어를 암기하지 않았다는 사실을 부정하는 부사절이다.",
+      "'who only memorized French'는 Marshall의 행동을 제한적으로 설명하는 삽입절로, 문장의 주어 역할을 한다.",
+      "관계대명사 who가 Marshall을 수식하며, 프랑스어를 암기만 했던 마샬과 대조적임을 나타내는 전치사구이다."
+     ]
+    },
+    {
+     "en": "Albert gained fluency",
+     "correct": 1,
+     "options": [
+      "Albert가 유창함을 얻으려고 노력했다는 과정을 강조하는 주절로, 결과는 불확실하다.",
+      "문장의 주어 Albert가 유창함을 획득했다는 결과를 서술하는 주절의 핵심 부분이다.",
+      "Albert와 Marshall이 함께 유창함을 얻었음을 나타내는 주절의 핵심 부분이다."
+     ]
+    },
+    {
+     "en": "by actually using the language",
+     "correct": 2,
+     "options": [
+      "유창함을 얻기 위한 목적을 나타내는 전치사구로, 언어 사용이 의도적인 목표임을 나타낸다.",
+      "유창함을 얻게 된 원인을 나타내는 부사구로, 언어를 사용한 것이 우연한 계기였음을 의미한다.",
+      "유창함을 얻은 수단·방법을 나타내는 전치사구로, 언어를 실제로 사용하는 행위가 핵심임을 강조한다."
+     ]
+    },
+    {
+     "en": "in authentic situations.",
+     "correct": 0,
+     "options": [
+      "언어 사용이 일어난 장소·맥락을 나타내는 전치사구로, 실제적·진짜 상황에서의 학습임을 강조한다.",
+      "authentic situations가 언어 사용의 대상을 가리키는 전치사구로, 실제 상황 자체를 배웠음을 의미한다.",
+      "언어 사용의 결과로 진짜 상황이 만들어졌음을 나타내는 결과의 전치사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:38:09.007296+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "de8ba211-9cec-4d95-8ac5-e3e9e8828c36",
+  "passage_id": "bd1047de-6745-42c0-9fcb-12a6f68c961f",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "A larger sample is less prone to be skewed toward one particular town, gender, or any other factor that might distort the results.",
+  "translation_ko": "더 큰 표본은 하나의 특정한 마을, 성별, 혹은 결과를 왜곡할지도 모르는 어떤 다른 요인 쪽으로 덜 비뚤어지기 쉽다.",
+  "tags": [
+   "관계대명사",
+   "비교구문",
+   "주제문"
+  ],
+  "reason": "'be less prone to + 동사원형'이라는 비교 구문과 'that might distort the results'라는 관계절이 결합된 구조로, 어순 배열 및 문법 구조 파악 문제로 출제하기에 적합하고 지문의 핵심 주장을 담고 있다.",
+  "payload": {
+   "bank": [
+    "A larger sample",
+    "is less prone",
+    "to be skewed",
+    "toward one particular town, gender,",
+    "or any other factor",
+    "that might distort the results"
+   ],
+   "parts": [
+    {
+     "en": "A larger sample is less prone to be skewed",
+     "correct": 0,
+     "options": [
+      "더 큰 표본은 덜 비뚤어지기 쉽다는 의미로, 'be prone to + 동사원형'(~하기 쉽다) 구조에 'less'가 붙어 비교 의미를 나타내는 주절이다.",
+      "더 큰 표본은 덜 비뚤어지기 쉽다는 의미로, 'less prone'이 형용사로서 'sample'을 직접 수식하는 명사구 역할을 한다.",
+      "더 큰 표본은 덜 비뚤어지기 쉽다는 의미로, 'be prone to + 명사'(~에 취약하다) 구조에 'less'가 붙어 가능성을 낮추는 주절이다."
+     ]
+    },
+    {
+     "en": "toward one particular town, gender,",
+     "correct": 2,
+     "options": [
+      "'less prone'을 수식하는 부사구로, 더 큰 표본이 덜 취약한 대상(특정 마을, 성별)을 나타낸다.",
+      "'A larger sample'을 수식하는 형용사구로, 표본의 출처(특정 마을, 성별)를 한정하는 역할을 한다.",
+      "'skewed'의 방향을 나타내는 전치사구로, 편향이 향하는 대상(특정 마을, 성별)을 열거하는 역할을 한다."
+     ]
+    },
+    {
+     "en": "or any other factor",
+     "correct": 1,
+     "options": [
+      "'skewed'를 수식하는 부사구로, 왜곡의 정도가 다른 요인에 의해 달라질 수 있음을 나타낸다.",
+      "앞서 열거된 'town, gender'와 등위접속사 'or'로 연결되어, 편향을 일으킬 수 있는 추가적인 요인을 포괄적으로 가리키는 명사구이다.",
+      "앞 절 전체와 'or'로 연결되어, 더 큰 표본이 갖는 또 다른 장점을 추가로 설명하는 접속사구이다."
+     ]
+    },
+    {
+     "en": "that might distort the results",
+     "correct": 1,
+     "options": [
+      "선행사 'gender'를 수식하는 주격 관계대명사절로, 성별이 결과를 왜곡할 수 있음을 설명한다.",
+      "선행사 'any other factor'를 수식하는 주격 관계대명사절로, 결과를 왜곡할 가능성이 있는 요인임을 설명한다.",
+      "앞 문장 전체를 선행사로 받는 계속적 용법의 관계대명사절로, 더 큰 표본이 결과를 왜곡할 수도 있다는 추가 정보를 제공한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:38:41.526268+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "c9b8e22e-7c0d-41ea-8354-5bf20b69a837",
+  "passage_id": "bd1047de-6745-42c0-9fcb-12a6f68c961f",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Larger samples reduce the risk of random chance skewing results, providing more accurate estimates of population responses.",
+  "translation_ko": "더 큰 표본은 무작위적 우연이 결과를 왜곡할 위험을 줄여 주어, 인구 집단 반응에 대한 더 정확한 추정치를 제공한다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장(표본 크기와 결과 정확도의 관계)을 분사구문을 활용해 압축한 문장으로, 조건부 완성 서술형에서 주어진 단어(larger, skewing, accurate)를 활용하는 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Larger samples",
+    "reduce the risk",
+    "of random chance",
+    "skewing results,",
+    "providing more accurate estimates",
+    "of population responses"
+   ],
+   "parts": [
+    {
+     "en": "Larger samples reduce the risk",
+     "correct": 1,
+     "options": [
+      "더 큰 표본이 위험을 줄인다는 의미로, 'reduce'가 형용사로 쓰여 'samples'의 상태를 설명하는 역할을 한다.",
+      "더 큰 표본이 위험을 줄인다는 의미로, 지문의 핵심 주장을 담은 주절의 주어와 동사 역할을 한다.",
+      "더 큰 표본이 위험을 줄인다는 의미로, 'the risk'가 앞 절 전체를 가리키는 대명사 역할을 한다."
+     ]
+    },
+    {
+     "en": "of random chance skewing results,",
+     "correct": 2,
+     "options": [
+      "'reduce'를 수식하는 부사구로, 무작위적 우연이 결과를 왜곡하는 방식을 설명한다.",
+      "'Larger samples'를 수식하는 형용사구로, 표본의 출처가 무작위적 우연임을 나타낸다.",
+      "'the risk'의 내용을 구체화하는 전치사구로, 'random chance'가 의미상 주어이고 'skewing'이 동명사인 구조이다."
+     ]
+    },
+    {
+     "en": "providing more accurate estimates",
+     "correct": 1,
+     "options": [
+      "'results'를 수식하는 현재분사구로, 결과가 더 정확한 추정치를 만들어 낸다는 의미이다.",
+      "앞 주절의 결과를 나타내는 분사구문으로, 더 정확한 추정치를 제공한다는 의미이다.",
+      "'Larger samples'와 등위 관계인 분사구문으로, 더 큰 표본이 동시에 수행하는 별개의 행동을 나타낸다."
+     ]
+    },
+    {
+     "en": "of population responses",
+     "correct": 2,
+     "options": [
+      "'providing'을 수식하는 부사구로, 추정치를 제공하는 대상이 인구 집단 반응임을 나타낸다.",
+      "'accurate'를 수식하는 부사구로, 정확도가 인구 집단 반응에 의해 결정됨을 나타낸다.",
+      "'estimates'의 내용을 나타내는 전치사구로, 추정의 대상이 인구 집단의 반응임을 명시한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:38:41.526268+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "e1a57354-950d-4d47-a480-df55111aaf1f",
+  "passage_id": "ee75cc3f-3e87-4c5c-b86c-960743c47983",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "As one leadership development expert notes, \"The ultimate test of a leader is not whether he or she makes smart decisions ... but whether he or she teaches others to be leaders and builds an organization that can sustain its success even when he or she is not around.\"",
+  "translation_ko": "한 리더십 개발 전문가가 주목하듯이, '리더의 궁극적인 시험은 그 또는 그녀가 똑똑한 결정들을 내리는지 여부가 아니라... 그 또는 그녀가 다른 사람들에게 리더가 되도록 가르치고, 그 또는 그녀가 주변에 없을 때조차도 그것의 성공을 지속할 수 있는 조직을 구축하는지 여부이다.'",
+  "tags": [
+   "not A but B 구조",
+   "관계대명사",
+   "to부정사(목적격보어)"
+  ],
+  "reason": "'not whether ~ but whether ~' 대조 구조, 'teach+목적어+to부정사' 5형식, 'that can sustain ~' 관계대명사절이 복합적으로 얽혀 있어 어순 배열과 조건 완성 모두에 최적인 고빈출 문장이다.",
+  "payload": {
+   "bank": [
+    "As one leadership development expert notes,",
+    "\"The ultimate test of a leader",
+    "is not whether he or she makes smart decisions",
+    "... but whether he or she teaches others",
+    "to be leaders and builds an organization",
+    "that can sustain its success",
+    "even when he or she is not around.\""
+   ],
+   "parts": [
+    {
+     "en": "As one leadership development expert notes,",
+     "correct": 1,
+     "options": [
+      "'한 리더십 개발 전문가로서'라는 뜻으로, as가 자격·신분을 나타내는 전치사로 쓰여 주어를 수식하는 전치사구를 이끈다.",
+      "'한 리더십 개발 전문가가 주목하듯이'라는 뜻으로, as가 양태·비례의 접속사로 쓰여 뒤에 오는 인용문 전체를 수식하는 부사절을 이끈다.",
+      "'한 리더십 개발 전문가가 주목했을 때'라는 뜻으로, as가 시간의 접속사로 쓰여 특정 시점을 가리키는 부사절을 이끈다."
+     ]
+    },
+    {
+     "en": "\"The ultimate test of a leader is not whether he or she makes smart decisions",
+     "correct": 1,
+     "options": [
+      "'리더의 궁극적인 시험은 그 또는 그녀가 똑똑한 결정을 내리지 않는다는 것'이라는 뜻으로, not이 makes를 직접 부정하여 의사결정 자체를 하지 않음을 서술하는 구조이다.",
+      "'리더의 궁극적인 시험은 그 또는 그녀가 똑똑한 결정들을 내리는지 여부가 아니라'라는 뜻으로, 'is not whether ~'가 'but whether ~'와 짝을 이루는 'not A but B' 구조의 앞부분이다.",
+      "'리더에 대한 궁극적인 시험은 그 또는 그녀가 현명한지 여부가 아니라'라는 뜻으로, smart가 decisions가 아닌 he or she를 수식하는 보어 역할을 한다."
+     ]
+    },
+    {
+     "en": "... but whether he or she teaches others to be leaders",
+     "correct": 2,
+     "options": [
+      "'그 또는 그녀가 다른 사람들이 리더임을 가르치는지 여부'라는 뜻으로, to be leaders가 목적격보어가 아닌 teaches의 직접목적어 역할을 하는 명사적 to부정사이다.",
+      "'그 또는 그녀가 다른 사람들로부터 리더가 되는 법을 배우는지 여부'라는 뜻으로, teaches가 수동의 의미로 해석되어 others가 가르침을 주는 주체가 된다.",
+      "'그 또는 그녀가 다른 사람들에게 리더가 되도록 가르치는지 여부'라는 뜻으로, 'teach+목적어(others)+to부정사(to be leaders)'의 5형식 구조가 but whether절의 첫 번째 술어를 형성한다."
+     ]
+    },
+    {
+     "en": "and builds an organization that can sustain its success",
+     "correct": 0,
+     "options": [
+      "'그리고 그것의 성공을 지속할 수 있는 조직을 구축하는지'라는 뜻으로, that은 an organization을 선행사로 하는 주격 관계대명사이며 builds는 teaches와 병렬로 연결된다.",
+      "'그리고 그 성공을 지속시키는 조직을 구축할 수 있는지'라는 뜻으로, that절이 builds를 수식하는 부사절로 기능하며 조직의 역할이 아닌 리더의 능력을 한정한다.",
+      "'그리고 자신의 성공을 유지하는 조직들을 세우는지'라는 뜻으로, its가 리더 개인을 가리키는 대명사이며 that은 success를 선행사로 하는 관계대명사이다."
+     ]
+    },
+    {
+     "en": "even when he or she is not around.\"",
+     "correct": 2,
+     "options": [
+      "'그 또는 그녀가 거의 주변에 없을 때'라는 뜻으로, even이 when을 수식하는 부사로 쓰여 빈도가 낮은 상황임을 나타낸다.",
+      "'그 또는 그녀가 주변에 없다면'이라는 뜻으로, even when이 가정법 조건절을 이끌어 현실과 반대되는 상황을 가정하는 역할을 한다.",
+      "'그 또는 그녀가 주변에 없을 때조차도'라는 뜻으로, even when이 양보·강조의 부사절을 이끌며 리더 부재 상황에서도 조직이 성공을 유지함을 강조한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:39:27.006194+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "79384a5a-6eca-4b93-98dd-e3aab67c54f4",
+  "passage_id": "ee75cc3f-3e87-4c5c-b86c-960743c47983",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "True leadership legacy depends not on personal power or credit, but on nurturing future leaders and enduring institutions.",
+  "translation_ko": "진정한 리더십의 유산은 개인적인 권력이나 공로에 달려 있는 것이 아니라, 미래의 리더들과 지속적인 기관들을 육성하는 데 달려 있다.",
+  "tags": [
+   "요약문",
+   "not A but B 구조",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장—권력 자체보다 타인 육성과 조직의 지속이 진정한 유산을 만든다—을 'not A but B' 구조로 압축하여, 조건(주어진 단어·어형 변화)을 붙이기에 적합한 요약 서술형 문장이다.",
+  "payload": {
+   "bank": [
+    "True leadership legacy",
+    "depends not on personal power or credit,",
+    "but on nurturing",
+    "future leaders",
+    "and enduring institutions."
+   ],
+   "parts": [
+    {
+     "en": "True leadership legacy depends not on personal power or credit,",
+     "correct": 1,
+     "options": [
+      "'진정한 리더십의 유산은 개인적인 권력이나 공로에 의존하지 않는다'라는 뜻으로, 문장이 여기서 완결되어 뒤의 but절이 독립된 새 문장을 시작하는 구조이다.",
+      "'진정한 리더십의 유산은 개인적인 권력이나 공로에 달려 있는 것이 아니라'라는 뜻으로, 'depend not on A but on B' 구조의 부정 부분으로서 뒤의 but on과 짝을 이룬다.",
+      "'진정한 리더십의 유산은 개인적인 권력도 공로도 없이 달성된다'라는 뜻으로, not이 depends를 부정하여 유산 형성 자체가 불가능함을 나타낸다."
+     ]
+    },
+    {
+     "en": "but on nurturing future leaders",
+     "correct": 0,
+     "options": [
+      "'그러나 미래의 리더들을 육성하는 것에 달려 있다'라는 뜻으로, 'not A but B' 구조에서 B에 해당하며 nurturing은 on의 목적어로 쓰인 동명사이다.",
+      "'그러나 미래의 리더들에게 의존하여 육성된다'라는 뜻으로, nurturing이 수동의 의미로 해석되어 리더십 유산이 미래 리더들에 의해 형성됨을 뜻한다.",
+      "'그러나 미래의 리더들을 육성하면서'라는 뜻으로, on nurturing이 의존의 전치사구가 아닌 동시동작을 나타내는 분사구문 역할을 한다."
+     ]
+    },
+    {
+     "en": "and enduring institutions.",
+     "correct": 0,
+     "options": [
+      "'그리고 지속적인 기관들(을 육성하는 것)에 달려 있다'라는 뜻으로, enduring이 institutions을 수식하는 형용사이며 and로 nurturing future leaders와 병렬 연결된다.",
+      "'그리고 기관들이 지속되는 것에 달려 있다'라는 뜻으로, enduring이 institutions의 술어 역할을 하는 현재분사로 쓰여 별도의 분사구문을 형성한다.",
+      "'그리고 오래 견디는 기관들에 의해서'라는 뜻으로, enduring이 능동의 의미를 가진 동명사로 쓰여 기관이 주체적으로 무언가를 견딤을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:39:27.006194+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "83fd3cc9-2a21-42a5-b908-1f7efc9fc417",
+  "passage_id": "3fc4fbe0-54f6-41f8-9258-d2b1ef51d15d",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "But appropriate epistemic humility and recognition of your history of sometimes misplaced confidence ought, probably, to inspire substantial uncertainty in moments of judicious assessment.",
+  "translation_ko": "하지만 적절한 인식론적 겸손과 때때로 잘못 놓인 자신감의 역사에 대한 인정은, 아마도, 신중한 평가의 순간들에 상당한 불확실성을 불어넣어야 한다.",
+  "tags": [
+   "주제문",
+   "to부정사(목적어)",
+   "복합주어"
+  ],
+  "reason": "복합 명사구 주어, ought to 구문, 추상 어휘가 조화된 고난도 문장으로 어순 배열 및 조건 완성 서술형에 최적이다.",
+  "payload": {
+   "bank": [
+    "But appropriate epistemic humility",
+    "and recognition of your history",
+    "of sometimes misplaced confidence",
+    "ought, probably,",
+    "to inspire substantial uncertainty",
+    "in moments of",
+    "judicious assessment."
+   ],
+   "parts": [
+    {
+     "en": "But appropriate epistemic humility and recognition of your history of sometimes misplaced confidence",
+     "correct": 2,
+     "options": [
+      "'적절한 인식론적 겸손'만이 주어이고, 'recognition of your history'는 주어를 수식하는 삽입 어구로 주어와 별개의 역할을 한다.",
+      "'sometimes misplaced confidence'가 주어이고, 앞의 명사구들은 모두 그것을 꾸미는 수식어 역할을 한다.",
+      "'적절한 인식론적 겸손'과 '때때로 잘못 놓인 자신감의 역사에 대한 인정'이 and로 연결된 복합 명사구로, 문장 전체의 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "ought, probably, to inspire",
+     "correct": 1,
+     "options": [
+      "ought probably는 하나의 관용 조동사구로 굳어진 표현이며, to inspire는 이를 보충하는 보어 역할을 한다.",
+      "'아마도 ~을 불러일으켜야 한다'는 의미로, ought to가 삽입어 probably에 의해 분리된 형태이며 주어 전체에 걸리는 술어동사 역할을 한다.",
+      "probably가 inspire를 직접 수식하여 '아마도 불러일으킨다'는 뜻이고, ought는 별도의 서법 조동사로 의무를 나타낸다."
+     ]
+    },
+    {
+     "en": "substantial uncertainty",
+     "correct": 2,
+     "options": [
+      "'대단히 불확실한'이라는 의미의 부사구로, 뒤에 오는 moments를 수식하는 형용사적 역할을 한다.",
+      "'실질적인 확신'을 의미하며, 주어의 행동이 가져올 긍정적 결과를 목적어로 표현한다.",
+      "'상당한 불확실성'이라는 의미로, inspire의 직접목적어 역할을 하며 주어가 유발해야 할 결과를 나타낸다."
+     ]
+    },
+    {
+     "en": "in moments of judicious assessment.",
+     "correct": 0,
+     "options": [
+      "'신중한 평가의 순간들에'라는 의미의 전치사구로, inspire가 일어나는 시간적·상황적 맥락을 나타내는 부사적 수식어 역할을 한다.",
+      "'판단력 있는 평가에 의해'라는 의미의 전치사구로, 행위의 수단이나 방법을 나타내는 부사적 역할을 한다.",
+      "'신중한 평가의 순간들에서'라는 의미로, uncertainty를 한정하는 형용사적 수식어 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:40:01.591652+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "7f2f3a8b-25bb-4d15-ac14-3daf6be54b70",
+  "passage_id": "3fc4fbe0-54f6-41f8-9258-d2b1ef51d15d",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Even experts should maintain epistemic humility and doubt their views when no consensus exists among leading experts.",
+  "translation_ko": "전문가들조차도 인식론적 겸손을 유지하고, 선도적인 전문가들 사이에 합의가 없을 때 자신의 견해를 의심해야 한다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "조동사"
+  ],
+  "reason": "지문 전체의 핵심 주장—전문가 불일치 시 겸손과 의심이 필요하다—을 간결하게 담아 조건부 요약 완성 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Even experts should",
+    "maintain epistemic humility",
+    "and doubt their views",
+    "when no consensus",
+    "exists among",
+    "leading experts."
+   ],
+   "parts": [
+    {
+     "en": "Even experts should maintain epistemic humility",
+     "correct": 0,
+     "options": [
+      "'전문가들조차도 인식론적 겸손을 유지해야 한다'는 의미로, 주어와 조동사 should가 이끄는 서술부로 문장의 핵심 주장을 담는다.",
+      "'전문가들도 적절한 겸손을 유지할 수 있다'는 의미로, should가 가능성을 나타내는 조동사로 쓰인 주절이다.",
+      "'심지어 전문가들이 겸손을 유지한다'는 사실을 나타내는 주절로, should는 추측을 나타낸다."
+     ]
+    },
+    {
+     "en": "and doubt their views",
+     "correct": 2,
+     "options": [
+      "'또는 자신의 시각에 의문을 품어야 한다'는 의미로, or와 같은 선택의 의미를 가지는 등위 접속사구이다.",
+      "'그리고 그들의 관점을 의심한다'는 의미로, and 이하는 experts를 주어로 하는 독립된 절이다.",
+      "'그리고 자신의 견해를 의심해야 한다'는 의미로, should에 걸리는 두 번째 동사원형으로 병렬 구조를 이룬다."
+     ]
+    },
+    {
+     "en": "when no consensus exists",
+     "correct": 0,
+     "options": [
+      "'합의가 존재하지 않을 때'라는 의미의 시간 부사절로, doubt가 필요한 조건을 제시한다.",
+      "'합의가 없는 경우에도'라는 양보의 의미를 갖는 부사절로, 주절의 내용을 보완한다.",
+      "'어떤 합의도 없기 때문에'라는 이유를 나타내는 부사절로, 주절의 행동 근거를 설명한다."
+     ]
+    },
+    {
+     "en": "among leading experts.",
+     "correct": 2,
+     "options": [
+      "'선도적인 전문가들에 의해'라는 의미로, exists의 행위 주체를 나타내는 부사구 역할을 한다.",
+      "'전문가들을 이끄는'이라는 의미로, leading이 experts를 목적어로 취하는 현재분사 역할을 한다.",
+      "'선도적인 전문가들 사이에'라는 의미의 전치사구로, consensus가 형성되는 범위·집단을 한정하는 수식어 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:40:01.591652+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "6c5ef086-c7da-4371-b188-8318dd165107",
+  "passage_id": "2e83b7f6-2f3b-4d2b-9f3d-633d1caeea08",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Action films, for example, employ relatively little dialogue because they are meant to transcend the bounds of literacy and language through an emphasis on realist images depicting visual action.",
+  "translation_ko": "예를 들어, 액션 영화는 시각적 액션을 묘사하는 사실적인 이미지의 강조를 통해 읽고 쓰는 능력과 언어의 경계를 초월하도록 의도되었기 때문에 비교적 적은 대사를 사용한다.",
+  "tags": [
+   "분사구문",
+   "be meant to",
+   "이유의 접속사"
+  ],
+  "reason": "'depicting visual action'이라는 현재분사구와 'be meant to부정사', 'because'절이 한 문장에 결합되어 구조 분석·어순 배열 문제로 출제 가능성이 매우 높고, 지문의 핵심 주장을 담은 마무리 예시문이다.",
+  "payload": {
+   "bank": [
+    "Action films, for example,",
+    "employ relatively little dialogue",
+    "because they are meant to transcend",
+    "the bounds of literacy and language",
+    "through an emphasis on",
+    "realist images depicting visual action"
+   ],
+   "parts": [
+    {
+     "en": "Action films, for example, employ relatively little dialogue",
+     "correct": 2,
+     "options": [
+      "'relatively little dialogue'에서 'relatively'가 'films'를 수식하여 비교적 적은 영화들을 의미한다.",
+      "'for example'이 주어 역할을 하여 '예를 들어'가 적은 대사를 사용한다는 의미이다.",
+      "액션 영화가 비교적 적은 대사를 사용한다는 주절의 주어+동사+목적어 역할을 한다."
+     ]
+    },
+    {
+     "en": "because they are meant to transcend",
+     "correct": 0,
+     "options": [
+      "'because'가 이끄는 이유 부사절로, 액션 영화가 경계를 초월하도록 의도되었음을 나타낸다.",
+      "'are meant to'는 수동태가 아니라 단순 조동사 표현으로 '의미하다'라는 뜻이다.",
+      "'because'절이 'dialogue'를 수식하는 형용사절로, 대사의 성격을 설명한다."
+     ]
+    },
+    {
+     "en": "the bounds of literacy and language",
+     "correct": 1,
+     "options": [
+      "'literacy'가 'language'를 수식하여 '문해 언어의 경계'라는 단일 개념을 나타낸다.",
+      "'literacy and language'라는 두 가지 경계를 초월한다는 의미로, transcend의 목적어 역할을 한다.",
+      "'bounds'가 주어 역할을 하여 읽고 쓰는 능력과 언어가 경계를 짓는다는 의미이다."
+     ]
+    },
+    {
+     "en": "through an emphasis on realist images",
+     "correct": 1,
+     "options": [
+      "'an emphasis on'에서 'on'이 불필요하며 'emphasis realist images'가 올바른 표현이다.",
+      "'through'가 이끄는 전치사구로, 초월의 수단이 사실적 이미지에 대한 강조임을 나타낸다.",
+      "'through'절이 'dialogue'를 수식하여 대사가 이미지를 통해 전달됨을 설명한다."
+     ]
+    },
+    {
+     "en": "depicting visual action",
+     "correct": 1,
+     "options": [
+      "현재분사구로 주어 'Action films'를 수식하며, 액션 영화가 시각적 액션을 묘사함을 나타낸다.",
+      "현재분사구로 'realist images'를 뒤에서 수식하며, 시각적 액션을 묘사하는 이미지임을 설명한다.",
+      "과거분사구로 'visual action'이 묘사된 상태임을 나타내며 수동의 의미를 갖는다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:40:33.535492+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "31ad9de8-92f0-4c65-8f8d-71fdc4b5bede",
+  "passage_id": "2e83b7f6-2f3b-4d2b-9f3d-633d1caeea08",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Because representational images are universally recognized without special learning, screen stories can reach audiences regardless of language or literacy.",
+  "translation_ko": "재현적 이미지는 특별한 학습 없이 보편적으로 인식되기 때문에, 스크린 이야기는 언어나 읽고 쓰는 능력에 상관없이 관객에게 다가갈 수 있다.",
+  "tags": [
+   "요약문",
+   "이유절",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 논지인 '이미지 기반 소통의 광범위한 접근성'을 because절과 주절로 압축하여, 조건(제시 단어·어수 배열) 서술형 완성 문제로 활용하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Because representational images",
+    "are universally recognized",
+    "without special learning,",
+    "screen stories can reach audiences",
+    "regardless of language or literacy"
+   ],
+   "parts": [
+    {
+     "en": "Because representational images are universally recognized",
+     "correct": 2,
+     "options": [
+      "'Because'절이 주절 역할을 하여 재현적 이미지의 보편적 인식을 주장의 결론으로 나타낸다.",
+      "'universally'가 'Because'를 수식하여 이유의 보편성을 강조하는 부사어 역할을 한다.",
+      "'Because'가 이끄는 이유 부사절로, 재현적 이미지가 보편적으로 인식된다는 근거를 제시한다."
+     ]
+    },
+    {
+     "en": "without special learning,",
+     "correct": 0,
+     "options": [
+      "특별한 학습 없이도 인식이 이루어짐을 나타내는 전치사구로, 조건·방식을 수식한다.",
+      "'without'이 'screen stories'를 수식하여 교육받지 않은 스크린 이야기를 한정한다.",
+      "'without special learning'이 주절을 수식하여 스크린 이야기가 학습 없이 제작됨을 의미한다."
+     ]
+    },
+    {
+     "en": "screen stories can reach audiences",
+     "correct": 2,
+     "options": [
+      "'screen stories'가 'audiences'와 동격으로 쓰여 같은 대상을 가리킨다.",
+      "'can reach'가 수동태로 쓰여 관객이 스크린 이야기에 도달할 수 있음을 의미한다.",
+      "주절의 주어+조동사+동사+목적어로, 스크린 이야기가 관객에게 다가갈 수 있음을 나타낸다."
+     ]
+    },
+    {
+     "en": "regardless of language or literacy",
+     "correct": 1,
+     "options": [
+      "'language or literacy'에서 'or'가 두 개념이 같다는 동의어 관계를 나타낸다.",
+      "언어나 문해력에 상관없이라는 의미의 전치사구로, reach의 조건을 한정한다.",
+      "'regardless of'가 'screen stories'를 수식하여 언어와 무관한 이야기임을 설명한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:40:33.535492+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "4f2eddb8-7aba-434d-9f57-3b988b9e0c4c",
+  "passage_id": "3b335597-36ad-435c-bb02-2ce4f72057f0",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "These bodily sensations activate the part of our brain that feels sympathy and closeness to others.",
+  "translation_ko": "이러한 신체적 감각들은 타인에 대한 동정심과 친밀감을 느끼는 우리 뇌의 부분을 활성화한다.",
+  "tags": [
+   "관계대명사",
+   "주제문",
+   "5형식 인접구조"
+  ],
+  "reason": "주어+동사+목적어+관계절(that feels ~) 구조로 관계대명사의 선행사 파악과 수식 대상 판별이 핵심이어서 서술형 어순 배열 및 해석 문제로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "These bodily sensations",
+    "activate the part",
+    "of our brain",
+    "that feels sympathy",
+    "and closeness",
+    "to others"
+   ],
+   "parts": [
+    {
+     "en": "These bodily sensations",
+     "correct": 0,
+     "options": [
+      "'이러한 신체적 감각들'을 의미하며 문장의 주어 역할을 한다.",
+      "'이러한 신체적 감각들'을 의미하며 부사구 역할을 하여 뒤 동사를 수식한다.",
+      "'이러한 신체적 감각들'을 의미하며 앞 문장의 목적어를 받는 보어 역할을 한다."
+     ]
+    },
+    {
+     "en": "activate the part of our brain",
+     "correct": 2,
+     "options": [
+      "'우리 뇌의 부분을 활성화하는'을 의미하며 앞 명사를 수식하는 분사구 역할을 한다.",
+      "'우리 뇌의 부분에 의해 활성화된다'를 의미하며 수동태 동사구 역할을 한다.",
+      "'우리 뇌의 부분을 활성화한다'를 의미하며 문장의 동사+목적어 역할을 한다."
+     ]
+    },
+    {
+     "en": "that feels sympathy",
+     "correct": 1,
+     "options": [
+      "'동정심을 느끼는 것'을 의미하며 'activate'의 목적어 역할을 하는 명사절이다.",
+      "'동정심을 느끼는'을 의미하며 선행사 'the part of our brain'을 수식하는 주격 관계대명사절이다.",
+      "'동정심을 느끼는'을 의미하며 선행사 'our brain'을 수식하는 주격 관계대명사절이다."
+     ]
+    },
+    {
+     "en": "and closeness to others",
+     "correct": 1,
+     "options": [
+      "'그리고 타인에 대한 친밀감'을 의미하며 'the part of our brain'과 병렬로 연결된 목적어 역할을 한다.",
+      "'그리고 타인에 대한 친밀감'을 의미하며 'sympathy'와 병렬로 연결되어 관계절 안의 목적어를 이룬다.",
+      "'그리고 타인에게 가까워지는'을 의미하며 앞 절 전체를 수식하는 부사구 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:41:01.392344+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "062e4ea8-65ff-4740-a625-bed683ff2a04",
+  "passage_id": "57bc4223-6b9d-40d0-a64b-d5580a2e0025",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "This practical orientation, nevertheless, gradually changed when Pythagoras burst onto the scene, as he pioneered a number of geometric principles and provided original proofs to raise the profile of geometry to the theoretical level from its ordinary beginnings as a practical tool.",
+  "translation_ko": "그럼에도 불구하고, 이러한 실용적 지향은 피타고라스가 무대에 갑자기 등장했을 때 점차 바뀌었는데, 그가 수많은 기하학적 원리들을 개척하고 독창적인 증명들을 제공하여 기하학의 위상을 실용적인 도구로서의 평범한 시작에서 이론적인 수준으로 끌어올렸기 때문이다.",
+  "tags": [
+   "분사구문",
+   "to부정사(결과)",
+   "주제문"
+  ],
+  "reason": "분사구문(as he pioneered … and provided)과 결과의 to부정사(to raise)가 복합적으로 등장하고 지문 전체의 핵심 전환점을 담은 주제문이므로 서술형 순서 배열 및 해석 문제로 출제될 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "This practical orientation, nevertheless,",
+    "gradually changed",
+    "when Pythagoras burst onto the scene,",
+    "as he pioneered a number of geometric principles",
+    "and provided original proofs",
+    "to raise the profile of geometry",
+    "to the theoretical level",
+    "from its ordinary beginnings as a practical tool."
+   ],
+   "parts": [
+    {
+     "en": "This practical orientation, nevertheless, gradually changed",
+     "correct": 2,
+     "options": [
+      "'이 실용적 방향성'이 목적어로 쓰이고 gradually changed가 수동태 동사구로서 '점차 변화되어졌다'는 피동의 의미를 나타낸다.",
+      "'이러한 실용적 지향'이 주어이고 nevertheless가 접속사로 앞 절과 종속 관계를 형성하며 gradually는 changed가 아닌 nevertheless를 수식한다.",
+      "'이러한 실용적 지향이 그럼에도 불구하고 점차 바뀌었다'는 의미로, 문장 전체의 주절 역할을 하며 nevertheless는 삽입 부사이다."
+     ]
+    },
+    {
+     "en": "when Pythagoras burst onto the scene,",
+     "correct": 0,
+     "options": [
+      "'피타고라스가 무대에 갑자기 등장했을 때'를 뜻하는 시간의 부사절로, changed가 일어난 시점을 한정한다.",
+      "'피타고라스가 장면을 폭발적으로 묘사했을 때'라는 의미의 양보절로, 주절의 내용과 대조 관계를 나타낸다.",
+      "when절이 선행사를 수식하는 관계부사절로 쓰여 the scene을 꾸며 주며, 피타고라스의 등장 장소를 설명한다."
+     ]
+    },
+    {
+     "en": "as he pioneered a number of geometric principles and provided original proofs",
+     "correct": 2,
+     "options": [
+      "as절이 시간의 접속사로 쓰여 '피타고라스가 원리를 개척하는 동안'이라는 동시 진행을 나타내며 주절과 병렬 관계를 이룬다.",
+      "as he pioneered … and provided가 조건의 부사절로서 '만약 그가 원리를 개척하고 증명을 제공한다면'의 가정적 의미를 전달한다.",
+      "'그가 수많은 기하학적 원리들을 개척하고 독창적인 증명들을 제공했기 때문에(하면서)'라는 이유·부대상황의 부사절로, 주절의 변화 원인을 설명한다."
+     ]
+    },
+    {
+     "en": "to raise the profile of geometry",
+     "correct": 1,
+     "options": [
+      "to raise가 주어 역할을 하는 명사적 to부정사로서 문장의 진주어이며 가주어 it에 대응된다.",
+      "'기하학의 위상을 높이기 위해(결과적으로 높이도록)'라는 의미로, provided와 연결되는 결과·목적의 to부정사구이다.",
+      "to raise the profile of geometry가 형용사적 to부정사로 original proofs를 뒤에서 수식하여 '위상을 높일 증명들'을 의미한다."
+     ]
+    },
+    {
+     "en": "to the theoretical level from its ordinary beginnings as a practical tool.",
+     "correct": 2,
+     "options": [
+      "to the theoretical level이 raise의 목적어로 쓰이고 from its ordinary beginnings는 geometry를 수식하는 형용사구로 기하학의 기원을 설명한다.",
+      "as a practical tool이 주절 전체를 수식하는 부사구로서 피타고라스가 도구로서 활동했다는 방식을 나타내며 from구와 의미상 독립적이다.",
+      "'실용적 도구로서의 평범한 시작에서 이론적 수준으로'라는 방향·출발점을 나타내는 전치사구로, raise의 도달점과 출발점을 함께 명시한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:44:36.521243+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "23d69f68-b0c1-43b1-9935-da5d57e70b36",
+  "passage_id": "3b335597-36ad-435c-bb02-2ce4f72057f0",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "By practicing empathy through bodily awareness, we can remain compassionate even when conflict arises with our teenagers.",
+  "translation_ko": "신체적 인식을 통해 공감을 연습함으로써, 우리는 십 대 자녀와 갈등이 생길 때조차 연민을 유지할 수 있다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장—신체 감각을 통한 공감 연습이 갈등 상황에서도 연민을 유지하게 한다—을 담고 있어 조건부 영작 요약 문제로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "By practicing empathy",
+    "through bodily awareness,",
+    "we can remain compassionate",
+    "even when",
+    "conflict arises",
+    "with our teenagers"
+   ],
+   "parts": [
+    {
+     "en": "By practicing empathy through bodily awareness,",
+     "correct": 1,
+     "options": [
+      "'신체적 인식을 통해 공감을 연습하는'을 의미하며 주어를 수식하는 분사구 역할을 한다.",
+      "'신체적 인식을 통해 공감을 연습함으로써'를 의미하며 수단·방법을 나타내는 전치사구(부사구) 역할을 한다.",
+      "'신체적 인식을 통해 공감을 연습했기 때문에'를 의미하며 이유를 나타내는 분사구문 역할을 한다."
+     ]
+    },
+    {
+     "en": "we can remain compassionate",
+     "correct": 2,
+     "options": [
+      "'우리는 연민이 되어야 한다'를 의미하며 의무를 나타내는 조동사 구문으로 쓰였다.",
+      "'우리는 연민을 느끼게 된다'를 의미하며 사역동사 구문으로 목적격 보어를 취한다.",
+      "'우리는 연민을 유지할 수 있다'를 의미하며 주어+조동사+동사+보어로 이루어진 문장의 중심 술어부이다."
+     ]
+    },
+    {
+     "en": "even when conflict arises",
+     "correct": 0,
+     "options": [
+      "'갈등이 생길 때조차'를 의미하며 양보의 부사절로 주절의 조건을 한정한다.",
+      "'갈등이 생기기 전에'를 의미하며 시간의 부사절로 주절보다 앞선 시점을 나타낸다.",
+      "'갈등이 생기는 것'을 의미하며 'remain'의 목적어 역할을 하는 명사절이다."
+     ]
+    },
+    {
+     "en": "with our teenagers",
+     "correct": 2,
+     "options": [
+      "'우리의 십 대 자녀에게'를 의미하며 'compassionate'를 수식하는 형용사 보어 역할의 전치사구이다.",
+      "'우리의 십 대 자녀와 함께'를 의미하며 'remain'을 수식하는 동반의 부사구이다.",
+      "'우리의 십 대 자녀와(의)'를 의미하며 'conflict'를 수식하거나 갈등의 상대를 나타내는 전치사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:41:01.392344+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "60d1869d-415c-4cfa-96bc-bad3b710f648",
+  "passage_id": "d801a4b6-b3be-4a7e-9465-9818f2b48ae5",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "To understand a joke or recognize an allusion, one needs to be attentive to the way words are used and the context that is assumed.",
+  "translation_ko": "농담을 이해하거나 암시를 알아차리기 위해서, 사람은 단어가 사용되는 방식과 전제되는 맥락에 주의를 기울일 필요가 있다.",
+  "tags": [
+   "to부정사(목적)",
+   "관계대명사",
+   "병렬구조"
+  ],
+  "reason": "to부정사 부사적 용법(목적), 관계대명사 that이 이끄는 절, 그리고 'the way + 절' 구조가 한 문장에 집약되어 문장 구조 파악과 어순 배열 문제로 출제하기에 매우 적합하다.",
+  "payload": {
+   "bank": [
+    "To understand a joke",
+    "or recognize an allusion,",
+    "one needs to be attentive",
+    "to the way",
+    "words are used",
+    "and the context",
+    "that is assumed."
+   ],
+   "parts": [
+    {
+     "en": "To understand a joke or recognize an allusion,",
+     "correct": 1,
+     "options": [
+      "'농담을 이해하거나 암시를 알아차린다면'이라는 조건의 의미로, 가정법 역할을 하는 부사구이다.",
+      "'농담을 이해하거나 암시를 알아차리기 위해'라는 의미로, 목적을 나타내는 to부정사 부사구가 문장 전체를 수식한다.",
+      "'농담을 이해하거나 암시를 알아차리는 것'이라는 의미로, 문장의 주어 역할을 하는 to부정사 명사구이다."
+     ]
+    },
+    {
+     "en": "one needs to be attentive",
+     "correct": 2,
+     "options": [
+      "'사람은 주의를 기울이게 된다'는 의미로, one은 앞서 언급된 특정 인물을 가리키는 대명사로 쓰였다.",
+      "'누군가는 주의를 기울일 필요가 없다'는 의미로, needs 뒤의 to부정사가 부정의 의미를 함축한다.",
+      "'사람은 주의를 기울일 필요가 있다'는 의미로, one은 일반인을 가리키는 부정대명사이며 문장의 주어+동사+보어 구조를 이룬다."
+     ]
+    },
+    {
+     "en": "to the way words are used",
+     "correct": 1,
+     "options": [
+      "'단어들이 사용하는 방식에'라는 의미로, words가 능동의 주체로서 직접 사용하는 행위를 하는 구조이다.",
+      "'단어가 사용되는 방식에'라는 의미로, be attentive to의 전치사 to의 목적어로 'the way + 절'이 쓰인 구조이다.",
+      "'단어가 사용되는 방식으로'라는 의미로, 앞의 to는 to부정사를 이끄는 to이며 방법을 나타내는 부사 역할을 한다."
+     ]
+    },
+    {
+     "en": "and the context",
+     "correct": 2,
+     "options": [
+      "'그리고 그 맥락'이라는 의미로, one needs의 두 번째 목적어로서 to be attentive와 함께 쓰이는 명사구이다.",
+      "'그리고 맥락'이라는 의미로, 앞의 words와 병렬 구조를 이루어 are used의 두 번째 주어가 된다.",
+      "'그리고 맥락'이라는 의미로, 'the way ~'와 병렬 구조를 이루어 be attentive to의 두 번째 목적어가 된다."
+     ]
+    },
+    {
+     "en": "that is assumed.",
+     "correct": 0,
+     "options": [
+      "'전제되는'이라는 의미로, the context를 선행사로 하는 주격 관계대명사 that이 이끄는 관계절이다.",
+      "'추정하는'이라는 의미로, one을 선행사로 하는 주격 관계대명사 that이 이끄는 관계절이다.",
+      "'가정되는'이라는 의미로, the way를 선행사로 하는 주격 관계대명사 that이 이끄는 관계절이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:41:36.276765+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "298c7866-26d6-4196-ada5-e616e13ee62f",
+  "passage_id": "d801a4b6-b3be-4a7e-9465-9818f2b48ae5",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Truly understanding a language requires attention to how words are used in cultural and social contexts beyond mere vocabulary.",
+  "translation_ko": "언어를 진정으로 이해하는 것은 단순한 어휘를 넘어, 단어가 문화적·사회적 맥락 속에서 사용되는 방식에 대한 주의를 요구한다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "동명사 주어"
+  ],
+  "reason": "지문 전체의 핵심 주장—어휘 암기를 넘어선 맥락적·문화적 언어 이해의 필요성—을 하나의 문장으로 압축하여, 조건부 완성 형태의 요약 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Truly understanding a language",
+    "requires attention",
+    "to how words are used",
+    "in cultural and social contexts",
+    "beyond mere vocabulary."
+   ],
+   "parts": [
+    {
+     "en": "Truly understanding a language",
+     "correct": 1,
+     "options": [
+      "'언어를 진정으로 이해하면서'라는 의미로, 동명사구가 부사적 분사구문 역할을 한다.",
+      "'언어를 진정으로 이해하는 것'이라는 의미로, 동명사구가 문장 전체의 주어 역할을 한다.",
+      "'언어를 진정으로 이해하기 위해'라는 의미로, 동명사구가 목적을 나타내는 부사구 역할을 한다."
+     ]
+    },
+    {
+     "en": "requires attention to how words are used",
+     "correct": 2,
+     "options": [
+      "'단어가 어떻게 사용되는지에 주목하도록 요구한다'는 의미로, requires의 목적어가 to how 이하의 절 전체이다.",
+      "'단어가 사용되는 방식으로의 주의가 필요하다'는 의미로, requires가 자동사로 쓰이고 attention이 주어를 보충하는 보어이다.",
+      "'단어가 사용되는 방식에 대한 주의를 요구한다'는 의미로, requires의 목적어는 attention이며 to 이하는 attention을 수식하는 전치사구이다."
+     ]
+    },
+    {
+     "en": "in cultural and social contexts",
+     "correct": 0,
+     "options": [
+      "'문화적·사회적 맥락 안에서'라는 의미로, 단어가 사용되는 상황을 한정하는 부사구이다.",
+      "'문화적이고 사회적인 맥락에 대해'라는 의미로, attention의 내용을 설명하는 형용사구이다.",
+      "'문화적이고 사회적인 맥락으로부터'라는 의미로, 출처나 기원을 나타내는 부사구이다."
+     ]
+    },
+    {
+     "en": "beyond mere vocabulary.",
+     "correct": 2,
+     "options": [
+      "'단순한 어휘 이전에'라는 의미로, 맥락 이해가 어휘 학습보다 선행되어야 함을 뜻하는 부사구이다.",
+      "'단순한 어휘에 더하여'라는 의미로, 어휘 학습이 추가적으로 필요하다는 것을 나타내는 부사구이다.",
+      "'단순한 어휘를 넘어서'라는 의미로, 어휘 암기만으로는 충분하지 않음을 강조하는 부사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:41:36.276765+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "43e30aab-159b-4cfb-a8c7-0367697c314c",
+  "passage_id": "a08447e3-cca7-4a14-8443-7fe13e6bbbdf",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "If you maintain the ties, you will compromise results or make unethical choices that harm others not for a greater good but for the good of a friend.",
+  "translation_ko": "만약 당신이 유대감을 유지한다면, 당신은 결과를 타협하거나, 더 큰 선을 위해서가 아니라 친구의 이익을 위해 다른 사람들에게 해를 끼치는 비윤리적인 선택을 하게 될 것이다.",
+  "tags": [
+   "관계대명사",
+   "상관접속사",
+   "조건문"
+  ],
+  "reason": "'not A but B' 상관접속사 구조와 관계대명사 that절이 결합된 문장으로, 수식 대상과 대조 구조를 묻는 서술형 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "If you maintain the ties,",
+    "you will compromise results",
+    "or make unethical choices",
+    "that harm others",
+    "not for a greater good",
+    "but for the good of a friend."
+   ],
+   "parts": [
+    {
+     "en": "If you maintain the ties,",
+     "correct": 1,
+     "options": [
+      "'유대감을 유지하는 한'이라는 의미로, 계속적 조건을 나타내는 양보절로 쓰였다.",
+      "'유대감을 유지한다면'이라는 조건을 나타내는 부사절로, 뒤에 오는 주절의 결과를 이끈다.",
+      "'유대감을 유지했다면'이라는 과거 반사실 가정을 나타내는 가정법 과거완료 조건절로 쓰였다."
+     ]
+    },
+    {
+     "en": "you will compromise results",
+     "correct": 1,
+     "options": [
+      "'결과를 타협해 왔을 것이다'라는 의미로, 미래완료 시제를 사용한 주절의 술부로 쓰였다.",
+      "'결과를 타협하게 될 것이다'라는 의미로, 조건절의 결과를 나타내는 주절의 첫 번째 술부이다.",
+      "'결과에 타협하려 할 것이다'라는 의미로, 미래 의지를 나타내는 주절의 술부로 쓰였다."
+     ]
+    },
+    {
+     "en": "or make unethical choices",
+     "correct": 1,
+     "options": [
+      "'그리고 비윤리적인 선택도 하게 될 것이다'라는 의미로, 앞 절과 추가 관계를 나타내는 and로 연결된 술부이다.",
+      "'또는 비윤리적인 선택을 하게 될 것이다'라는 의미로, will에 이어지는 두 번째 술부를 or로 병렬 연결한다.",
+      "'비윤리적인 선택을 하더라도'라는 의미로, 양보를 나타내는 부사절로 쓰였다."
+     ]
+    },
+    {
+     "en": "that harm others",
+     "correct": 2,
+     "options": [
+      "'다른 사람들에게 해를 끼치도록'이라는 의미로, 목적을 나타내는 부사적 용법의 to부정사구가 변형된 형태이다.",
+      "'다른 사람들이 해를 끼치는'이라는 의미로, others가 주어인 관계대명사절에서 that은 목적격으로 쓰였다.",
+      "'다른 사람들에게 해를 끼치는'이라는 의미로, unethical choices를 선행사로 하는 주격 관계대명사절이다."
+     ]
+    },
+    {
+     "en": "not for a greater good but for the good of a friend.",
+     "correct": 0,
+     "options": [
+      "'더 큰 선을 위해서가 아니라 친구의 이익을 위해서'라는 의미로, not A but B 상관접속사가 목적을 나타내는 두 전치사구를 대조한다.",
+      "'더 큰 선뿐만 아니라 친구의 이익을 위해서도'라는 의미로, not only A but also B 구조가 축약된 형태로 쓰였다.",
+      "'더 큰 선을 위한 것이 아닌 친구만의 이익을 위해서'라는 의미로, not A but B가 명사구 주어를 수식하는 형용사구로 쓰였다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:42:10.514654+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "3cf0e212-ae49-4f53-90de-cfe287f2e776",
+  "passage_id": "9699e670-ad6d-4b73-bf28-d27ecd808334",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Credit card issuers give cards to users for free to earn more from merchant processing fees on the other side.",
+  "translation_ko": "신용카드 발급사들은 양면 시장의 반대편에서 가맹점 처리 수수료로 더 많은 수익을 얻기 위해 사용자들에게 카드를 무료로 제공한다.",
+  "tags": [
+   "요약문",
+   "to부정사(목적)",
+   "양면시장"
+  ],
+  "reason": "지문 전체의 핵심 전략(사용자 무료 제공 → 가맹점 수수료 수익)을 한 문장으로 압축한 요약문으로, 조건(주어진 단어, 어형 변화 허용, 어수 배열) 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Credit card issuers",
+    "give cards to users",
+    "for free",
+    "to earn more",
+    "from merchant processing fees",
+    "on the other side."
+   ],
+   "parts": [
+    {
+     "en": "Credit card issuers give cards to users for free",
+     "correct": 1,
+     "options": [
+      "'for free'가 'issuers'를 수식하여 '무료 발급사들이 카드를 사용자에게 준다'는 의미의 주절로, 발급사의 성격을 설명한다.",
+      "신용카드 발급사들이 사용자들에게 카드를 무료로 제공한다는 이 문장의 주절로, 지문의 핵심 행동을 서술한다.",
+      "'give cards to users'에서 'cards'가 간접목적어이고 'users'가 직접목적어인 4형식 구조로, 카드보다 사용자를 먼저 주는 행위를 나타낸다."
+     ]
+    },
+    {
+     "en": "to earn more",
+     "correct": 2,
+     "options": [
+      "to부정사의 형용사적 용법으로 앞의 'free'를 수식하며, '더 많이 벌 수 있는 무료'라는 의미로 무료의 조건을 한정한다.",
+      "'to earn more'는 결과를 나타내는 부사적 to부정사로, 무료 제공의 자연스러운 결과로 수익이 증가함을 설명한다.",
+      "to부정사의 부사적 용법(목적)으로, 발급사들이 카드를 무료로 제공하는 궁극적 목적이 더 많은 수익 창출임을 나타낸다."
+     ]
+    },
+    {
+     "en": "from merchant processing fees on the other side.",
+     "correct": 1,
+     "options": [
+      "'on the other side'가 'merchant'를 수식하여 '반대편 가맹점'이라는 특정 가맹점 집단을 한정하는 형용사구이다.",
+      "'from merchant processing fees'는 수익의 출처를, 'on the other side'는 양면 시장에서 사용자와 반대편(가맹점 쪽)임을 나타내는 전치사구이다.",
+      "'from merchant processing fees'가 목적어로 쓰여 '가맹점 처리 수수료를 벌기 위해'가 아니라 '가맹점 수수료를 직접 받는다'는 행위의 대상을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:43:56.441656+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "4f8fba11-092b-4004-af4a-abfa96bafe43",
+  "passage_id": "a08447e3-cca7-4a14-8443-7fe13e6bbbdf",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Managers who form personal ties with employees risk compromising work results or betraying friends when difficult decisions must be made.",
+  "translation_ko": "직원들과 개인적인 유대감을 형성하는 관리자들은 어려운 결정을 내려야 할 때 업무 결과를 타협하거나 친구를 배신할 위험에 처한다.",
+  "tags": [
+   "요약문",
+   "관계대명사",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '관리자와 직원 간 개인적 유대의 위험성'을 한 문장으로 압축하며, 주어진 어휘 조건과 단어 수 제한 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Managers who form personal ties",
+    "with employees",
+    "risk compromising work results",
+    "or betraying friends",
+    "when difficult decisions",
+    "must be made."
+   ],
+   "parts": [
+    {
+     "en": "Managers who form personal ties with employees",
+     "correct": 2,
+     "options": [
+      "'직원들과 개인적인 유대감을 형성함으로써'라는 의미로, who형 관계대명사절이 원인을 나타내는 분사구문으로 쓰였다.",
+      "'직원들과 개인적인 유대감을 형성했던 관리자들'이라는 의미로, who절은 과거의 완료된 행동을 나타내는 관계대명사절이다.",
+      "'직원들과 개인적인 유대감을 형성하는 관리자들'이라는 의미로, who는 Managers를 선행사로 하는 주격 관계대명사이다."
+     ]
+    },
+    {
+     "en": "risk compromising work results",
+     "correct": 0,
+     "options": [
+      "'업무 결과를 타협할 위험이 있다'라는 의미로, risk는 동명사를 목적어로 취하는 동사로 쓰였다.",
+      "'업무 결과가 위태로워지는 위험에 처한다'라는 의미로, compromising은 work results를 수식하는 현재분사로 쓰였다.",
+      "'업무 결과를 타협하려는 위험을 무릅쓴다'라는 의미로, risk는 to부정사를 목적어로 취하는 동사로 쓰였다."
+     ]
+    },
+    {
+     "en": "or betraying friends",
+     "correct": 2,
+     "options": [
+      "'또는 친구를 배신하면서'라는 의미로, betraying은 동시 동작을 나타내는 분사구문으로 쓰였다.",
+      "'또는 친구에게 배신당할 위험이 있다'라는 의미로, betraying은 수동의 의미를 가진 동명사로 쓰였다.",
+      "'또는 친구를 배신할 위험이 있다'라는 의미로, risk의 목적어인 동명사 compromising과 or로 병렬 연결된다."
+     ]
+    },
+    {
+     "en": "when difficult decisions must be made.",
+     "correct": 0,
+     "options": [
+      "'어려운 결정이 내려져야 할 때'라는 의미로, when은 시간을 나타내는 부사절을 이끌며 must be made는 수동태이다.",
+      "'어려운 결정들이 반드시 만들어지는 경우에는'이라는 의미로, make는 '만들다'라는 뜻으로 쓰인 능동태 동사이다.",
+      "'어려운 결정이 내려졌을 때'라는 의미로, when절은 과거의 특정 시점을 나타내는 부사절로 쓰였다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:42:10.514654+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "6cae66e6-9167-4afc-bc14-e55d68ba83d1",
+  "passage_id": "affb4215-92a9-4768-adf2-12d252886266",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "He argued that societies that rely on a centralized system of providing either water (irrigation) or protection from water (flood control) tend toward autocracy.",
+  "translation_ko": "그는 물을 공급하거나(관개) 물로부터 보호하는(홍수 통제) 중앙집권적 시스템에 의존하는 사회는 독재 정치로 기울어지는 경향이 있다고 주장했다.",
+  "tags": [
+   "관계대명사",
+   "주제문",
+   "명사절"
+  ],
+  "reason": "'societies that rely on ~' 이중 관계대명사절 구조와 'either A or B' 병렬 구조가 겹쳐 있어 어순 배열 및 구조 분석형 서술형으로 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "He argued that",
+    "societies that rely",
+    "on a centralized system",
+    "of providing either water (irrigation)",
+    "or protection from water (flood control)",
+    "tend toward autocracy"
+   ],
+   "parts": [
+    {
+     "en": "He argued that",
+     "correct": 0,
+     "options": [
+      "그는 ~라고 주장했다는 의미로, 'that'은 argued의 목적어 역할을 하는 명사절을 이끄는 접속사이다.",
+      "그는 ~라고 생각했다는 의미로, 'that'은 앞 명사를 수식하는 관계대명사이다.",
+      "그는 ~임에도 불구하고라는 의미로, 'that'은 양보의 부사절을 이끄는 접속사이다."
+     ]
+    },
+    {
+     "en": "societies that rely on a centralized system",
+     "correct": 1,
+     "options": [
+      "중앙집권적 시스템이라는 의미로, 'that'은 system을 강조하는 지시형용사이다.",
+      "중앙집권적 시스템에 의존하는 사회들이라는 의미로, 'that'은 선행사 societies를 수식하는 주격 관계대명사이다.",
+      "중앙집권적 시스템에 의존하는 시스템이라는 의미로, 'that'은 선행사 system을 수식하는 주격 관계대명사이다."
+     ]
+    },
+    {
+     "en": "of providing either water (irrigation) or protection from water (flood control)",
+     "correct": 1,
+     "options": [
+      "물과 보호 모두를 제공하는이라는 의미로, 'either A or B'가 둘 다를 의미하는 병렬 구조를 이룬다.",
+      "물을 공급하거나 물로부터 보호하는 것 중 하나를 제공하는이라는 의미로, 'either A or B' 구조가 providing의 목적어를 병렬로 연결한다.",
+      "물을 공급하는 것도 보호하는 것도 아닌이라는 의미로, 'either'가 부정의 의미로 쓰였다."
+     ]
+    },
+    {
+     "en": "tend toward autocracy",
+     "correct": 1,
+     "options": [
+      "독재 정치로 반드시 귀결된다는 의미로, 'tend toward'가 필연적 결과를 나타내는 표현이다.",
+      "독재 정치로 기울어지는 경향이 있다는 의미로, 문장의 주절 동사로서 주어 societies의 행동을 서술한다.",
+      "독재 정치를 향해 나아간다는 의미로, 'tend'가 완료형으로 쓰여 과거의 경향을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:42:42.961399+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "db3218ba-ad74-4daa-925a-0d3778afc904",
+  "passage_id": "affb4215-92a9-4768-adf2-12d252886266",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Wittfogel claimed water-dependent societies tend toward autocracy, but critics note that local communities often manage irrigation without central control.",
+  "translation_ko": "비트포겔은 물에 의존하는 사회는 독재 정치로 기울어지는 경향이 있다고 주장했지만, 비평가들은 지역 공동체가 종종 중앙 통제 없이 관개를 관리한다고 지적한다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "대조구조"
+  ],
+  "reason": "지문 전체의 핵심 주장과 반론을 대조 구조로 담아야 하는 요약 서술형에 적합하며, 조건(단어 수, 주어진 어휘 활용)을 부여하기 쉬운 문장이다.",
+  "payload": {
+   "bank": [
+    "Wittfogel claimed",
+    "water-dependent societies",
+    "tend toward autocracy,",
+    "but critics note that",
+    "local communities often manage irrigation",
+    "without central control."
+   ],
+   "parts": [
+    {
+     "en": "Wittfogel claimed water-dependent societies",
+     "correct": 2,
+     "options": [
+      "비트포겔은 물 의존적이라고 주장했다는 의미로, 'water-dependent'가 비트포겔을 수식한다.",
+      "비트포겔이 물에 의존하는 사회에 의해 주장되었다는 의미로, 수동태 구조로 해석된다.",
+      "비트포겔은 물에 의존하는 사회라고 주장했다는 의미로, 'claimed'의 목적어 역할을 하는 명사절의 주어 부분이다."
+     ]
+    },
+    {
+     "en": "tend toward autocracy,",
+     "correct": 0,
+     "options": [
+      "독재 정치로 기울어지는 경향이 있다는 의미로, claimed의 목적어절 안의 본동사 역할을 한다.",
+      "독재 정치로 기울어지도록 강요받는다는 의미로, 수동의 의미를 내포한 표현이다.",
+      "독재 정치를 향해 이미 도달했다는 의미로, 완료된 상태를 나타내는 동사이다."
+     ]
+    },
+    {
+     "en": "but critics note that",
+     "correct": 2,
+     "options": [
+      "하지만 비평가들은 ~에 주목한다는 의미로, 'note'가 자동사로 쓰여 대상 없이 관심을 나타낸다.",
+      "비평가들이 주목하지 않는다는 의미로, but이 부정의 의미를 추가하는 역할을 한다.",
+      "하지만 비평가들은 ~라고 지적한다는 의미로, 앞 절과 대조를 이루는 접속사 but과 함께 반론을 도입한다."
+     ]
+    },
+    {
+     "en": "local communities often manage irrigation",
+     "correct": 1,
+     "options": [
+      "지역 공동체가 관개를 항상 관리한다는 의미로, 'often'이 절대적 빈도를 나타낸다.",
+      "지역 공동체가 종종 관개를 관리한다는 의미로, critics note의 목적어절 안의 주어와 동사 역할을 한다.",
+      "지역 공동체가 관개에 의해 자주 관리된다는 의미로, 수동태 구조로 해석된다."
+     ]
+    },
+    {
+     "en": "without central control.",
+     "correct": 0,
+     "options": [
+      "중앙 통제 없이라는 의미로, 관개 관리 방식의 조건을 나타내는 전치사구이다.",
+      "중앙 통제에 반하여라는 의미로, 'without'이 대립 관계를 나타내는 전치사로 쓰였다.",
+      "중앙 통제 이후에라는 의미로, 'without'이 시간적 순서를 나타내는 전치사로 쓰였다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:42:42.961399+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "bab0f90a-3e35-4913-8d7f-aaaf58782b9d",
+  "passage_id": "01a62e22-dda5-49d6-9ee0-5bd113afdc52",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Such attitudes sharpened differences in gender roles and ensured that most women's lives would be dominated by the bearing and rearing of children throughout the agrarian era of human history.",
+  "translation_ko": "그러한 태도는 성 역할의 차이를 뚜렷하게 했고 인류 역사의 농경 시대 내내 대부분 여성의 삶이 아이를 낳고 기르는 것에 의해 지배되도록 확실히 했다.",
+  "tags": [
+   "5형식(ensure+that절)",
+   "주제문",
+   "수동태"
+  ],
+  "reason": "ensure that절 안에 수동태(would be dominated)와 전치사구 수식이 겹쳐 있어 문장 구조 파악 및 어순 배열 문제로 출제하기에 적합하고, 지문 전체의 핵심 주장을 담은 문장이기 때문이다.",
+  "payload": {
+   "bank": [
+    "Such attitudes",
+    "sharpened differences in gender roles",
+    "and ensured that",
+    "most women's lives",
+    "would be dominated",
+    "by the bearing and rearing of children",
+    "throughout the agrarian era",
+    "of human history."
+   ],
+   "parts": [
+    {
+     "en": "Such attitudes sharpened differences in gender roles",
+     "correct": 2,
+     "options": [
+      "'sharpened differences'는 차이를 없애다는 의미로, 정착 공동체에서 성 역할 간 격차가 줄었음을 나타내는 술어이다.",
+      "'Such attitudes'는 앞 문장의 아이를 낳는 태도가 아니라 수렵채집인들의 인구 제한 태도를 가리키며 주어 역할을 한다.",
+      "'그러한 태도'가 주어, '성 역할의 차이를 뚜렷하게 했다'가 술어로, 정착 생활이 가져온 성 역할 차이 심화를 서술한다."
+     ]
+    },
+    {
+     "en": "and ensured that",
+     "correct": 0,
+     "options": [
+      "앞 절과 대등하게 연결되는 등위접속사 and 뒤에 '확실히 했다'는 뜻의 동사 ensured가 오고, that은 명사절을 이끄는 접속사이다.",
+      "and는 역접 관계를 나타내므로 앞의 sharpened와 대조되는 내용을 이끌며, that은 관계대명사로 differences를 수식한다.",
+      "ensured that은 '~인지 확인했다'는 의미로 의문명사절을 이끌며, that 이하는 간접의문문 구조를 취한다."
+     ]
+    },
+    {
+     "en": "most women's lives would be dominated by the bearing and rearing of children",
+     "correct": 2,
+     "options": [
+      "most women's lives가 의미상 주어이고 would be dominated는 능동태로서 여성들이 아이를 직접 지배하게 된다는 의미를 나타낸다.",
+      "the bearing and rearing of children은 목적어 역할을 하는 동명사구로, dominate의 대상이 되는 여성들을 수식하는 형용사 역할을 한다.",
+      "ensure의 목적어인 that절의 주어·술어로, '대부분 여성의 삶이 아이를 낳고 기르는 것에 의해 지배될 것이다'라는 수동태 구조이다."
+     ]
+    },
+    {
+     "en": "throughout the agrarian era of human history.",
+     "correct": 1,
+     "options": [
+      "the agrarian era of human history는 앞의 children을 수식하는 형용사구로, 어느 시대의 아이들인지를 특정한다.",
+      "'인류 역사의 농경 시대 내내'라는 의미의 부사구로, 여성의 삶이 지배된 기간 전체를 한정하여 수식한다.",
+      "throughout은 '~을 통해서'라는 수단을 나타내므로 여성들이 농경 시대를 통해 역사를 발전시킨 방법을 설명하는 부사구이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:43:24.851259+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "56bb6d16-506a-4bed-bf3b-755154238305",
+  "passage_id": "01a62e22-dda5-49d6-9ee0-5bd113afdc52",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Settling down increased population by making children valuable laborers, which led women to bear as many children as possible.",
+  "translation_ko": "정착 생활은 아이들을 소중한 노동력으로 만듦으로써 인구를 증가시켰고, 이는 여성들이 가능한 한 많은 아이를 낳도록 이끌었다.",
+  "tags": [
+   "요약문",
+   "관계대명사(계속적 용법)",
+   "분사구문"
+  ],
+  "reason": "지문 전체의 인과 흐름(정착→아이의 노동 가치 상승→인구 증가 압력→여성의 출산 역할 고착)을 한 문장으로 압축해야 하므로 조건부 완성 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Settling down",
+    "increased population",
+    "by making children",
+    "valuable laborers,",
+    "which led women",
+    "to bear as many children",
+    "as possible."
+   ],
+   "parts": [
+    {
+     "en": "Settling down increased population",
+     "correct": 0,
+     "options": [
+      "'정착 생활'이 동명사 주어, '인구를 증가시켰다'가 술어로, 지문의 핵심 인과관계 출발점을 나타낸다.",
+      "Settling down은 현재분사구문으로 주절의 주어를 수식하며, increased population은 인구가 자연적으로 증가했다는 수동의 의미를 갖는다.",
+      "increased population은 '증가된 인구'라는 명사구로 Settling down의 목적어 역할을 하며 결과가 아닌 대상을 나타낸다."
+     ]
+    },
+    {
+     "en": "by making children valuable laborers,",
+     "correct": 2,
+     "options": [
+      "by making은 이유를 나타내는 접속사구로 '아이들이 소중한 노동력이기 때문에'라는 원인절과 동일한 역할을 한다.",
+      "making children valuable laborers는 children을 의미상 주어, valuable laborers를 목적격 보어로 취하는 5형식이 아니라 children이 목적어이고 valuable이 부사로 쓰인 구조이다.",
+      "수단을 나타내는 전치사 by 뒤에 동명사구가 와서 '아이들을 소중한 노동력으로 만듦으로써'라는 인구 증가의 구체적 방법을 설명한다."
+     ]
+    },
+    {
+     "en": "which led women",
+     "correct": 1,
+     "options": [
+      "which는 children을 선행사로 하는 주격 관계대명사로, 아이들이 여성들을 이끌었다는 의미의 관계절을 형성한다.",
+      "앞 절 전체를 선행사로 받는 관계대명사 which가 계속적 용법으로 쓰여 '그리고 그것이 여성들을 이끌었다'는 추가 결과를 연결한다.",
+      "which led women은 삽입절로 주절과 독립적으로 쓰이며, 여성들이 이끌린 것이 아니라 여성들이 스스로 결정했음을 강조한다."
+     ]
+    },
+    {
+     "en": "to bear as many children as possible.",
+     "correct": 2,
+     "options": [
+      "to bear는 목적을 나타내는 부사적 용법의 to부정사로, 여성들이 아이를 낳기 위해 이동했다는 목적을 설명한다.",
+      "as many children as possible은 최상급 표현으로 possible이 children을 직접 수식하여 '가능한 가장 많은 아이들'을 뜻하는 형용사구이다.",
+      "lead+목적어+to부정사 구조에서 목적격 보어인 to부정사구로, 'as many ~ as possible' 원급 비교를 사용해 최대한 많은 출산을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:43:24.851259+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "9768639a-d5c5-43af-b1fb-f997ac333d52",
+  "passage_id": "9699e670-ad6d-4b73-bf28-d27ecd808334",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "But increasingly, instead of charging the users, they give them away for free to maximize demand.",
+  "translation_ko": "그러나 점점 더, 사용자들에게 요금을 부과하는 대신, 그들은 수요를 극대화하기 위해 카드들을 무료로 제공한다.",
+  "tags": [
+   "to부정사(목적)",
+   "전치사구(instead of)",
+   "주제문"
+  ],
+  "reason": "'instead of charging'과 'to maximize'라는 두 가지 핵심 구조가 함께 등장하며, 무료 제공이라는 전략적 전환을 담은 주제 핵심 문장이므로 어순 배열 및 조건 작문 모두에 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "But increasingly,",
+    "instead of charging the users,",
+    "they give them away",
+    "for free",
+    "to maximize demand."
+   ],
+   "parts": [
+    {
+     "en": "But increasingly, instead of charging the users,",
+     "correct": 0,
+     "options": [
+      "'점점 더'라는 부사와 함께 '사용자들에게 요금을 부과하는 대신'이라는 전략의 전환을 나타내는 전치사구로, 뒤 절의 행동과 대조되는 조건을 제시한다.",
+      "'increasingly' 가 'charging'을 수식하여 '점점 더 많이 부과하는 대신'이라는 의미로, 요금 인상 추세를 묘사하는 부사구이다.",
+      "'instead of'가 접속사처럼 쓰여 '그러나 점점 더 사용자들이 요금을 부과하지 않으므로'라는 원인을 나타내는 부사절이다."
+     ]
+    },
+    {
+     "en": "they give them away for free",
+     "correct": 2,
+     "options": [
+      "'give away'가 '포기하다'는 의미로 쓰여 발급사들이 카드 사업을 포기한다는 내용을 나타내는 서술부이다.",
+      "'them'이 앞서 언급된 'users'를 받아 '사용자들을 무료로 풀어준다'는 의미로, 고객과의 계약 해지를 뜻하는 서술부이다.",
+      "주어 'they'(신용카드 발급사들)가 'them'(사용자들/카드들)을 무료로 제공한다는 이 문장의 핵심 서술부이다."
+     ]
+    },
+    {
+     "en": "to maximize demand.",
+     "correct": 1,
+     "options": [
+      "'to maximize demand'는 to부정사의 형용사적 용법으로, 'demand'를 수식하며 '극대화될 수요'라는 의미로 목적어를 꾸며준다.",
+      "'to maximize demand'는 to부정사의 부사적 용법(목적)으로, 발급사들이 카드를 무료로 제공하는 목적이 수요 극대화임을 나타낸다.",
+      "'to maximize demand'는 결과를 나타내는 to부정사로, 무료 제공의 결과로 수요가 자연스럽게 극대화되었음을 설명한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:43:56.441656+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "5d8f078a-e7af-4455-bde7-ad56877eea2f",
+  "passage_id": "57bc4223-6b9d-40d0-a64b-d5580a2e0025",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Although ancient mathematics was practical, Pythagoras transformed geometry into a theoretical discipline by pioneering principles and original proofs.",
+  "translation_ko": "고대 수학은 실용적이었지만, 피타고라스는 원리들과 독창적인 증명들을 개척함으로써 기하학을 이론적 학문으로 변화시켰다.",
+  "tags": [
+   "요약문",
+   "양보절",
+   "분사구문"
+  ],
+  "reason": "지문 전체의 핵심 흐름(실용적 수학 → 피타고라스의 이론적 전환)을 한 문장으로 압축해야 하는 조건부 완성 서술형에 적합하다.",
+  "payload": {
+   "bank": [
+    "Although ancient mathematics was practical,",
+    "Pythagoras transformed geometry",
+    "into a theoretical discipline",
+    "by pioneering principles",
+    "and original proofs."
+   ],
+   "parts": [
+    {
+     "en": "Although ancient mathematics was practical,",
+     "correct": 2,
+     "options": [
+      "Although절이 이유의 부사절로 쓰여 '고대 수학이 실용적이었기 때문에'라는 원인을 나타내며 주절을 직접적으로 뒷받침한다.",
+      "Although ancient mathematics was practical이 명사절로 기능하여 문장의 주어 역할을 하며 고대 수학의 성격을 정의한다.",
+      "'고대 수학은 실용적이었지만'이라는 양보의 부사절로, 주절의 내용과 대조를 이루며 문장의 전제를 제시한다."
+     ]
+    },
+    {
+     "en": "Pythagoras transformed geometry into a theoretical discipline",
+     "correct": 1,
+     "options": [
+      "Pythagoras가 목적어이고 geometry가 주어 역할을 하며 transformed가 수동태로 쓰여 기하학이 스스로 변화했음을 나타낸다.",
+      "'피타고라스가 기하학을 이론적 학문으로 변화시켰다'는 주절로, transform A into B 구문을 사용해 핵심 전환을 서술한다.",
+      "transformed geometry into a theoretical discipline에서 into가 비교의 전치사로 쓰여 기하학과 이론적 학문의 유사성을 강조한다."
+     ]
+    },
+    {
+     "en": "by pioneering principles and original proofs.",
+     "correct": 2,
+     "options": [
+      "by pioneering이 목적의 부사구로서 '원리를 개척하기 위해'라는 의도를 나타내며 transformed의 목적을 한정한다.",
+      "pioneering principles and original proofs가 현재분사구로 주어 Pythagoras를 수식하며 그의 성격을 묘사하는 형용사적 역할을 한다.",
+      "'원리들과 독창적인 증명들을 개척함으로써'라는 수단의 전치사구로, 피타고라스가 변화를 이룬 방법을 설명한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:44:36.521243+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "f984e9c7-d521-461c-acd1-0972157fa50c",
+  "passage_id": "a498e898-d87f-47c8-9792-ae20865cd8a4",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Companies throughout the global fashion industry with sustainable supply chains often create and adhere to their own goals for environmental health and safety that may be beyond what is regulated.",
+  "translation_ko": "지속 가능한 공급망을 갖춘 전 세계 패션 산업 전반의 기업들은 종종 규제되는 것 이상일 수도 있는 환경 보건 및 안전에 대한 자체적인 목표를 수립하고 준수한다.",
+  "tags": [
+   "관계대명사",
+   "전치사구 수식",
+   "주제문"
+  ],
+  "reason": "관계대명사절(that may be beyond what is regulated)과 'what'절이 중첩되고, 수식어구(throughout ~ / with ~)의 올바른 수식 대상 파악이 필요하여 어순 배열 및 해석 서술형으로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "Companies throughout the global fashion industry",
+    "with sustainable supply chains",
+    "often create and adhere to",
+    "their own goals",
+    "for environmental health and safety",
+    "that may be beyond",
+    "what is regulated"
+   ],
+   "parts": [
+    {
+     "en": "Companies throughout the global fashion industry with sustainable supply chains",
+     "correct": 1,
+     "options": [
+      "'전 세계 패션 산업을 통틀어'라는 의미로, throughout ~ chains 전체가 fashion industry를 수식하며 companies는 별도의 주어 역할을 한다.",
+      "'전 세계 패션 산업 전반에 걸쳐 지속 가능한 공급망을 갖춘 기업들'이라는 의미로, throughout ~ industry와 with ~ chains가 모두 Companies를 수식하는 전치사구이다.",
+      "'지속 가능한 공급망을 갖춘 전 세계 패션 산업'이라는 의미로, with sustainable supply chains가 global fashion industry를 수식하는 전치사구이다."
+     ]
+    },
+    {
+     "en": "often create and adhere to their own goals for environmental health and safety",
+     "correct": 2,
+     "options": [
+      "'종종 환경 보건 및 안전을 위해 자체적인 목표를 만들어 고수한다'는 의미로, adhere to가 목표를 '고집한다'는 부정적 뉘앙스로 쓰였다.",
+      "'환경 보건 및 안전 목표를 위해 자주 협력하고 적응한다'는 의미로, create와 adhere to가 협업과 적응을 각각 나타내는 병렬 동사이다.",
+      "'종종 환경 보건 및 안전에 대한 자체적인 목표를 수립하고 준수한다'는 의미로, create와 adhere to가 and로 병렬 연결된 서술어이다."
+     ]
+    },
+    {
+     "en": "that may be beyond what is regulated",
+     "correct": 1,
+     "options": [
+      "'규제가 무엇인지를 넘어설 수도 있는'이라는 의미로, that은 environmental health and safety를 선행사로 하고, what은 의문사로 간접의문문을 이끈다.",
+      "'규제되는 것 이상일 수도 있는'이라는 의미로, that은 goals를 선행사로 하는 주격 관계대명사이고, what은 선행사를 포함한 관계대명사로 is regulated의 주어 역할을 한다.",
+      "'규제될 수도 있는 것 이상의'라는 의미로, that은 companies를 선행사로 하는 주격 관계대명사이고, what은 접속사로 쓰였다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:45:05.125102+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "60af740f-b823-428b-9206-4748ead7e20e",
+  "passage_id": "a498e898-d87f-47c8-9792-ae20865cd8a4",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Global fashion companies with sustainable supply chains use various strategies to address environmental sustainability beyond what regulations require.",
+  "translation_ko": "지속 가능한 공급망을 갖춘 글로벌 패션 기업들은 규정이 요구하는 것 이상으로 환경적 지속 가능성을 다루기 위해 다양한 전략을 사용한다.",
+  "tags": [
+   "요약문",
+   "to부정사(목적)",
+   "관계대명사 what"
+  ],
+  "reason": "지문 전체의 핵심 주장(기업들이 규제 이상의 환경 지속 가능성 전략을 자발적으로 실행한다)을 담고 있으며, what절과 to부정사 구조를 조건으로 제시하는 완성형 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Global fashion companies",
+    "with sustainable supply chains",
+    "use various strategies",
+    "to address environmental sustainability",
+    "beyond what",
+    "regulations require"
+   ],
+   "parts": [
+    {
+     "en": "Global fashion companies with sustainable supply chains",
+     "correct": 0,
+     "options": [
+      "'지속 가능한 공급망을 갖춘 글로벌 패션 기업들'이라는 의미로, with sustainable supply chains가 companies를 수식하는 전치사구이다.",
+      "'지속 가능한 공급망을 갖춘 글로벌 패션'이라는 의미로, with sustainable supply chains가 fashion을 수식하는 전치사구이다.",
+      "'글로벌 패션 기업들과 지속 가능한 공급망'이라는 의미로, with가 등위 접속사처럼 companies와 supply chains를 나열한다."
+     ]
+    },
+    {
+     "en": "use various strategies to address environmental sustainability",
+     "correct": 2,
+     "options": [
+      "'환경적 지속 가능성을 사용하여 다양한 전략을 다룬다'는 의미로, to address는 결과를 나타내는 to부정사의 부사적 용법이다.",
+      "'환경적 지속 가능성을 다루는 다양한 전략을 사용한다'는 의미로, to address는 strategies를 수식하는 형용사적 용법의 to부정사이다.",
+      "'환경적 지속 가능성을 다루기 위해 다양한 전략을 사용한다'는 의미로, to address는 목적을 나타내는 to부정사의 부사적 용법이다."
+     ]
+    },
+    {
+     "en": "beyond what regulations require",
+     "correct": 0,
+     "options": [
+      "'규정이 요구하는 것 이상으로'라는 의미로, what은 선행사를 포함한 관계대명사로 require의 목적어 역할을 하며, beyond는 전치사로 쓰였다.",
+      "'규정이 무엇을 요구하는지를 넘어서'라는 의미로, what은 접속사이고 regulations require는 완전한 절로 beyond의 목적어가 된다.",
+      "'규정이 요구하는 것 너머에서'라는 의미로, what은 의문사로 간접의문문을 이끌며, beyond는 부사로 쓰였다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:45:05.125102+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "d1dba412-dbb4-469f-bd91-c6008c9858f3",
+  "passage_id": "4dbf31d7-46c3-4bb9-af57-79cd513cbc2d",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Only recently have film scholars confirmed what good directors and writers have known from the beginning: there's got to be a meaningful component, something besides sheer gratification.",
+  "translation_ko": "오직 최근에야 영화 학자들은 훌륭한 감독과 작가들이 처음부터 알고 있었던 것, 즉 순수한 만족감 외에 무언가 의미 있는 요소가 있어야 한다는 것을 확인했다.",
+  "tags": [
+   "부정어 도치",
+   "관계대명사 what",
+   "주제문"
+  ],
+  "reason": "'Only recently'로 시작하는 부정어 도치 구문과 관계대명사 what절, 그리고 동격의 콜론 구조가 복합적으로 나타나 어순 배열 및 구조 파악 문제로 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "Only recently",
+    "have film scholars confirmed",
+    "what good directors and writers",
+    "have known from the beginning:",
+    "there's got to be",
+    "a meaningful component,",
+    "something besides sheer gratification"
+   ],
+   "parts": [
+    {
+     "en": "Only recently have film scholars confirmed",
+     "correct": 1,
+     "options": [
+      "'Only recently'는 'confirmed'만을 수식하는 부사구로, 주어 'film scholars'가 문두에 오는 일반적인 어순을 따르는 강조 표현이다.",
+      "'Only recently'라는 부정 부사구가 문두에 나와 주어와 동사가 도치된 구조로, '오직 최근에야 영화 학자들이 확인했다'는 의미이다.",
+      "'Only recently'는 문장 전체를 수식하는 접속부사로, 도치 없이 'film scholars have confirmed'의 어순이 그대로 유지된 평서문 구조이다."
+     ]
+    },
+    {
+     "en": "what good directors and writers have known from the beginning",
+     "correct": 2,
+     "options": [
+      "'what'은 선행사를 포함한 관계대명사가 아니라 의문사로 쓰여 '무엇을 훌륭한 감독과 작가들이 처음부터 알고 있었는지'라는 간접의문문을 이끈다.",
+      "'what good directors and writers have known'에서 'what'의 선행사는 'film scholars'이며, 영화 학자들이 알고 있던 내용을 감독과 작가들이 확인해 준다는 의미이다.",
+      "'what'이 이끄는 명사절로 'confirmed'의 목적어 역할을 하며, '훌륭한 감독과 작가들이 처음부터 알고 있었던 것'을 의미한다."
+     ]
+    },
+    {
+     "en": "there's got to be a meaningful component,",
+     "correct": 0,
+     "options": [
+      "'there's got to be'는 'there has got to be'의 축약형으로 '~이 있어야 한다'는 강한 필요성을 나타내며, 콜론 뒤에서 앞 절의 내용을 설명한다.",
+      "'there's got to be'는 수동태 구문의 일부로, 의미 있는 요소가 반드시 발견되어야 한다는 외부 강제성을 표현한다.",
+      "'there's got to be'는 'there is going to be'의 구어적 표현으로 미래에 의미 있는 요소가 생길 것이라는 예측을 나타낸다."
+     ]
+    },
+    {
+     "en": "something besides sheer gratification",
+     "correct": 0,
+     "options": [
+      "'something besides sheer gratification'은 'a meaningful component'와 동격으로, '순수한 만족감 외에 무언가'라는 의미로 앞 명사를 구체적으로 부연 설명한다.",
+      "'something besides sheer gratification'은 'meaningful component'를 수식하는 형용사구로, 만족감과 별개로 존재하는 의미 있는 요소의 특성을 묘사한다.",
+      "'something besides sheer gratification'은 문장 전체의 주어 역할을 하는 명사구로, 순수한 만족감 외의 무언가가 존재한다는 사실 자체를 가리킨다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:45:43.385237+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "42e49b64-69c8-4b1a-9f9d-01049ab51e56",
+  "passage_id": "4dbf31d7-46c3-4bb9-af57-79cd513cbc2d",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Film scholars now confirm that beyond hedonistic pleasure, meaningful content is essential for a truly successful blockbuster.",
+  "translation_ko": "영화 학자들은 이제 쾌락적 즐거움을 넘어, 의미 있는 내용이 진정으로 성공적인 블록버스터에 필수적임을 확인한다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "that절"
+  ],
+  "reason": "쾌락주의적 이론의 한계와 의미 있는 요소의 필요성이라는 지문 전체의 핵심 주장을 담아, 조건부 영작 또는 빈칸 완성형 요약 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Film scholars now confirm",
+    "that beyond hedonistic pleasure,",
+    "meaningful content",
+    "is essential",
+    "for a truly successful blockbuster"
+   ],
+   "parts": [
+    {
+     "en": "Film scholars now confirm",
+     "correct": 0,
+     "options": [
+      "'Film scholars'가 주어이고 'now confirm'이 술어동사로, '영화 학자들이 이제 확인한다'는 현재 시제의 주절이다.",
+      "'Film scholars now confirm'에서 'now'는 과거 시제를 현재로 전환하는 시제 부사로, 과거에 확인했던 사실을 현재에 재확인함을 뜻한다.",
+      "'Film scholars now confirm'은 도치 구문으로 원래 어순은 'Now film scholars confirm'이며 강조를 위해 주어와 동사의 위치가 바뀐 형태이다."
+     ]
+    },
+    {
+     "en": "that beyond hedonistic pleasure,",
+     "correct": 0,
+     "options": [
+      "'that'은 'confirm'의 목적어절을 이끄는 접속사이며, 'beyond hedonistic pleasure'는 '쾌락적 즐거움을 넘어서'라는 의미의 전치사구로 조건을 한정한다.",
+      "'beyond hedonistic pleasure'는 'meaningful content'를 수식하는 형용사구로, 쾌락적 즐거움보다 더 가치 있는 내용물의 속성을 묘사한다.",
+      "'that'은 앞에 선행사 없이 쓰인 관계대명사로, 'hedonistic pleasure'를 수식하는 형용사절을 이끌며 쾌락의 종류를 구체화한다."
+     ]
+    },
+    {
+     "en": "meaningful content is essential",
+     "correct": 0,
+     "options": [
+      "'meaningful content'가 that절의 주어이고 'is essential'이 술어로, '의미 있는 내용이 필수적이다'라는 핵심 주장을 담은 절이다.",
+      "'meaningful content is essential'에서 'essential'은 형용사가 아니라 명사로 쓰여 '필수 요소'를 뜻하며, 'meaningful content'를 보어가 아닌 목적어로 취한다.",
+      "'meaningful content'는 가주어이고 'essential'이 진주어 역할을 하여, 실제 주어는 뒤에 나오는 'for a truly successful blockbuster'이다."
+     ]
+    },
+    {
+     "en": "for a truly successful blockbuster",
+     "correct": 2,
+     "options": [
+      "'for a truly successful blockbuster'는 목적을 나타내는 부사구로 문장 전체를 수식하며, 영화 학자들이 연구를 수행하는 최종 목적을 설명한다.",
+      "'for a truly successful blockbuster'에서 'truly'는 'blockbuster'를 직접 수식하는 부사로, 진짜 블록버스터와 그렇지 않은 블록버스터를 구별하는 기준을 제시한다.",
+      "'for a truly successful blockbuster'는 'essential'을 수식하는 전치사구로, 무엇에 필수적인지 그 대상을 나타내며 '진정으로 성공적인 블록버스터를 위해'를 의미한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:45:43.385237+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "f1f0ed3a-e7e8-4b8f-b01a-b0b3b92ddc13",
+  "passage_id": "7cf0e978-ee18-4519-b21b-4a2aefaea23f",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "However, extreme density may make conformity to others unbearably intrusive, and thus might result in less tightness.",
+  "translation_ko": "하지만, 극단적인 밀도는 타인에게 순응하는 것을 참을 수 없을 만큼 간섭적으로 만들 수 있으며, 따라서 덜 엄격한 결과를 초래할지도 모른다.",
+  "tags": [
+   "5형식(사역/지각동사)",
+   "등위접속 대등절",
+   "주제 반전"
+  ],
+  "reason": "make+목적어+형용사보어 구조(5형식)와 result in 표현, 그리고 곡선 관계의 핵심 반전 논거를 담고 있어 문장 구조와 내용 이해를 동시에 묻는 서술형으로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "However, extreme density",
+    "may make",
+    "conformity to others",
+    "unbearably intrusive,",
+    "and thus",
+    "might result in",
+    "less tightness."
+   ],
+   "parts": [
+    {
+     "en": "However, extreme density may make conformity to others unbearably intrusive,",
+     "correct": 1,
+     "options": [
+      "그러나 극단적인 밀도는 타인에 대한 순응을 참을 수 없을 만큼 간섭적으로 느끼게 한다는 의미로, unbearably가 extreme density를 수식하는 부사어 역할을 한다.",
+      "그러나 극단적인 밀도는 타인에 대한 순응을 참을 수 없을 만큼 간섭적으로 만들 수 있다는 의미로, make+목적어(conformity to others)+형용사 보어(unbearably intrusive)의 5형식 구조이다.",
+      "그러나 극단적인 밀도는 참을 수 없을 만큼 간섭적인 타인들이 순응하도록 만들 수 있다는 의미로, conformity가 주격 보어 역할을 하는 2형식 구조이다."
+     ]
+    },
+    {
+     "en": "and thus",
+     "correct": 2,
+     "options": [
+      "'그러나 따라서'라는 의미로, and가 역접의 접속사로 쓰여 앞 내용과 대조적인 결과를 도입한다.",
+      "'그리고 따라서'라는 의미로, thus가 앞 문장 전체가 아니라 바로 앞의 unbearably intrusive만을 받아 인과 관계를 나타낸다.",
+      "앞 절의 결과를 이어받아 '그리고 따라서'라는 의미로, 등위접속사 and와 결과 부사 thus가 결합해 인과 관계를 나타낸다."
+     ]
+    },
+    {
+     "en": "might result in less tightness.",
+     "correct": 1,
+     "options": [
+      "엄격함이 줄어드는 것을 막을 수도 있다는 의미로, might가 강한 금지를 나타내고 result in less tightness가 부정적 결과를 억제함을 뜻한다.",
+      "덜 엄격한 결과를 초래할 수도 있다는 의미로, might는 추측의 조동사이고 result in은 '~을 야기하다'라는 뜻의 자동사구이며 less tightness가 그 목적어이다.",
+      "덜 엄격한 것에서 비롯될 수도 있다는 의미로, result in이 '~로부터 기인하다'를 뜻하여 less tightness가 원인임을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:46:18.028492+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "29213522-ea49-4efe-89ad-5100454e1133",
+  "passage_id": "7cf0e978-ee18-4519-b21b-4a2aefaea23f",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Population density is curvilinearly related to social tightness, which in turn connects to collectivism in a society.",
+  "translation_ko": "인구 밀도는 사회적 엄격함과 곡선적 관계를 맺고 있으며, 이 엄격함은 다시 사회의 집단주의와 연결된다.",
+  "tags": [
+   "요약문",
+   "관계대명사 계속적 용법",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 밀도-엄격함-집단주의의 연쇄 관계를 한 문장으로 압축하므로, 조건부 요약 쓰기 서술형의 모범 답안으로 적합하다.",
+  "payload": {
+   "bank": [
+    "Population density",
+    "is curvilinearly related to",
+    "social tightness,",
+    "which in turn",
+    "connects to collectivism",
+    "in a society."
+   ],
+   "parts": [
+    {
+     "en": "Population density is curvilinearly related to social tightness,",
+     "correct": 2,
+     "options": [
+      "인구 밀도는 사회적 엄격함에 의해 곡선적으로 결정된다는 의미로, be related to가 수동의 인과 관계를 나타내며 tightness가 밀도의 원인이다.",
+      "인구 밀도는 사회적 엄격함과 직선적으로 비례한다는 의미로, curvilinearly가 단순 비례 증가를 강조하는 부사로 쓰였다.",
+      "인구 밀도는 사회적 엄격함과 곡선적 관계를 맺고 있다는 의미로, be related to는 '~와 관련되다'이고 curvilinearly는 그 관계의 비선형적 특성을 수식하는 부사이다."
+     ]
+    },
+    {
+     "en": "which in turn",
+     "correct": 1,
+     "options": [
+      "population density를 선행사로 받아 '밀도가 차례로'라는 의미로, which가 주어인 Population density를 가리키며 연쇄 관계를 도입한다.",
+      "앞에서 언급한 사회적 엄격함을 선행사로 받아 '그것이 차례로'라는 의미로, 계속적 용법의 관계대명사 which가 tightness를 가리킨다.",
+      "앞 절 전체인 '밀도가 엄격함과 곡선적으로 관련된다'는 사실을 받아 '그것이 차례로'라는 의미로, which의 선행사가 앞 절 전체이다."
+     ]
+    },
+    {
+     "en": "connects to collectivism in a society.",
+     "correct": 0,
+     "options": [
+      "사회 내 집단주의와 연결된다는 의미로, connects to는 '~에 연결되다'라는 자동사구이고 in a society는 그 연결이 일어나는 맥락을 나타내는 부사구이다.",
+      "사회 내 집단주의를 연결시킨다는 의미로, connects to가 타동사구로 쓰여 사회를 집단주의에 연결하는 행위를 나타낸다.",
+      "사회 안에서 집단주의로부터 연결된다는 의미로, connects to가 수동의 기원을 나타내며 collectivism이 연결의 출발점이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:46:18.028492+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "a4de4ba7-431b-4207-890a-3e9de076e8ac",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Because content sharing is visible to the followers of a user and publicly available to others, those with a strong political identity may share posts that are favorable to their own group, with little consideration of news quality.",
+  "translation_ko": "콘텐츠 공유는 사용자의 팔로워들에게 보이고 다른 사람들에게 공개적으로 이용 가능하기 때문에, 강한 정치적 정체성을 가진 사람들은 뉴스의 질을 거의 고려하지 않은 채 자신들의 집단에 유리한 게시물을 공유할 수도 있다.",
+  "tags": [
+   "부사절(because)",
+   "관계대명사",
+   "분사구문"
+  ],
+  "reason": "because 부사절, 관계대명사 that, with little consideration의 부대상황 표현, those with 구조 등 복합적인 문법 요소가 집약되어 있어 어순 배열 및 조건 작문 모두 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "Because content sharing",
+    "is visible to the followers of a user",
+    "and publicly available to others,",
+    "those with a strong political identity",
+    "may share posts that are favorable to their own group,",
+    "with little consideration of news quality."
+   ],
+   "parts": [
+    {
+     "en": "Because content sharing is visible to the followers of a user and publicly available to others,",
+     "correct": 0,
+     "options": [
+      "콘텐츠 공유가 사용자의 팔로워들에게 보이고 다른 사람들에게 공개적으로 이용 가능하기 때문에라는 뜻으로, 주절의 행동이 발생하는 이유를 제시하는 because 부사절이다.",
+      "콘텐츠 공유가 가시적이고 공개적이라는 사실 자체를 주장하는 주절로서, 뒤에 오는 내용의 근거가 아니라 독립적인 중심 진술이다.",
+      "콘텐츠를 공유하는 행위가 팔로워와 타인 모두에게 허용되어야 한다는 조건을 나타내는 if 조건절에 해당하는 구조이다."
+     ]
+    },
+    {
+     "en": "those with a strong political identity",
+     "correct": 2,
+     "options": [
+      "앞 절의 followers를 받아 다시 언급하는 표현으로, 사용자의 팔로워 중 정치적 성향이 강한 특정 집단을 한정하는 동격 구조이다.",
+      "강한 정치적 정체성을 가진 게시물들을 가리키며, 뒤에 나오는 관계절 that are favorable의 선행사 역할을 하는 목적어 명사구이다.",
+      "강한 정치적 정체성을 가진 사람들이라는 뜻으로, those who have a strong political identity와 같은 의미의 주어 역할을 하는 명사구이다."
+     ]
+    },
+    {
+     "en": "may share posts that are favorable to their own group,",
+     "correct": 1,
+     "options": [
+      "자신들의 집단에 유리하다는 조건이 충족될 때만 게시물을 공유한다는 뜻으로, that은 조건의 부사절을 이끄는 접속사로 쓰였다.",
+      "자신들의 집단에 유리한 게시물을 공유할 수도 있다는 뜻으로, posts를 선행사로 하는 주격 관계대명사 that절이 수식하는 술어 구조이다.",
+      "게시물이 자신들의 집단에 유리하도록 편집하여 공유할 수도 있다는 뜻으로, that절은 posts의 내용을 설명하는 동격절이다."
+     ]
+    },
+    {
+     "en": "with little consideration of news quality.",
+     "correct": 2,
+     "options": [
+      "뉴스의 질에 대한 고려가 거의 없다는 사실을 별도로 진술하는 독립적인 주절로서, 앞 문장 전체에 대한 보충 설명이다.",
+      "뉴스의 질을 거의 고려하지 않는 사람들을 수식하는 형용사구로, those with a strong political identity를 뒤에서 한정하는 역할을 한다.",
+      "뉴스의 질을 거의 고려하지 않은 채라는 뜻으로, 주절의 동작이 이루어지는 방식·태도를 나타내는 부대상황의 with 구문이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:46:56.651128+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "abd6e322-f9c3-42ac-84f9-e8860603bba6",
+  "passage_id": "aa40a297-995b-4ea3-981c-ee3ba0d34bcb",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Social media users often share news based on partisan identity or entertainment value, paying little attention to news quality.",
+  "translation_ko": "소셜 미디어 사용자들은 뉴스의 질에는 거의 주의를 기울이지 않은 채, 당파적 정체성이나 오락적 가치를 바탕으로 뉴스를 공유하는 경우가 많다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장—소셜 미디어에서의 뉴스 소비가 뉴스 품질보다 사회적·당파적·오락적 동기에 의해 좌우된다—을 한 문장으로 압축하며, paying 분사구문과 조건 어휘(based on, paying little attention) 삽입 등 서술형 조건 작문에 적합한 구조를 갖추고 있다.",
+  "payload": {
+   "bank": [
+    "Social media users",
+    "often share news",
+    "based on partisan identity",
+    "or entertainment value,",
+    "paying little attention",
+    "to news quality."
+   ],
+   "parts": [
+    {
+     "en": "Social media users often share news",
+     "correct": 0,
+     "options": [
+      "소셜 미디어 사용자들이 뉴스를 자주 공유한다는 뜻으로, 요약문의 주어와 핵심 술어를 제시하는 주절의 기본 구조이다.",
+      "소셜 미디어 플랫폼이 사용자들에게 뉴스를 자주 제공한다는 뜻으로, users는 행위의 수신자이고 share는 수동의 의미를 내포한다.",
+      "소셜 미디어 사용자들이 뉴스를 반드시 공유해야 한다는 의무를 나타내는 주절로, often은 빈도가 아니라 강조의 부사로 쓰였다."
+     ]
+    },
+    {
+     "en": "based on partisan identity or entertainment value,",
+     "correct": 2,
+     "options": [
+      "당파적 정체성과 오락적 가치 두 가지를 모두 갖추어야 한다는 조건을 나타내며, or는 선택이 아니라 and와 동일한 의미로 쓰였다.",
+      "partisan identity와 entertainment value가 뉴스 자체의 속성임을 설명하는 형용사구로, 앞의 news를 뒤에서 수식하는 후치 수식어이다.",
+      "당파적 정체성 또는 오락적 가치에 근거하여라는 뜻으로, 뉴스를 공유하는 기준·동기를 설명하는 과거분사구 형태의 부사적 수식어이다."
+     ]
+    },
+    {
+     "en": "paying little attention to news quality.",
+     "correct": 1,
+     "options": [
+      "앞에 나온 partisan identity와 entertainment value에 주의를 적게 기울인다는 뜻으로, little의 수식 대상이 news quality가 아니라 앞의 두 명사구이다.",
+      "뉴스의 질에는 거의 주의를 기울이지 않은 채라는 뜻으로, 주절과 동시에 일어나는 상황을 나타내는 현재분사 분사구문이다.",
+      "뉴스의 질에 주의를 기울이는 행위가 적다는 사실을 독립적으로 서술하는 주절로, paying은 현재진행형 술어동사이다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:46:56.651128+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "3aa8c4da-c630-459d-8035-4e2a7cfcf731",
+  "passage_id": "fdc7b92c-e577-4e92-bdf2-d65617fae7f9",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "The computational gaze is fast broadening to incorporate affective life, which is introducing new quantified systems of emotional knowledge that are feeding into the cultural consciousness.",
+  "translation_ko": "컴퓨터 계산적 시선은 정서적 삶을 통합하기 위해 빠르게 넓어지고 있으며, 이는 문화적 의식 속으로 흘러 들어가는 감정 지식의 새로운 수량화된 시스템들을 도입하고 있다.",
+  "tags": [
+   "to부정사(목적)",
+   "관계대명사(계속적 용법)",
+   "주제문"
+  ],
+  "reason": "to incorporate(목적의 to부정사), which is introducing(계속적 용법 관계대명사), that are feeding(관계대명사절) 등 중요 구조가 중첩되어 있고 지문의 결론을 담은 문장으로 서술형 어순 배열 문제로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "The computational gaze",
+    "is fast broadening",
+    "to incorporate affective life,",
+    "which is introducing",
+    "new quantified systems of emotional knowledge",
+    "that are feeding into",
+    "the cultural consciousness."
+   ],
+   "parts": [
+    {
+     "en": "The computational gaze is fast broadening",
+     "correct": 2,
+     "options": [
+      "'is fast broadening'은 과거 시제 수동태로서 시선이 외부 힘에 의해 넓혀졌음을 나타낸다.",
+      "'computational gaze'는 'affective life'를 수식하는 형용사구로서 정서적 시선의 속성을 설명한다.",
+      "'컴퓨터 계산적 시선'이 주어이며 'is broadening'은 현재진행 시제로 현재 빠르게 확장되고 있음을 나타낸다."
+     ]
+    },
+    {
+     "en": "to incorporate affective life,",
+     "correct": 0,
+     "options": [
+      "'to incorporate'는 목적을 나타내는 to부정사로 '정서적 삶을 통합하기 위해'라는 의미로 주절의 목적을 수식한다.",
+      "'to incorporate affective life'는 주어 역할을 하는 명사적 to부정사로 문장의 주어를 보충한다.",
+      "'to incorporate'는 결과를 나타내는 to부정사로 확장의 결과로 정서적 삶이 흡수됨을 나타낸다."
+     ]
+    },
+    {
+     "en": "which is introducing",
+     "correct": 0,
+     "options": [
+      "앞 절 전체를 선행사로 받는 계속적 용법의 관계대명사로 '그리고 그것은 도입하고 있다'는 의미를 추가한다.",
+      "'which'는 'affective life'만을 선행사로 받는 한정적 용법의 관계대명사로 정서적 삶의 특성을 설명한다.",
+      "'which is introducing'은 분사구문으로 주절의 동작과 동시에 일어나는 부수적 상황을 나타낸다."
+     ]
+    },
+    {
+     "en": "new quantified systems of emotional knowledge",
+     "correct": 1,
+     "options": [
+      "'quantified'는 'systems'를 서술하는 주격보어로서 시스템의 상태가 수량화되었음을 나타낸다.",
+      "'introducing'의 목적어로, 감정 지식을 수량화한 새로운 시스템들이 도입되고 있음을 나타내는 명사구이다.",
+      "'which'의 선행사로 쓰인 명사구로, 이후 관계절이 이 명사구 전체를 수식하는 구조이다."
+     ]
+    },
+    {
+     "en": "that are feeding into the cultural consciousness.",
+     "correct": 1,
+     "options": [
+      "'that'은 접속사로 쓰여 앞 절의 내용을 받아 결과를 나타내는 부사절을 이끌며 문장 전체를 수식한다.",
+      "'systems'를 선행사로 받는 주격 관계대명사절로 '문화적 의식 속으로 흘러 들어가고 있는'이라는 의미로 명사를 수식한다.",
+      "'feeding into'는 수동태 구조로 '문화적 의식에 의해 공급받는다'는 의미로 시스템이 영향을 받음을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:47:32.944536+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "f09a76c6-cc87-4229-bb3b-17760b197694",
+  "passage_id": "fdc7b92c-e577-4e92-bdf2-d65617fae7f9",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Quantification and datafication of emotion are reshaping psychological knowledge by introducing computational systems into cultural consciousness.",
+  "translation_ko": "감정의 수량화와 데이터화는 컴퓨터 계산적 시스템을 문화적 의식 속으로 도입함으로써 심리학적 지식을 재편하고 있다.",
+  "tags": [
+   "요약문",
+   "분사구문",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '감정의 수량화·데이터화가 심리적·문화적 지식 체계를 변화시키고 있다'를 압축하여 조건부 완성 서술형으로 출제하기에 적합한 길이와 구조를 갖추고 있다.",
+  "payload": {
+   "bank": [
+    "Quantification and datafication of emotion",
+    "are reshaping psychological knowledge",
+    "by introducing",
+    "computational systems",
+    "into cultural consciousness."
+   ],
+   "parts": [
+    {
+     "en": "Quantification and datafication of emotion",
+     "correct": 0,
+     "options": [
+      "문장의 주어로, 수량화와 데이터화라는 두 개념이 감정에 적용됨을 나타내는 복합 명사구이다.",
+      "'emotion'은 주어이며 'quantification and datafication'은 감정의 속성을 나타내는 보어 역할을 한다.",
+      "'datafication of emotion'이 주어이고 'quantification'은 이를 수식하는 형용사 역할을 하는 명사이다."
+     ]
+    },
+    {
+     "en": "are reshaping psychological knowledge",
+     "correct": 0,
+     "options": [
+      "주어의 현재진행 시제 술어로, 심리학적 지식이 현재 지속적으로 재편되고 있음을 나타낸다.",
+      "'reshaping'은 현재분사로 주어를 수식하는 형용사 역할을 하며 주어의 특성을 설명한다.",
+      "'are reshaping'은 수동태 구조로 심리학적 지식이 외부에 의해 재편됨을 나타낸다."
+     ]
+    },
+    {
+     "en": "by introducing computational systems",
+     "correct": 1,
+     "options": [
+      "'computational systems'는 introducing의 의미상 주어로서 시스템이 스스로 도입됨을 나타낸다.",
+      "수단을 나타내는 전치사구로 '컴퓨터 계산적 시스템을 도입함으로써'라는 의미로 재편의 방법을 설명한다.",
+      "'by introducing'은 목적을 나타내는 to부정사의 변형으로 재편의 최종 목적을 나타낸다."
+     ]
+    },
+    {
+     "en": "into cultural consciousness.",
+     "correct": 1,
+     "options": [
+      "'into cultural consciousness'는 'reshaping'을 수식하는 부사구로 재편이 이루어지는 장소를 나타낸다.",
+      "'introducing'의 방향을 나타내는 전치사구로 컴퓨터 계산적 시스템이 문화적 의식 안으로 유입됨을 나타낸다.",
+      "'cultural consciousness'는 문장의 목적어로서 수량화와 데이터화의 직접적인 대상임을 나타낸다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:47:32.944536+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "9a936ba4-37ab-4733-a89e-62bbf521dacd",
+  "passage_id": "14486724-31a3-45b6-9874-2e71012a38b1",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Unlike management, leadership requires shared goals and freedom, distinguishing a true leader from a mere manager.",
+  "translation_ko": "관리와 달리, 리더십은 공유된 목표와 자유를 필요로 하며, 이는 진정한 리더를 단순한 관리자와 구별시켜 준다.",
+  "tags": [
+   "요약문",
+   "대조구문",
+   "분사구문"
+  ],
+  "reason": "지문의 핵심 대조(관리 vs. 리더십)와 두 가지 핵심 조건(공유 목표, 자유)을 한 문장에 담아, 주어진 단어(shared / freedom / distinguishing 등)와 어형 변화 조건을 활용한 요약 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Unlike management,",
+    "leadership requires",
+    "shared goals and freedom,",
+    "distinguishing a true leader",
+    "from a mere manager."
+   ],
+   "parts": [
+    {
+     "en": "Unlike management,",
+     "correct": 1,
+     "options": [
+      "'관리 없이는'이라는 뜻으로, 조건의 부재를 나타내는 전치사구로 주절의 동사를 수식한다.",
+      "'관리와 달리'라는 뜻으로, 리더십과 관리를 대조하기 위해 문장 앞에 쓰인 전치사구로 주절 전체를 수식한다.",
+      "'관리처럼'이라는 뜻으로, 리더십과 관리의 유사점을 강조하기 위해 쓰인 전치사구로 주절 전체를 수식한다."
+     ]
+    },
+    {
+     "en": "leadership requires shared goals and freedom,",
+     "correct": 0,
+     "options": [
+      "'리더십은 공유된 목표와 자유를 필요로 한다'는 뜻으로, 문장의 주어(leadership)와 주절 동사(requires)가 중심을 이루며 두 목적어(shared goals, freedom)가 and로 병렬 연결되어 있다.",
+      "'리더십은 공유된 목표와 자유를 허용한다'는 뜻으로, requires가 '허용하다'의 의미로 쓰여 두 목적어를 이끄는 주절 동사 역할을 한다.",
+      "'리더십은 공유된 목표와 자유로부터 생겨난다'는 뜻으로, requires가 출처·기원을 나타내는 동사로 쓰여 from 전치사구를 이끈다."
+     ]
+    },
+    {
+     "en": "distinguishing a true leader from a mere manager.",
+     "correct": 0,
+     "options": [
+      "'진정한 리더를 단순한 관리자와 구별시키면서'라는 뜻으로, 앞 주절의 결과를 나타내는 분사구문으로 주절 전체를 수식한다.",
+      "'진정한 리더를 단순한 관리자로 구별하면서'라는 뜻으로, from이 아닌 as를 써야 할 자리에 잘못 쓰인 전치사구를 포함한 분사구문이다.",
+      "'진정한 리더가 단순한 관리자에 의해 구별되면서'라는 뜻으로, distinguishing이 수동의 의미를 가진 분사구문으로 주어(leadership)만을 수식한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:49:49.500142+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "734839aa-978a-4459-b800-1aa55197abd3",
+  "passage_id": "91886959-786f-4a91-a979-e40678b315f3",
+  "kind": "summary",
+  "order_index": 0,
+  "sentence_en": "Memories are not mere stored data but actively formed narratives that deeply shape our identity and overall wellbeing.",
+  "translation_ko": "기억은 단순히 저장된 데이터가 아니라, 우리의 정체성과 전반적인 웰빙을 깊이 형성하는 능동적으로 구성된 서사이다.",
+  "tags": [
+   "요약문",
+   "주제문",
+   "대조구조"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '기억은 수동적으로 저장된 정보가 아닌 능동적으로 형성되는 것이며 자아감에 영향을 준다'는 내용을 조건부 완성 서술형으로 테스트하기에 적합한 길이와 구조를 갖추고 있다.",
+  "payload": {
+   "bank": [
+    "Memories are not mere stored data",
+    "but actively formed narratives",
+    "that deeply shape",
+    "our identity",
+    "and overall wellbeing."
+   ],
+   "parts": [
+    {
+     "en": "Memories are not mere stored data",
+     "correct": 2,
+     "options": [
+      "'기억은 저장된 데이터가 없다'라는 뜻으로, 'not mere stored data'는 기억 속에 데이터가 존재하지 않음을 나타내는 부정 표현이다.",
+      "'기억은 단지 저장된 데이터가 아니다'라는 뜻으로, 'not mere'는 'stored'만을 수식하여 저장 방식이 단순하지 않음을 강조하는 표현이다.",
+      "'기억은 단순히 저장된 데이터가 아니다'라는 뜻으로, 'not mere'가 부정과 강조를 함께 나타내며 뒤에 오는 대조절을 준비하는 역할을 한다."
+     ]
+    },
+    {
+     "en": "but actively formed narratives",
+     "correct": 1,
+     "options": [
+      "'그러나 능동적으로 서사를 형성한다'라는 뜻으로, 'formed'는 현재분사로서 'narratives'가 무언가를 형성하는 주체임을 나타낸다.",
+      "'그러나 능동적으로 형성된 서사이다'라는 뜻으로, 'not A but B' 대조 구조에서 B에 해당하며 과거분사 'formed'가 'narratives'를 수식한다.",
+      "'그러나 능동적으로 형성된 서사이다'라는 뜻으로, 'actively'는 'narratives'를 직접 수식하는 형용사로 쓰여 서사의 성격을 묘사한다."
+     ]
+    },
+    {
+     "en": "that deeply shape our identity",
+     "correct": 2,
+     "options": [
+      "'우리의 정체성을 깊이 형성하는'이라는 뜻으로, 관계대명사 'that'이 선행사 'data'를 수식하는 형용사절을 이끌고 있다.",
+      "'우리의 정체성을 깊이 형성하기 위해'라는 뜻으로, 'that'은 목적을 나타내는 접속사로 쓰여 부사절을 이끌고 있다.",
+      "'우리의 정체성을 깊이 형성하는'이라는 뜻으로, 관계대명사 'that'이 선행사 'narratives'를 수식하는 형용사절을 이끌고 있다."
+     ]
+    },
+    {
+     "en": "and overall wellbeing.",
+     "correct": 1,
+     "options": [
+      "'그리고 전반적인 웰빙에 의해'라는 뜻으로, 'and overall wellbeing'은 'shape'의 행위자를 추가하는 전치사구로 기능한다.",
+      "'그리고 전반적인 웰빙(을 형성하는)'이라는 뜻으로, 'and'가 'our identity'와 'overall wellbeing'을 병렬로 연결하여 관계절 'that deeply shape'의 목적어를 공유한다.",
+      "'그리고 전반적인 웰빙을 위해'라는 뜻으로, 'and overall wellbeing'은 앞 문장 전체에 연결되어 목적을 나타내는 부사구 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:48:16.607781+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "250c31e6-11eb-4f42-bb5c-13f4d832932c",
+  "passage_id": "55fae74c-56e4-43f2-950a-b154a6a77bbb",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Going with intuitive strategies can be helpful in some cases, but if you're looking for long-term, sustainable change, it's critical to choose approaches proven to address the psychological causes of the issue.",
+  "translation_ko": "직관적인 전략을 따르는 것이 어떤 경우에는 도움이 될 수 있지만, 만약 당신이 장기적이고 지속 가능한 변화를 찾고 있다면, 그 문제의 심리적 원인을 다루는 것으로 입증된 접근법들을 선택하는 것이 중요하다.",
+  "tags": [
+   "분사구문(과거분사 후치수식)",
+   "가주어-진주어",
+   "주제문"
+  ],
+  "reason": "'proven to address'라는 과거분사 후치수식과 'it's critical to choose'라는 가주어-진주어 구조가 동시에 등장하고, 글의 핵심 주장을 담고 있어 어순 배열 및 조건 작문 모두 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "Going with intuitive strategies",
+    "can be helpful in some cases,",
+    "but if you're looking for",
+    "long-term, sustainable change,",
+    "it's critical to choose",
+    "approaches proven to address",
+    "the psychological causes of the issue."
+   ],
+   "parts": [
+    {
+     "en": "Going with intuitive strategies can be helpful in some cases,",
+     "correct": 2,
+     "options": [
+      "'직관적인 전략들을 사용하는 동안'이라는 의미로, 'Going with'가 시간을 나타내는 분사구문으로 쓰여 부사 역할을 한다.",
+      "'직관적인 전략들과 함께 가는 것'이라는 의미로, 'Going'이 현재분사로 쓰여 앞 명사를 수식하는 형용사 역할을 한다.",
+      "'직관적인 전략을 따르는 것'이라는 의미로, 동명사구 'Going with intuitive strategies'가 문장의 주어 역할을 한다."
+     ]
+    },
+    {
+     "en": "but if you're looking for long-term, sustainable change,",
+     "correct": 0,
+     "options": [
+      "'하지만 만약 당신이 장기적이고 지속 가능한 변화를 찾고 있다면'이라는 의미로, 'if'절이 조건을 나타내는 부사절로 쓰였다.",
+      "'하지만 당신이 장기적이고 지속 가능한 변화를 찾는 동안'이라는 의미로, 'if'절이 동시동작을 나타내는 부사절로 쓰였다.",
+      "'하지만 당신이 장기적이고 지속 가능한 변화를 찾고 있기 때문에'라는 의미로, 'if'절이 이유를 나타내는 부사절로 쓰였다."
+     ]
+    },
+    {
+     "en": "it's critical to choose approaches",
+     "correct": 1,
+     "options": [
+      "'접근법들을 선택하는 것들이 중요하다'는 의미로, 'it'이 앞 문장의 'approaches'를 가리키는 대명사로 쓰였다.",
+      "'접근법들을 선택하는 것이 중요하다'는 의미로, 'it'은 가주어이고 'to choose approaches'가 진주어 역할을 한다.",
+      "'중요한 접근법들을 선택하는 것'이라는 의미로, 'critical'이 'approaches'를 수식하는 형용사로 쓰였다."
+     ]
+    },
+    {
+     "en": "proven to address the psychological causes of the issue.",
+     "correct": 1,
+     "options": [
+      "'그 문제의 심리적 원인이 다루어진 것으로 증명하면서'라는 의미로, 'proven'이 동시동작을 나타내는 분사구문으로 쓰였다.",
+      "'그 문제의 심리적 원인을 다루는 것으로 입증된'이라는 의미로, 과거분사 'proven'이 앞의 명사 'approaches'를 후치 수식한다.",
+      "'그 문제의 심리적 원인을 다루는 것을 증명하기 위해'라는 의미로, 'proven'이 목적을 나타내는 부사적 용법의 to부정사구를 이끈다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:48:48.3968+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "29a6226a-b731-467d-b6d2-fc7139ceb1e4",
+  "passage_id": "55fae74c-56e4-43f2-950a-b154a6a77bbb",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Although intuitive strategies can sometimes help, evidence-based approaches that target the psychological roots of procrastination are most effective for lasting change.",
+  "translation_ko": "직관적인 전략들이 때로는 도움이 될 수 있지만, 미루는 습관의 심리적 근원을 겨냥한 증거 기반 접근법들이 지속적인 변화에 가장 효과적이다.",
+  "tags": [
+   "요약문",
+   "양보부사절",
+   "관계대명사"
+  ],
+  "reason": "본문의 핵심 주장인 '심리적 원인을 다루는 증거 기반 전략의 필요성'을 양보절과 관계대명사절로 압축하여, 조건(주어진 단어, 어형 변화, 어순 배열)을 주기에 적합한 완성형 요약 서술형으로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "Although intuitive strategies",
+    "can sometimes help,",
+    "evidence-based approaches",
+    "that target the psychological roots",
+    "of procrastination",
+    "are most effective",
+    "for lasting change."
+   ],
+   "parts": [
+    {
+     "en": "Although intuitive strategies can sometimes help,",
+     "correct": 2,
+     "options": [
+      "'직관적인 전략들이 때로는 도움이 될 수 있을 때'라는 의미로, 'Although'가 시간을 나타내는 접속사로 쓰여 조건을 나타낸다.",
+      "'직관적인 전략들이 때로는 도움이 될 수 있으므로'라는 의미로, 'Although'가 이유를 나타내는 접속사로 쓰여 원인을 나타낸다.",
+      "'직관적인 전략들이 때로는 도움이 될 수 있지만'이라는 의미로, 'Although'가 이끄는 양보의 부사절로 주절과 대조를 이룬다."
+     ]
+    },
+    {
+     "en": "evidence-based approaches that target the psychological roots of procrastination",
+     "correct": 0,
+     "options": [
+      "'미루는 습관의 심리적 근원을 겨냥하는 증거 기반 접근법들'이라는 의미로, 주격 관계대명사 'that'절이 'approaches'를 수식한다.",
+      "'미루는 습관의 심리적 근원을 겨냥하는 증거를 기반으로 한다'는 의미로, 'that'절이 'evidence'를 선행사로 받아 수식한다.",
+      "'미루는 습관의 심리적 근원을 목표로 삼는다는 것'이라는 의미로, 'that'이 명사절을 이끌어 'approaches'와 동격을 이룬다."
+     ]
+    },
+    {
+     "en": "are most effective for lasting change.",
+     "correct": 2,
+     "options": [
+      "'지속적인 변화를 위해 가장 효과적으로 작용하면서'라는 의미로, 'are most effective'가 분사구문으로 쓰여 부사 역할을 한다.",
+      "'가장 효과적인 지속적 변화를 위해'라는 의미로, 'most effective'가 'lasting change'를 수식하는 형용사구로 쓰였다.",
+      "'지속적인 변화에 가장 효과적이다'는 의미로, 문장 전체의 주어인 'evidence-based approaches'에 대한 서술어 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:48:48.3968+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "c6a802ac-3ea0-4d1b-bc99-ed24553d61ce",
+  "passage_id": "14486724-31a3-45b6-9874-2e71012a38b1",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "If it's your goals, then you are a manager; if it's goals you share with your team, then you are acting as a leader.",
+  "translation_ko": "만약 그것이 당신의 목표라면, 그때 당신은 관리자이다; 만약 그것이 당신이 당신의 팀과 공유하는 목표라면, 그때 당신은 리더로서 행동하고 있는 것이다.",
+  "tags": [
+   "조건 부사절",
+   "관계절(목적격 생략)",
+   "대조 병렬구조"
+  ],
+  "reason": "관리자와 리더를 목표의 주인에 따라 대비시키는 핵심 주장 문장으로, 관계대명사 목적격 생략 구조와 병렬 조건절이 함께 나타나 어순 배열 및 조건 완성 서술형으로 출제 가능성이 높다.",
+  "payload": {
+   "bank": [
+    "If it's your goals,",
+    "then you are a manager;",
+    "if it's goals",
+    "you share with your team,",
+    "then you are acting",
+    "as a leader."
+   ],
+   "parts": [
+    {
+     "en": "If it's your goals, then you are a manager;",
+     "correct": 1,
+     "options": [
+      "'당신의 목표가 있다면 당신은 반드시 관리자가 되어야 한다'는 의미로, if절이 명령의 조건을 나타내는 필수 조건절 역할을 한다.",
+      "'만약 그것이 당신의 목표라면 당신은 관리자이다'라는 뜻으로, if 조건절이 주절('you are a manager')의 조건을 제시하는 부사절 역할을 한다.",
+      "'만약 그것이 당신의 목표라면 당신은 관리자이다'라는 뜻으로, if절이 앞 문장 전체의 결과를 보충 설명하는 결과 부사절 역할을 한다."
+     ]
+    },
+    {
+     "en": "if it's goals you share with your team,",
+     "correct": 2,
+     "options": [
+      "'그것이 당신의 팀 전체가 공유해야 할 목표라면'이라는 뜻으로, 'goals'를 선행사로 하는 관계부사 절이 'goals'에 대한 부연 설명을 하고 있다.",
+      "'그것이 당신이 팀과 공유하는 목표라면'이라는 뜻으로, 'goals'를 선행사로 하는 주격 관계대명사가 생략된 관계절이 'goals'를 수식한다.",
+      "'그것이 당신이 팀과 공유하는 목표라면'이라는 뜻으로, 'goals'를 선행사로 하는 목적격 관계대명사가 생략된 관계절이 'goals'를 수식한다."
+     ]
+    },
+    {
+     "en": "then you are acting as a leader.",
+     "correct": 0,
+     "options": [
+      "'그때 당신은 리더로서 행동하고 있는 것이다'라는 뜻으로, 앞의 두 번째 if 조건절에 대한 결과를 나타내는 주절이며 'as a leader'는 자격·역할을 나타내는 전치사구이다.",
+      "'그러면 당신은 리더를 행동하게 만들고 있다'는 뜻으로, 'are acting'이 사역 의미를 가진 5형식 구조의 일부로 쓰였다.",
+      "'그때 당신은 리더처럼 행동할 수 있다'는 뜻으로, 'then'이 시간 순서를 나타내며 'as a leader'는 비교 대상을 가리키는 전치사구 역할을 한다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:49:49.500142+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "acaabac0-5abe-41da-923b-05ff9c6e7609",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "original",
+  "order_index": 0,
+  "sentence_en": "Let your answer to this question guide your own thinking about how to acknowledge the contributions of others, while also being sensitive to the fact that not everyone is just like you.",
+  "translation_ko": "모든 사람이 단지 당신과 같지는 않다는 사실에 또한 민감해지면서, 이 질문에 대한 당신의 답이 다른 사람들의 기여를 인정하는 방법에 대한 당신 자신의 생각을 안내하게 하라.",
+  "tags": [
+   "사역동사(let)",
+   "분사구문",
+   "동격절(the fact that)"
+  ],
+  "reason": "사역동사 let+목적어+동사원형 구조, while 분사구문, the fact that 동격절이 한 문장에 집약되어 있어 어순 배열 및 조건 완성형 서술형으로 출제 가능성이 매우 높다.",
+  "payload": {
+   "bank": [
+    "Let your answer",
+    "to this question",
+    "guide your own thinking",
+    "about how to acknowledge",
+    "the contributions of others,",
+    "while also being sensitive",
+    "to the fact that",
+    "not everyone is just like you."
+   ],
+   "parts": [
+    {
+     "en": "Let your answer to this question",
+     "correct": 2,
+     "options": [
+      "'이 질문에 대한 당신의 답'이 전치사 to의 목적어로 쓰여 간접목적어 위치에 놓인 명사구이다.",
+      "'이 질문에 대한 당신의 답'이 let의 주어 역할을 하며, let이 수동태로 쓰인 문장의 첫 부분이다.",
+      "'이 질문에 대한 당신의 답'이 사역동사 let의 목적어 역할을 하며, 뒤에 목적격보어(동사원형)가 이어지는 5형식 구조를 이끈다."
+     ]
+    },
+    {
+     "en": "guide your own thinking about how to acknowledge the contributions of others,",
+     "correct": 0,
+     "options": [
+      "사역동사 let의 목적격보어로 쓰인 동사원형 guide가 '다른 사람들의 기여를 인정하는 방법에 대한 당신 자신의 생각을 안내하다'는 의미로 핵심 술어 기능을 한다.",
+      "guide는 현재분사로 쓰여 your own thinking을 후치 수식하며 '안내하고 있는 생각'이라는 의미를 나타낸다.",
+      "guide는 to부정사의 원형으로 쓰여 목적을 나타내며 '생각을 안내하기 위해'라는 부사적 의미로 기능한다."
+     ]
+    },
+    {
+     "en": "while also being sensitive",
+     "correct": 2,
+     "options": [
+      "while also being sensitive에서 while은 양보 접속사로 쓰여 '민감함에도 불구하고'라는 대조의 의미를 나타낸다.",
+      "while also being sensitive는 결과를 나타내는 분사구문으로 '결국 민감해지게 되면서'라는 의미로 주절 뒤의 결과를 설명한다.",
+      "while이 이끄는 분사구문으로 주절의 행위와 동시에 일어나는 상황을 나타내며, '또한 민감한 상태를 유지하면서'라는 부대상황을 표현한다."
+     ]
+    },
+    {
+     "en": "to the fact that not everyone is just like you.",
+     "correct": 1,
+     "options": [
+      "to the fact that절에서 not everyone은 전체부정으로 '아무도 당신과 같지 않다'는 의미를 나타낸다.",
+      "sensitive의 형용사적 보어를 완성하는 전치사구로, that절은 the fact와 동격을 이루어 '모든 사람이 단지 당신과 똑같지는 않다는 사실'을 구체화한다.",
+      "to the fact that절에서 that은 관계대명사로 쓰여 선행사 the fact를 수식하며 '당신과 같은 그 사실'을 가리킨다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:50:26.253498+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ },
+ {
+  "id": "da22764b-66dc-4baa-a5e6-5a30a1613b73",
+  "passage_id": "3ff0751c-d17c-412a-8235-b90255fc6d30",
+  "kind": "summary",
+  "order_index": 1,
+  "sentence_en": "Leaders should personalize recognition by understanding each individual's preferences and staying aware that people differ from one another.",
+  "translation_ko": "리더는 각 개인의 선호도를 이해하고 사람들이 서로 다르다는 것을 인식함으로써 인정을 개인화해야 한다.",
+  "tags": [
+   "요약문",
+   "동명사구",
+   "주제문"
+  ],
+  "reason": "지문 전체의 핵심 주장인 '개인 맞춤형 인정'과 '개인차 인식'을 한 문장으로 압축하여 조건(단어 수, 주어진 단어 활용)을 붙인 요약 서술형으로 출제하기에 적합하다.",
+  "payload": {
+   "bank": [
+    "Leaders should personalize recognition",
+    "by understanding",
+    "each individual's preferences",
+    "and staying aware",
+    "that people differ",
+    "from one another."
+   ],
+   "parts": [
+    {
+     "en": "Leaders should personalize recognition",
+     "correct": 2,
+     "options": [
+      "Leaders should personalize recognition에서 personalize는 형용사로 쓰여 recognition을 수식하며 '개인적인 인정'이라는 명사구를 형성한다.",
+      "Leaders should personalize recognition은 '리더가 개인화된 인정을 받아야 한다'는 수동의 의미로 리더가 인정의 대상임을 나타낸다.",
+      "문장의 주절로 '리더는 인정을 개인화해야 한다'는 지문 전체의 핵심 주장을 담은 주어+조동사+동사+목적어 구조이다."
+     ]
+    },
+    {
+     "en": "by understanding each individual's preferences",
+     "correct": 1,
+     "options": [
+      "by understanding each individual's preferences는 목적을 나타내는 부사구로 '각 개인의 선호도를 이해하기 위해'라는 의미를 가진다.",
+      "수단을 나타내는 전치사 by에 동명사구가 이어져 '각 개인의 선호도를 이해함으로써'라는 방법을 설명한다.",
+      "by understanding each individual's preferences에서 each individual's는 복수 주어를 수식하여 '모든 개인들의 공통 선호도'를 의미한다."
+     ]
+    },
+    {
+     "en": "and staying aware",
+     "correct": 2,
+     "options": [
+      "and staying aware는 결과를 나타내는 분사구문으로 앞 행동의 결과로 '결국 인식하게 되는' 상태를 설명한다.",
+      "and staying aware에서 staying은 보어를 취하는 연결동사로 독립적인 절을 이끌며 주어는 each individual이다.",
+      "and로 연결된 병렬 동명사구의 일부로 by에 함께 걸려 '인식하고 있음으로써'라는 또 다른 수단을 나타낸다."
+     ]
+    },
+    {
+     "en": "that people differ from one another.",
+     "correct": 1,
+     "options": [
+      "that people differ from one another는 관계대명사절로 앞의 awareness를 수식하며 '서로 다른 사람들에 대한 인식'을 의미한다.",
+      "staying aware의 목적어로 쓰인 that절로 '사람들이 서로 다르다는 것'을 인식의 내용으로 제시한다.",
+      "that people differ from one another에서 from one another는 비교 대상을 나타내어 '다른 누군가보다 더 다르다'는 비교의 의미를 가진다."
+     ]
+    }
+   ]
+  },
+  "is_published": false,
+  "created_at": "2026-12-02T10:50:26.253498+00:00",
+  "hi_naesin_passages": {
+   "book_name": "올림포스 영어독해 9대 변별"
+  }
+ }
+]

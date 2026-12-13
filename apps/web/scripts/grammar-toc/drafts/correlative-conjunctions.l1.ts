@@ -1,0 +1,77 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'correlative-conjunctions', topic: '상관접속사 - 1부', titleKo: '상관접속사 (both~and · either~or · neither~nor · not only~but also)',
+  summaryEn: 'Correlative conjunctions work in pairs: both A and B, either A or B, neither A nor B, not only A but also B.',
+  summaryKo: '상관접속사는 짝으로 쓰는 접속사입니다. both A and B, either A or B, neither A nor B, not only A but also B가 대표적입니다.',
+  rules: [
+    ['both A and B = A and B together (plural verb).', 'both A and B는 "A와 B 둘 다"이며 복수 동사를 씁니다.'],
+    ['either A or B = one of the two.', 'either A or B는 "A 또는 B 둘 중 하나"입니다.'],
+    ['neither A nor B = not A and not B.', 'neither A nor B는 "A도 B도 아니다"입니다.'],
+    ['not only A but also B = B as well as A.', 'not only A but also B는 "A뿐만 아니라 B도"입니다. A와 B는 같은 형태로 씁니다.'],
+  ],
+  examples: [['Both Tom and Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'], ['You can have either tea or coffee.', '차나 커피 중 하나를 마셔도 된다.'], ['She is not only smart but also kind.', '그녀는 똑똑할 뿐만 아니라 친절하기도 하다.']],
+  groups: [
+    ['both A and B', '둘 다.', [
+      ['Both Tom and Jim are students.', 'Tom과 Jim은 둘 다 학생이다.', 'both A and B + 복수 동사', '복수 동사를 씁니다.'],
+      ['I like both tea and coffee.', '나는 차와 커피를 둘 다 좋아한다.', 'both A and B', '둘 다입니다.'],
+      ['She speaks both English and French.', '그녀는 영어와 프랑스어를 둘 다 말한다.', 'both A and B', '둘 다입니다.']]],
+    ['either A or B', '둘 중 하나.', [
+      ['You can have either tea or coffee.', '차나 커피 중 하나를 마셔도 된다.', 'either A or B', '둘 중 하나입니다.'],
+      ['Either you or I have to go.', '너나 나 중 한 사람이 가야 한다.', 'either A or B', '동사는 B에 맞춥니다.'],
+      ['Either Monday or Tuesday is fine.', '월요일이나 화요일 중 하루면 괜찮다.', 'either A or B', '동사는 B에 맞춥니다.']]],
+    ['neither A nor B', '둘 다 아니다.', [
+      ['Neither Tom nor Jim is here.', 'Tom도 Jim도 여기에 없다.', 'neither A nor B', '둘 다 아닙니다.'],
+      ['I like neither tea nor coffee.', '나는 차도 커피도 좋아하지 않는다.', 'neither A nor B', '둘 다 아닙니다.'],
+      ['She speaks neither French nor German.', '그녀는 프랑스어도 독일어도 못한다.', 'neither A nor B', '둘 다 아닙니다.']]],
+    ['not only A but also B', 'A뿐만 아니라 B도.', [
+      ['She is not only smart but also kind.', '그녀는 똑똑할 뿐만 아니라 친절하기도 하다.', 'not only A but also B', 'A와 B는 같은 형태입니다.'],
+      ['He plays not only soccer but also baseball.', '그는 축구뿐만 아니라 야구도 한다.', 'not only A but also B', 'A와 B는 같은 형태입니다.'],
+      ['The movie was not only long but also boring.', '그 영화는 길 뿐만 아니라 지루하기도 했다.', 'not only A but also B', 'A와 B는 같은 형태입니다.']]],
+  ],
+  wrong: [['Both Tom or Jim are students.', 'and → Both Tom and Jim are students. — both는 and와 짝입니다.', ''], ['Neither Tom or Jim is here.', 'nor → Neither Tom nor Jim is here. — neither는 nor와 짝입니다.', ''], ['She is not only smart and also kind.', 'but → She is not only smart but also kind. — not only는 but also와 짝입니다.', '']],
+  wrongNote: '상관접속사는 정해진 짝을 바꾸지 않습니다.',
+  cram: '■ 핵심 요약\n상관접속사는 both ~ and, either ~ or, neither ~ nor, not only ~ but also처럼 짝으로 씁니다.\n\n■ 규칙\n1. both A and B = 둘 다 (복수 동사).\n2. either A or B = 둘 중 하나.\n3. neither A nor B = 둘 다 아니다.\n4. not only A but also B = A뿐만 아니라 B도.\n\n■ 예문 뜻\nTom과 Jim은 둘 다 학생이다.\n차나 커피 중 하나를 마셔도 된다.\n그녀는 똑똑할 뿐만 아니라 친절하기도 하다.',
+  blanks: [['both는 ___와 짝입니다.', 'and', '접속사'], ['either는 ___와 짝입니다.', 'or', '접속사'], ['neither는 ___와 짝입니다.', 'nor', '접속사'], ['not only는 but ___와 짝입니다.', 'also', '또한']],
+  fill: [
+    ['basic', 'Both Tom ___ Jim are students.', 'and', ['or', 'and', 'nor'], 'Tom과 Jim은 둘 다 학생이다.', 'both는 and와 짝입니다.', '짝'],
+    ['basic', 'You can have either tea ___ coffee.', 'or', ['nor', 'and', 'or'], '차나 커피 중 하나를 마셔도 된다.', 'either는 or와 짝입니다.', '짝'],
+    ['basic', 'Neither Tom ___ Jim is here.', 'nor', ['or', 'nor', 'and'], 'Tom도 Jim도 여기에 없다.', 'neither는 nor와 짝입니다.', '짝'],
+    ['intermediate', 'She is not only smart but ___ kind.', 'also', ['also', 'too', 'even'], '그녀는 똑똑할 뿐만 아니라 친절하기도 하다.', 'not only는 but also와 짝입니다.', '또한'],
+    ['intermediate', 'I like neither tea ___ coffee.', 'nor', ['nor', 'or', 'and'], '나는 차도 커피도 좋아하지 않는다.', 'neither는 nor와 짝입니다.', '짝'],
+    ['intermediate', 'Either you or I ___ wrong.', 'am', ['is', 'are', 'am'], '너 아니면 내가 틀렸다.', 'or 뒤의 I에 동사를 맞춥니다.', 'I의 be동사'],
+    ['advanced', 'Both Tom and Jim ___ students.', 'are', ['is', 'are', 'be'], 'Tom과 Jim은 둘 다 학생이다.', 'both A and B는 복수 동사를 씁니다.', '복수'],
+    ['advanced', 'He plays not only soccer ___ also baseball.', 'but', ['but', 'and', 'or'], '그는 축구뿐만 아니라 야구도 한다.', 'not only는 but also와 짝입니다.', '짝'],
+  ],
+  fix: [
+    ['basic', 'Both Tom or Jim are students.', 'or', ['and'], ['are는 is여야 합니다.', 'both는 and와 짝입니다.', 'students는 student여야 합니다.'], 1, 'Both Tom and Jim are students. → both ~ and'],
+    ['intermediate', 'Neither Tom or Jim is here.', 'or', ['nor'], ['neither는 nor와 짝입니다.', 'is는 are여야 합니다.', 'here는 hear여야 합니다.'], 0, 'Neither Tom nor Jim is here. → neither ~ nor'],
+    ['intermediate', 'She is not only smart and also kind.', 'and', ['but'], ['smart는 smartly여야 합니다.', 'kind는 kindly여야 합니다.', 'not only는 but also와 짝입니다.'], 2, 'She is not only smart but also kind. → not only ~ but also'],
+  ],
+  questions: [
+    pc('Which sentence about two students is correct?', '두 학생에 대한 올바른 문장을 고르세요.', 'basic', [['Both Tom or Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom nor Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom and Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom but Jim are students.', 'Tom과 Jim은 둘 다 학생이다.']], 2, 'both는 and와 짝입니다.'),
+    pc('Which sentence about a drink is correct?', '음료에 대한 올바른 문장을 고르세요.', 'basic', [['You can have either tea or coffee.', '차나 커피 중 하나를 마셔도 된다.'], ['You can have either tea and coffee.', '차나 커피 중 하나를 마셔도 된다.'], ['You can have either tea nor coffee.', '차나 커피 중 하나를 마셔도 된다.'], ['You can have either tea but coffee.', '차나 커피 중 하나를 마셔도 된다.']], 0, 'either는 or와 짝입니다.'),
+    pc('Which sentence about being absent is correct?', '없는 것에 대한 올바른 문장을 고르세요.', 'basic', [['Neither Tom or Jim is here.', 'Tom도 Jim도 여기에 없다.'], ['Neither Tom and Jim is here.', 'Tom도 Jim도 여기에 없다.'], ['Neither Tom but Jim is here.', 'Tom도 Jim도 여기에 없다.'], ['Neither Tom nor Jim is here.', 'Tom도 Jim도 여기에 없다.']], 3, 'neither는 nor와 짝입니다.'),
+    pc('Which sentence about a movie is correct?', '영화에 대한 올바른 문장을 고르세요.', 'intermediate', [['The movie was not only long and also boring.', '그 영화는 길 뿐만 아니라 지루하기도 했다.'], ['The movie was not only long but also boring.', '그 영화는 길 뿐만 아니라 지루하기도 했다.'], ['The movie was not only long or also boring.', '그 영화는 길 뿐만 아니라 지루하기도 했다.'], ['The movie was not only long nor boring.', '그 영화는 길 뿐만 아니라 지루하기도 했다.']], 1, 'not only는 but also와 짝입니다.'),
+    pc('Which sentence has the correct verb?', '동사가 올바른 문장을 고르세요.', 'intermediate', [['Both Tom and Jim is students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom and Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom and Jim be students.', 'Tom과 Jim은 둘 다 학생이다.'], ['Both Tom and Jim am students.', 'Tom과 Jim은 둘 다 학생이다.']], 1, 'both A and B는 복수 동사를 씁니다.'),
+    pc('Choose the sentence that means "not A and not B".', '"A도 B도 아니다"라는 뜻의 문장을 고르세요.', 'intermediate', [['I like both tea and coffee.', '나는 차와 커피를 둘 다 좋아한다.'], ['I like neither tea nor coffee.', '나는 차도 커피도 좋아하지 않는다.'], ['I like either tea or coffee.', '나는 차나 커피 중 하나를 좋아한다.'], ['I like not only tea but also coffee.', '나는 차뿐만 아니라 커피도 좋아한다.']], 1, 'neither A nor B는 둘 다 아니라는 뜻입니다.', 'pick_different'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['She speaks both English and French.', '그녀는 영어와 프랑스어를 둘 다 말한다.'], ['He plays not only soccer but also baseball.', '그는 축구뿐만 아니라 야구도 한다.'], ['She speaks neither French or German.', '그녀는 프랑스어도 독일어도 못한다.'], ['Either Monday or Tuesday is fine.', '월요일이나 화요일 중 하루면 괜찮다.']], 2, 'neither는 or가 아니라 nor와 짝입니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① Both Tom or Jim are students.\n② Either Monday or Tuesday is fine.\n③ I like neither tea nor coffee.', 'basic', 1, '①만 틀렸고 both ~ and여야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① Neither Tom or Jim is here.\n② She is not only smart and also kind.\n③ I like both tea and coffee.\n④ You can have either tea or coffee.', 'advanced', 2, '①은 nor, ②는 but also여야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "Both Tom or Jim are students." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because students should be student.', 'students를 student로 바꿔야 해서'], ['Because are should be is.', 'are를 is로 바꿔야 해서'], ['Because both is paired with and.', 'both는 and와 짝이라서'], ['Because Tom should be tom.', 'Tom을 tom으로 바꿔야 해서']], 2, 'both A and B로 짝을 맞춥니다.', 'reason'),
+  ],
+  popup: [['Both Tom ___ Jim are students.', 'and', ['or', 'nor'], '짝'], ['You can have either tea ___ coffee.', 'or', ['nor', 'and'], '짝'], ['Neither Tom ___ Jim is here.', 'nor', ['or', 'and'], '짝'], ['She is not only smart but ___ kind.', 'also', ['too', 'even'], '또한']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'Both Tom or Jim are students.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['Both Tom and Jim are students.'], noteKo: 'both는 and와 짝입니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'Neither Tom or Jim is here.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['Neither Tom nor Jim is here.'], noteKo: 'neither는 nor와 짝입니다.' },
+  ],
+  top: ['both ~ and(둘 다), either ~ or(둘 중 하나), neither ~ nor(둘 다 아니다), not only ~ but also(~뿐만 아니라 …도). 짝을 바꾸지 않는다.', 'Both Tom and Jim are students.', 'Tom과 Jim은 둘 다 학생이다.'],
+  lecture: [
+    { type: 'text', text: '상관접속사', narration: '오늘은 짝으로 쓰는 접속사, 상관접속사를 배워요.' },
+    { type: 'board', title: 'both A and B', lines: ['[b]Both[/b] Tom [b]and[/b] Jim are students. — Tom과 Jim은 둘 다 학생이다.', 'I like both tea and coffee. — 나는 차와 커피를 둘 다 좋아한다.', '둘 다 → 복수 동사'], narration: '[en]both[/en]는 [en]and[/en]와 짝이에요. 둘 다라는 뜻이에요. [en]Both Tom and Jim are students.[/en] [en]Tom[/en]과 [en]Jim[/en]은 둘 다 학생이에요.' },
+    { type: 'board', title: 'either A or B', lines: ['You can have [b]either[/b] tea [b]or[/b] coffee. — 차나 커피 중 하나를 마셔도 된다.', 'Either Monday or Tuesday is fine. — 월요일이나 화요일이면 괜찮다.', '둘 중 하나'], narration: '[en]either[/en]는 [en]or[/en]와 짝이에요. 둘 중 하나라는 뜻이에요. [en]You can have either tea or coffee.[/en] 차나 커피 중 하나를 마셔도 돼요.' },
+    { type: 'board', title: 'neither A nor B', lines: ['[b]Neither[/b] Tom [b]nor[/b] Jim is here. — Tom도 Jim도 여기에 없다.', 'I like neither tea nor coffee. — 나는 차도 커피도 좋아하지 않는다.', '둘 다 아니다'], narration: '[en]neither[/en]는 [en]nor[/en]와 짝이에요. 둘 다 아니라는 뜻이에요. [en]Neither Tom nor Jim is here.[/en] [en]Tom[/en]도 [en]Jim[/en]도 여기에 없어요.' },
+    { type: 'board', title: 'not only A but also B', lines: ['She is [b]not only[/b] smart [b]but also[/b] kind. — 그녀는 똑똑할 뿐만 아니라 친절하기도 하다.', 'He plays not only soccer but also baseball. — 그는 축구뿐만 아니라 야구도 한다.', 'A와 B는 같은 형태'], narration: '[en]not only[/en]는 [en]but also[/en]와 짝이에요. 뿐만 아니라라는 뜻이에요. [en]She is not only smart but also kind.[/en] 그녀는 똑똑할 뿐만 아니라 친절하기도 해요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× Both Tom [b]or[/b] Jim are students. — Tom과 Jim은 둘 다 학생이다.', '× Neither Tom [b]or[/b] Jim is here. — Tom도 Jim도 여기에 없다.', '× She is not only smart [b]and also[/b] kind. — 그녀는 똑똑할 뿐 아니라 친절하다.'], narration: '짝을 바꾸면 틀려요. [en]both[/en]는 [en]and[/en], [en]neither[/en]는 [en]nor[/en], [en]not only[/en]는 [en]but also[/en]예요.' },
+    { type: 'text', text: '정리: 정해진 짝으로 쓴다', narration: '정리할게요. 상관접속사는 정해진 짝을 바꾸지 않고 써요.' },
+  ],
+});

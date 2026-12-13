@@ -1,0 +1,77 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'adverb-clauses', topic: '부사절 접속사 - 1부', titleKo: '부사절 접속사 (시간·조건·원인·양보)',
+  summaryEn: 'Adverb clauses give time (when, after, before), condition (if, unless), reason (because, since), and contrast (although).',
+  summaryKo: '부사절은 시간(when, after, before), 조건(if, unless), 원인(because, since), 양보(although) 등의 의미를 더해 줍니다.',
+  rules: [
+    ['Time: when, while, after, before.', '시간은 when, after, before 등으로 나타냅니다.'],
+    ['Condition: if, unless (= if not).', '조건은 if(만약 ~라면), unless(~하지 않는다면)입니다.'],
+    ['Reason: because, since, as.', '원인은 because, since, as(~때문에)로 나타냅니다.'],
+    ['Contrast: although, though, even though. Do not add but.', '양보는 although, though(~이지만)이며, 뒤에 but을 함께 쓰지 않습니다.'],
+  ],
+  examples: [['When I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.'], ['If it rains, we will stay home.', '비가 오면 우리는 집에 있을 것이다.'], ['Although he is rich, he is not happy.', '그는 부유하지만 행복하지 않다.']],
+  groups: [
+    ['시간', 'when, after, before.', [
+      ['When I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.', 'When + 주어 + 동사', '때를 나타냅니다.'],
+      ['I will call you after I get home.', '집에 도착한 후에 너에게 전화할게.', 'after + 주어 + 현재시제', '시간절은 현재시제로 미래를 나타냅니다.'],
+      ['Wash your hands before you eat.', '먹기 전에 손을 씻어라.', 'before + 주어 + 동사', '때를 나타냅니다.']]],
+    ['조건', 'if, unless.', [
+      ['If it rains, we will stay home.', '비가 오면 우리는 집에 있을 것이다.', 'If + 현재시제, will + 동사원형', '조건절은 현재시제를 씁니다.'],
+      ['Unless you hurry, you will be late.', '서두르지 않으면 너는 늦을 것이다.', 'Unless = If ~ not', '이미 부정의 뜻이 있습니다.'],
+      ['I will help you if you ask.', '네가 부탁하면 도와줄게.', 'if + 주어 + 현재시제', '조건절은 현재시제를 씁니다.']]],
+    ['원인', 'because, since, as.', [
+      ['I stayed home because I was sick.', '나는 아파서 집에 있었다.', 'because + 주어 + 동사', '이유를 나타냅니다.'],
+      ['Since it was late, we went home.', '늦었기 때문에 우리는 집에 갔다.', 'Since + 주어 + 동사', '이유를 나타냅니다.'],
+      ['As he was tired, he slept early.', '그는 피곤해서 일찍 잤다.', 'As + 주어 + 동사', '이유를 나타냅니다.']]],
+    ['양보', 'although, though.', [
+      ['Although he is rich, he is not happy.', '그는 부유하지만 행복하지 않다.', 'Although + 주어 + 동사', '반대되는 내용입니다.'],
+      ['Though it was cold, we went out.', '추웠지만 우리는 외출했다.', 'Though + 주어 + 동사', '반대되는 내용입니다.'],
+      ['Even though she studied hard, she failed.', '그녀는 열심히 공부했지만 실패했다.', 'Even though + 주어 + 동사', '반대되는 내용입니다.']]],
+  ],
+  wrong: [['I stayed home so I was sick.', 'because → I stayed home because I was sick. — 이유는 because입니다.', ''], ['Because he is rich, he is not happy.', 'Although → Although he is rich, he is not happy. — 부유하지만 행복하지 않다는 반대 내용입니다.', ''], ['While I arrived, he was sleeping.', 'When → When I arrived, he was sleeping. — 도착은 한 순간이므로 When입니다.', '']],
+  wrongNote: '의미에 맞는 접속사를 고르고, 시간·조건절에는 현재시제를 씁니다.',
+  cram: '■ 핵심 요약\n부사절은 시간, 조건, 원인, 양보의 뜻을 더하는 접속사로 시작합니다.\n\n■ 규칙\n1. 시간: when, after, before.\n2. 조건: if, unless.\n3. 원인: because, since, as.\n4. 양보: although, though (but과 함께 쓰지 않는다).\n\n■ 예문 뜻\n내가 도착했을 때 그는 자고 있었다.\n비가 오면 우리는 집에 있을 것이다.\n그는 부유하지만 행복하지 않다.',
+  blanks: [['"~할 때"는 ___입니다.', 'when', '시간'], ['"~하지 않는다면"은 ___입니다.', 'unless', '조건'], ['"~때문에"는 ___입니다.', 'because', '원인'], ['"~이지만"은 ___입니다.', 'although', '양보']],
+  fill: [
+    ['basic', '___ I arrived, he was sleeping.', 'When', ['When', 'If', 'Although'], '내가 도착했을 때 그는 자고 있었다.', '때를 나타내는 접속사는 When입니다.', '~할 때'],
+    ['basic', '___ it rains, we will stay home.', 'If', ['Although', 'If', 'Because'], '비가 오면 우리는 집에 있을 것이다.', '조건은 If입니다.', '만약'],
+    ['basic', 'I stayed home ___ I was sick.', 'because', ['although', 'unless', 'because'], '나는 아파서 집에 있었다.', '이유는 because입니다.', '~때문에'],
+    ['intermediate', '___ he is rich, he is not happy.', 'Although', ['Because', 'Although', 'If'], '그는 부유하지만 행복하지 않다.', '반대되는 내용은 Although입니다.', '~이지만'],
+    ['intermediate', 'Wash your hands ___ you eat.', 'before', ['before', 'because', 'although'], '먹기 전에 손을 씻어라.', '"~하기 전에"는 before입니다.', '~전에'],
+    ['intermediate', '___ you hurry, you will be late.', 'Unless', ['Unless', 'Because', 'If'], '서두르지 않으면 너는 늦을 것이다.', 'Unless는 "~하지 않으면"입니다.', '~하지 않으면'],
+    ['advanced', 'I will call you after I ___ home.', 'get', ['will get', 'get', 'got'], '집에 도착한 후에 너에게 전화할게.', '시간절은 현재시제로 미래를 나타냅니다.', '현재시제'],
+    ['advanced', '___ it was late, we went home.', 'Since', ['Although', 'If', 'Since'], '늦었기 때문에 우리는 집에 갔다.', 'Since는 "~때문에"입니다.', '~때문에'],
+  ],
+  fix: [
+    ['basic', 'I stayed home so I was sick.', 'so', ['because'], ['stayed는 stay여야 합니다.', '이유는 because로 연결합니다.', 'sick은 sickly여야 합니다.'], 1, 'I stayed home because I was sick. → because = 이유'],
+    ['intermediate', 'Because he is rich, he is not happy.', 'Because', ['Although'], ['반대되는 내용은 Although를 씁니다.', 'rich는 richly여야 합니다.', 'happy는 happily여야 합니다.'], 0, 'Although he is rich, he is not happy. → although = 양보'],
+    ['intermediate', 'While I arrived, he was sleeping.', 'While', ['When'], ['arrived는 arrive여야 합니다.', 'sleeping은 sleep이어야 합니다.', '도착은 한 순간이므로 When을 씁니다.'], 2, 'When I arrived, he was sleeping. → When = 한 시점'],
+  ],
+  questions: [
+    pc('Which sentence about arriving is correct?', '도착에 대한 올바른 문장을 고르세요.', 'basic', [['If I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.'], ['Although I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.'], ['When I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.'], ['Unless I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.']], 2, '때를 나타내는 접속사는 When입니다.'),
+    pc('Which sentence about rain is correct?', '비에 대한 올바른 문장을 고르세요.', 'basic', [['If it rains, we will stay home.', '비가 오면 우리는 집에 있을 것이다.'], ['If it will rain, we will stay home.', '비가 오면 우리는 집에 있을 것이다.'], ['Although it rains, we will stay home.', '비가 오면 우리는 집에 있을 것이다.'], ['Unless it rains, we will stay home.', '비가 오면 우리는 집에 있을 것이다.']], 0, '조건절에는 현재시제를 씁니다.'),
+    pc('Which sentence about being sick is correct?', '아픈 것에 대한 올바른 문장을 고르세요.', 'basic', [['I stayed home so I was sick.', '나는 아파서 집에 있었다.'], ['I stayed home although I was sick.', '나는 아파서 집에 있었다.'], ['I stayed home unless I was sick.', '나는 아파서 집에 있었다.'], ['I stayed home because I was sick.', '나는 아파서 집에 있었다.']], 3, '이유는 because입니다.'),
+    pc('Which sentence about being rich is correct?', '부유함에 대한 올바른 문장을 고르세요.', 'intermediate', [['Although he is rich, but he is not happy.', '그는 부유하지만 행복하지 않다.'], ['Although he is rich, he is not happy.', '그는 부유하지만 행복하지 않다.'], ['Because he is rich, he is not happy.', '그는 부유하지만 행복하지 않다.'], ['If he is rich, he is not happy.', '그는 부유하지만 행복하지 않다.']], 1, 'although와 but은 함께 쓰지 않습니다.'),
+    pc('Which sentence means "If you do not hurry, you will be late"?', '"서두르지 않으면 늦을 것이다"는 뜻의 문장을 고르세요.', 'intermediate', [['Unless you hurry, you will be late.', '서두르지 않으면 너는 늦을 것이다.'], ['Unless you don\'t hurry, you will be late.', '서두르지 않으면 너는 늦을 것이다.'], ['If you hurry, you will be late.', '서두르면 너는 늦을 것이다.'], ['Although you hurry, you will be late.', '서두르지만 너는 늦을 것이다.']], 0, 'Unless에 이미 부정의 뜻이 있습니다.'),
+    pc('Choose the sentence that shows a reason.', '이유를 나타내는 문장을 고르세요.', 'intermediate', [['Wash your hands before you eat.', '먹기 전에 손을 씻어라.'], ['Since it was late, we went home.', '늦었기 때문에 우리는 집에 갔다.'], ['Though it was cold, we went out.', '추웠지만 우리는 외출했다.'], ['I will help you if you ask.', '네가 부탁하면 도와줄게.']], 1, 'Since는 이유를 나타냅니다.', 'pick_different'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['Even though she studied hard, she failed.', '그녀는 열심히 공부했지만 실패했다.'], ['As he was tired, he slept early.', '그는 피곤해서 일찍 잤다.'], ['I will call you after I will get home.', '집에 도착한 후에 너에게 전화할게.'], ['Wash your hands before you eat.', '먹기 전에 손을 씻어라.']], 2, '시간절에서는 will 대신 현재시제를 써야 합니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① I stayed home so I was sick.\n② Since it was late, we went home.\n③ If it rains, we will stay home.', 'basic', 1, '①만 틀렸고 because여야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① Because he is rich, he is not happy.\n② While I arrived, he was sleeping.\n③ Though it was cold, we went out.\n④ I will help you if you ask.', 'advanced', 2, '①은 Although, ②는 When이어야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "Because he is rich, he is not happy." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because rich should be richly.', 'rich를 richly로 바꿔야 해서'], ['Because the two ideas contrast, so although is needed.', '두 내용이 반대라서 although가 필요해서'], ['Because happy should be happily.', 'happy를 happily로 바꿔야 해서'], ['Because he should be him.', 'he를 him으로 바꿔야 해서']], 1, '반대되는 내용은 although로 연결합니다.', 'reason'),
+  ],
+  popup: [['___ I arrived, he was sleeping.', 'When', ['If', 'Although'], '~할 때'], ['___ it rains, we will stay home.', 'If', ['Although', 'Because'], '만약'], ['I stayed home ___ I was sick.', 'because', ['although', 'unless'], '~때문에'], ['___ he is rich, he is not happy.', 'Although', ['Because', 'If'], '~이지만']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'I stayed home so I was sick.', promptKo: '"나는 아파서 집에 있었다"라는 뜻이 되도록 바르게 고쳐 쓰시오.', answers: ['I stayed home because I was sick.'], noteKo: '이유는 because로 연결합니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'Because he is rich, he is not happy.', promptKo: '"그는 부유하지만 행복하지 않다"라는 뜻이 되도록 바르게 고쳐 쓰시오.', answers: ['Although he is rich, he is not happy.'], noteKo: '반대되는 내용은 although로 연결합니다.' },
+  ],
+  top: ['시간 when·after·before, 조건 if·unless, 원인 because·since·as, 양보 although·though. 시간·조건절은 현재시제로 미래를 나타내고, although와 but은 함께 쓰지 않는다.', 'When I arrived, he was sleeping.', '내가 도착했을 때 그는 자고 있었다.'],
+  lecture: [
+    { type: 'text', text: '부사절 접속사', narration: '오늘은 시간, 조건, 원인, 양보를 나타내는 접속사를 배워요.' },
+    { type: 'board', title: '시간', lines: ['[b]When[/b] I arrived, he was sleeping. — 내가 도착했을 때 그는 자고 있었다.', 'I will call you [b]after[/b] I get home. — 집에 도착한 후에 전화할게.', '시간절은 현재시제'], narration: '[en]when[/en], [en]after[/en], [en]before[/en]는 때를 나타내요. 시간절에서는 미래도 현재시제로 써요. [en]I will call you after I get home.[/en] 집에 도착한 후에 전화할게요.' },
+    { type: 'board', title: '조건', lines: ['[b]If[/b] it rains, we will stay home. — 비가 오면 우리는 집에 있을 것이다.', '[b]Unless[/b] you hurry, you will be late. — 서두르지 않으면 늦을 것이다.', 'unless = if ~ not'], narration: '[en]if[/en]는 만약, [en]unless[/en]는 하지 않으면이에요. [en]Unless you hurry, you will be late.[/en] 서두르지 않으면 늦을 거예요.' },
+    { type: 'board', title: '원인', lines: ['I stayed home [b]because[/b] I was sick. — 나는 아파서 집에 있었다.', '[b]Since[/b] it was late, we went home. — 늦었기 때문에 집에 갔다.', 'As he was tired, he slept early. — 피곤해서 일찍 잤다.'], narration: '[en]because[/en], [en]since[/en], [en]as[/en]는 이유를 나타내요. [en]I stayed home because I was sick.[/en] 나는 아파서 집에 있었어요.' },
+    { type: 'board', title: '양보', lines: ['[b]Although[/b] he is rich, he is not happy. — 그는 부유하지만 행복하지 않다.', '[b]Though[/b] it was cold, we went out. — 추웠지만 외출했다.', 'but과 함께 쓰지 않는다'], narration: '[en]although[/en]와 [en]though[/en]는 이지만이라는 뜻이에요. [en]but[/en]과 함께 쓰지 않아요. [en]Although he is rich, he is not happy.[/en] 그는 부유하지만 행복하지 않아요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× I stayed home [b]so[/b] I was sick. — 나는 아파서 집에 있었다.', '× [b]Because[/b] he is rich, he is not happy. — 그는 부유하지만 행복하지 않다.', '× [b]While[/b] I arrived, he was sleeping. — 내가 도착했을 때 그는 자고 있었다.'], narration: '이유는 [en]because[/en], 반대는 [en]although[/en]예요. 한 순간에 일어난 일에는 [en]when[/en]을 써요.' },
+    { type: 'text', text: '정리: 시간 · 조건 · 원인 · 양보', narration: '정리할게요. 뜻에 맞는 접속사를 골라 써요.' },
+  ],
+});

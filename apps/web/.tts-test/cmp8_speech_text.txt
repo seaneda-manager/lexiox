@@ -1,0 +1,5 @@
+narration(자막):
+조동사 뒤에는 주어의 인칭과 상관없이 항상 동사원형이에요. [en]s[/en]를 붙인 [en]plays[/en], 과거형 [en]swam[/en], [en]ing[/en]형 [en]going[/en]은 모두 틀려요. 조동사 자체에 [en]s[/en]를 붙인 [en]cans[/en], [en]mays[/en]도 틀려요.
+
+speech(음성):
+조동사 뒤에는 주어의 인칭과 상관없이 항상 동사원형이에요. 에스를 붙인 plays, 과거형 swam, ing형 going은 모두 틀려요. 조동사 자체에 에스를 붙인 cans, mays도 틀려요.

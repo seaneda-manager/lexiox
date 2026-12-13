@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServiceSupabase } from '@/lib/supabase/service';
 import { buildInspirationBlock } from '@/lib/topicPool';
 
@@ -14,11 +16,11 @@ type Bucket = 'build_sentence' | 'email' | 'academic';
 
 const BUCKETS: Bucket[] = ['build_sentence', 'email', 'academic'];
 
-// AI 호출이 실패했을 때만 쓰는 폴백.
+// AI ?몄텧???ㅽ뙣?덉쓣 ?뚮쭔 ?곕뒗 ?대갚.
 const FALLBACK: Record<Bucket, string[]> = {
-  build_sentence: ['수강신청 문의', '기숙사 룸메이트와의 대화', '도서관 자료 대출'],
-  email: ['과제 제출 기한 연장 요청', '교수님께 면담 요청', '수강 철회 문의'],
-  academic: ['온라인 교육의 장점과 단점', '대학 등록금 지원 정책', '캠퍼스 내 자동차 통행 제한'],
+  build_sentence: ['?섍컯?좎껌 臾몄쓽', '湲곗닕??猷몃찓?댄듃??????, '?꾩꽌愿 ?먮즺 ?異?],
+  email: ['怨쇱젣 ?쒖텧 湲고븳 ?곗옣 ?붿껌', '援먯닔?섍퍡 硫대떞 ?붿껌', '?섍컯 泥좏쉶 臾몄쓽'],
+  academic: ['?⑤씪??援먯쑁???μ젏怨??⑥젏', '????깅줉湲?吏???뺤콉', '罹좏띁?????먮룞李??듯뻾 ?쒗븳'],
 };
 
 const KIND_LABEL: Record<Bucket, string> = {
@@ -30,7 +32,7 @@ const KIND_LABEL: Record<Bucket, string> = {
     'an academic discussion question a professor would post for students to argue a position on',
 };
 
-/** 저장된 모든 Writing 시험에서 이미 소비한 주제를 모은다. */
+/** ??λ맂 紐⑤뱺 Writing ?쒗뿕?먯꽌 ?대? ?뚮퉬??二쇱젣瑜?紐⑥??? */
 async function collectUsedTopics(bucket: Bucket): Promise<string[]> {
   const sb = getServiceSupabase();
   const { data, error } = await sb.from('writing_tests').select('payload');
@@ -46,7 +48,7 @@ async function collectUsedTopics(bucket: Bucket): Promise<string[]> {
       continue;
     }
 
-    // 레거시: usedTopics가 없던 시절 저장분은 페이로드에서 되짚어낸다.
+    // ?덇굅?? usedTopics媛 ?녿뜕 ?쒖젅 ??λ텇? ?섏씠濡쒕뱶?먯꽌 ?섏쭦?대궦??
     const items = payload?.items ?? [];
     if (bucket === 'email') {
       const email = items.find((i: any) => i.taskKind === 'email');
@@ -76,7 +78,7 @@ ${buildInspirationBlock(bucket === 'academic' ? 'writingIntegrated' : 'conversat
 - Return ONLY a JSON array of strings, no markdown, no explanation`;
 
   const message = await client.messages.create({
-    model: 'claude-sonnet-4-6',
+    model: getPremiumModel(),
     max_tokens: 500,
     messages: [{ role: 'user', content: prompt }],
   });
@@ -130,3 +132,5 @@ export async function GET(req: Request) {
     });
   }
 }
+
+

@@ -1,8 +1,10 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from "next/server";
 import { getServerSupabase } from "@/lib/supabase/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder' });
 
@@ -19,7 +21,7 @@ export async function POST(req: Request) {
 
     const supabase = await getServerSupabase();
 
-    // 1. 테스트 조회
+    // 1. ?뚯뒪??議고쉶
     const { data: testData, error: testError } = await supabase
       .from("reading_tests_2026")
       .select("payload")
@@ -46,7 +48,7 @@ export async function POST(req: Request) {
       allItems.map((i: any) => i.taskKind)
     );
 
-    // 2. 모든 questions 추출
+    // 2. 紐⑤뱺 questions 異붿텧
     const questions: Array<{
       id: string;
       stem: string;
@@ -56,7 +58,7 @@ export async function POST(req: Request) {
 
     for (const item of allItems) {
       if (item.taskKind === "complete_words") {
-        // complete_words는 스킵
+        // complete_words???ㅽ궢
         continue;
       } else {
         const qs = item.questions || [];
@@ -76,7 +78,7 @@ export async function POST(req: Request) {
 
     console.log("[GENERATE] Total questions found:", questions.length);
 
-    // 3. Claude API로 각 question의 설명 생성
+    // 3. Claude API濡?媛?question???ㅻ챸 ?앹꽦
     const explanations: Array<{
       question_id: string;
       question_interpretation: string;
@@ -101,37 +103,37 @@ export async function POST(req: Request) {
       const correctChoice = q.choices.find((c) => c.isCorrect);
       const incorrectChoices = q.choices.filter((c) => !c.isCorrect);
 
-      const prompt = `당신은 TOEFL Reading 문제의 해설을 작성하는 전문가입니다.
+      const prompt = `?뱀떊? TOEFL Reading 臾몄젣???댁꽕???묒꽦?섎뒗 ?꾨Ц媛?낅땲??
 
-문제:
-문항: ${q.stem}
+臾몄젣:
+臾명빆: ${q.stem}
 
-선택지:
+?좏깮吏:
 ${q.choices.map((c, i) => `${String.fromCharCode(65 + i)}. ${c.text}`).join("\n")}
 
-정답: ${correctChoice?.text || "Unknown"}
+?뺣떟: ${correctChoice?.text || "Unknown"}
 
-다음을 JSON 형식으로 작성해주세요 (한국어):
+?ㅼ쓬??JSON ?뺤떇?쇰줈 ?묒꽦?댁＜?몄슂 (?쒓뎅??:
 {
-  "questionInterpretation": "이 문제가 무엇을 묻는가?",
-  "evidenceInterpretation": "지문에서 정답과 관련된 부분의 해석",
-  "correctChoiceExplanation": "정답이 맞는 이유",
+  "questionInterpretation": "??臾몄젣媛 臾댁뾿??臾삳뒗媛?",
+  "evidenceInterpretation": "吏臾몄뿉???뺣떟怨?愿?⑤맂 遺遺꾩쓽 ?댁꽍",
+  "correctChoiceExplanation": "?뺣떟??留욌뒗 ?댁쑀",
   "incorrectChoices": [
-    {"choiceId": "B", "interpretation": "선택지 해석", "whyWrong": "틀린 이유"}
+    {"choiceId": "B", "interpretation": "?좏깮吏 ?댁꽍", "whyWrong": "?由??댁쑀"}
   ],
-  "vocabularyNotes": {"단어": "정의"},
-  "keyPointSummary": "이 문제의 핵심 근거를 한 문장으로 요약 (학생이 리뷰 화면 팝업 퀴즈에서 정답 보기로 고를 문장)",
-  "keyPointDistractors": ["핵심 근거처럼 보이지만 실제로는 틀린 문장 1", "핵심 근거처럼 보이지만 실제로는 틀린 문장 2"]
+  "vocabularyNotes": {"?⑥뼱": "?뺤쓽"},
+  "keyPointSummary": "??臾몄젣???듭떖 洹쇨굅瑜???臾몄옣?쇰줈 ?붿빟 (?숈깮??由щ럭 ?붾㈃ ?앹뾽 ?댁쫰?먯꽌 ?뺣떟 蹂닿린濡?怨좊? 臾몄옣)",
+  "keyPointDistractors": ["?듭떖 洹쇨굅泥섎읆 蹂댁씠吏留??ㅼ젣濡쒕뒗 ?由?臾몄옣 1", "?듭떖 洹쇨굅泥섎읆 蹂댁씠吏留??ㅼ젣濡쒕뒗 ?由?臾몄옣 2"]
 }
 
-keyPointSummary/keyPointDistractors는 셋 다 비슷한 길이와 문체로 작성해서, 실제로 근거를 이해하지 못하면 헷갈릴 수 있게 만들어주세요 (너무 뻔하게 틀린 보기 금지).
+keyPointSummary/keyPointDistractors??????鍮꾩듂??湲몄씠? 臾몄껜濡??묒꽦?댁꽌, ?ㅼ젣濡?洹쇨굅瑜??댄빐?섏? 紐삵븯硫??룰컝由????덇쾶 留뚮뱾?댁＜?몄슂 (?덈Т 六뷀븯寃??由?蹂닿린 湲덉?).
 
-JSON만 반환하세요.`;
+JSON留?諛섑솚?섏꽭??`;
 
       try {
         console.log(`[GENERATE] Calling Claude API for ${q.id}...`);
         const message = await client.messages.create({
-          model: "claude-opus-5",
+          model: getPremiumModel(),
           max_tokens: 2000,
           messages: [
             {
@@ -152,10 +154,10 @@ JSON만 반환하세요.`;
           content.text.substring(0, 100)
         );
 
-        // JSON 파싱 (마크다운 포맷 처리)
+        // JSON ?뚯떛 (留덊겕?ㅼ슫 ?щ㎎ 泥섎━)
         let jsonStr = content.text.trim();
 
-        // ```json ... ``` 형식 제거
+        // ```json ... ``` ?뺤떇 ?쒓굅
         if (jsonStr.includes("```json")) {
           jsonStr = jsonStr.split("```json")[1].split("```")[0].trim();
         } else if (jsonStr.includes("```")) {
@@ -189,7 +191,7 @@ JSON만 반환하세요.`;
 
     console.log(`[GENERATE] Total explanations generated: ${explanations.length}`);
 
-    // 4. DB에 저장 (upsert)
+    // 4. DB?????(upsert)
     const { error: insertError } = await supabase
       .from("reading_question_explanations")
       .upsert(
@@ -218,7 +220,7 @@ JSON만 반환하세요.`;
     return NextResponse.json({
       ok: true,
       generated: explanations.length,
-      message: `${explanations.length}개 설명 생성 완료`,
+      message: `${explanations.length}媛??ㅻ챸 ?앹꽦 ?꾨즺`,
     });
   } catch (err: any) {
     console.error("[admin/reading/generate-explanations] error:", err);
@@ -228,3 +230,5 @@ JSON만 반환하세요.`;
     );
   }
 }
+
+

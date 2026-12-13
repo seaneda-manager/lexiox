@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServerSupabase } from "@/lib/supabase/server";
 
 export const runtime = "nodejs";
@@ -18,29 +20,29 @@ export async function POST(req: NextRequest) {
     const { mode, content, context } = await req.json();
     // mode: "translate" | "background" | "vocab"
     // content: string (passage HTML stripped, question+answer text, or a single word for "vocab")
-    // context: string, optional — surrounding sentence, only used by "vocab" for accuracy
+    // context: string, optional ??surrounding sentence, only used by "vocab" for accuracy
 
     if (!mode || !content) return NextResponse.json({ error: "mode and content required" }, { status: 400 });
 
     let prompt = "";
     if (mode === "translate") {
-      prompt = `다음 영어 지문을 한국어로 자연스럽게 번역해주세요. 학술적 문체를 유지하고, 단락 구분을 그대로 유지하세요.\n\n${content}`;
+      prompt = `?ㅼ쓬 ?곸뼱 吏臾몄쓣 ?쒓뎅?대줈 ?먯뿰?ㅻ읇寃?踰덉뿭?댁＜?몄슂. ?숈닠??臾몄껜瑜??좎??섍퀬, ?⑤씫 援щ텇??洹몃?濡??좎??섏꽭??\n\n${content}`;
     } else if (mode === "background") {
-      prompt = `다음 TOEFL Reading 문제와 지문 내용에 대해 한국 학생이 이해하기 쉽도록 배경지식을 설명해주세요. 주제 관련 핵심 개념, 역사적 맥락, 과학적 원리 등을 간결하게 (3-5개 bullet point) 설명해주세요.\n\n${content}`;
+      prompt = `?ㅼ쓬 TOEFL Reading 臾몄젣? 吏臾??댁슜??????쒓뎅 ?숈깮???댄빐?섍린 ?쎈룄濡?諛곌꼍吏?앹쓣 ?ㅻ챸?댁＜?몄슂. 二쇱젣 愿???듭떖 媛쒕뀗, ??궗??留λ씫, 怨쇳븰???먮━ ?깆쓣 媛꾧껐?섍쾶 (3-5媛?bullet point) ?ㅻ챸?댁＜?몄슂.\n\n${content}`;
     } else if (mode === "vocab") {
-      prompt = `아래 영어 단어의 이 문맥에서의 뜻을 알려주세요.
+      prompt = `?꾨옒 ?곸뼱 ?⑥뼱????臾몃㎘?먯꽌???살쓣 ?뚮젮二쇱꽭??
 
-단어: ${content}
-문맥 문장: ${context ?? "(문맥 없음)"}
+?⑥뼱: ${content}
+臾몃㎘ 臾몄옣: ${context ?? "(臾몃㎘ ?놁쓬)"}
 
-JSON만 반환하세요 (다른 텍스트 없이):
-{"pos": "품사 약어 (n./v./adj./adv. 등)", "meaning": "한국어 뜻 (간결하게, 이 문맥에 맞는 의미로)"}`;
+JSON留?諛섑솚?섏꽭??(?ㅻⅨ ?띿뒪???놁씠):
+{"pos": "?덉궗 ?쎌뼱 (n./v./adj./adv. ??", "meaning": "?쒓뎅????(媛꾧껐?섍쾶, ??臾몃㎘??留욌뒗 ?섎?濡?"}`;
     } else {
       return NextResponse.json({ error: "Invalid mode" }, { status: 400 });
     }
 
     const message = await anthropic.messages.create({
-      model: "claude-sonnet-5",
+      model: getPremiumModel(),
       max_tokens: mode === "vocab" ? 200 : 1500,
       thinking: { type: "adaptive" },
       messages: [{ role: "user", content: prompt }],
@@ -70,3 +72,5 @@ JSON만 반환하세요 (다른 텍스트 없이):
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+
+

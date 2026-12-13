@@ -1,0 +1,77 @@
+import { mk, pc, cw } from './_h';
+export default mk({
+  conceptKey: 'relative-possessive', topic: '소유격 관계대명사 - 1부', titleKo: '소유격 관계대명사 whose',
+  summaryEn: 'Whose + noun means "of whom / of which". It joins two sentences and shows ownership.',
+  summaryKo: 'whose + 명사는 "~의 …"라는 뜻으로, 두 문장을 연결하면서 소유를 나타냅니다.',
+  rules: [
+    ['whose + noun = his/her/its + noun.', 'whose는 his, her, its 같은 소유격을 대신하며 바로 뒤에 명사가 옵니다.'],
+    ['whose can be used for people and for things.', 'whose는 사람과 사물 모두에 쓸 수 있습니다.'],
+    ['The verb agrees with the noun after whose.', 'whose 뒤 명사에 동사의 수를 맞춥니다.'],
+    ['Do not use who/which instead of whose.', '소유의 뜻이면 who나 which가 아니라 whose를 씁니다.'],
+  ],
+  examples: [['I know a girl whose father is a doctor.', '나는 아버지가 의사인 소녀를 안다.'], ['This is the house whose roof is red.', '이것은 지붕이 빨간 집이다.'], ['I have a friend whose dog is big.', '나는 개가 큰 친구가 있다.']],
+  groups: [
+    ['whose (사람)', '~의.', [
+      ['I know a girl whose father is a doctor.', '나는 아버지가 의사인 소녀를 안다.', 'whose + 명사', '소녀의 아버지입니다.'],
+      ['She is the teacher whose class I like.', '그녀는 내가 그 수업을 좋아하는 선생님이다.', 'whose + 명사', '선생님의 수업입니다.'],
+      ['He is the man whose car was stolen.', '그는 차를 도난당한 남자이다.', 'whose + 명사', '남자의 차입니다.']]],
+    ['whose (사물)', '사물에도 써요.', [
+      ['This is the house whose roof is red.', '이것은 지붕이 빨간 집이다.', 'whose + 명사', '집의 지붕입니다.'],
+      ['I read a book whose title was long.', '나는 제목이 긴 책을 읽었다.', 'whose + 명사', '책의 제목입니다.'],
+      ['We visited a town whose streets are narrow.', '우리는 거리가 좁은 마을을 방문했다.', 'whose + 명사', '마을의 거리입니다.']]],
+    ['두 문장 연결', '소유격을 whose로.', [
+      ['I have a friend whose dog is big.', '나는 개가 큰 친구가 있다.', 'a friend + whose + 명사', '"His dog is big"을 연결했습니다.'],
+      ['There is a boy whose hair is red.', '머리카락이 빨간 소년이 있다.', 'a boy + whose + 명사', '"His hair is red"를 연결했습니다.'],
+      ['She has a cat whose eyes are blue.', '그녀는 눈이 파란 고양이를 키운다.', 'a cat + whose + 명사', '"Its eyes are blue"를 연결했습니다.']]],
+    ['동사의 수 일치', 'whose 뒤 명사에 맞춰요.', [
+      ['She is a girl whose parents are teachers.', '그녀는 부모님이 교사인 소녀이다.', 'whose + 복수 명사 + 복수 동사', 'parents가 복수입니다.'],
+      ['I know a boy whose sister is a singer.', '나는 누나가 가수인 소년을 안다.', 'whose + 단수 명사 + 단수 동사', 'sister가 단수입니다.'],
+      ['I met a man whose children are doctors.', '나는 자녀들이 의사인 남자를 만났다.', 'whose + 복수 명사 + 복수 동사', 'children이 복수입니다.']]],
+  ],
+  wrong: [['I know a girl who father is a doctor.', 'whose → I know a girl whose father is a doctor. — 소유의 뜻이므로 whose입니다.', ''], ['This is the house which roof is red.', 'whose → This is the house whose roof is red. — 소유의 뜻이므로 whose입니다.', ''], ['I know a girl whose father are a doctor.', 'is → I know a girl whose father is a doctor. — father가 단수입니다.', '']],
+  wrongNote: '소유의 뜻이면 whose, 동사는 whose 뒤 명사에 맞춥니다.',
+  cram: '■ 핵심 요약\nwhose + 명사는 ~의 …라는 뜻으로 두 문장을 연결합니다.\n\n■ 규칙\n1. whose = his/her/its.\n2. 사람과 사물 모두에 쓴다.\n3. 동사는 whose 뒤 명사에 맞춘다.\n4. who나 which로 바꾸지 않는다.\n\n■ 예문 뜻\n나는 아버지가 의사인 소녀를 안다.\n이것은 지붕이 빨간 집이다.\n나는 개가 큰 친구가 있다.',
+  blanks: [['소유를 나타내는 관계대명사는 ___입니다.', 'whose', '소유격'], ['whose 바로 뒤에는 ___가 옵니다.', '명사', '두 글자'], ['whose는 사람과 ___ 모두에 쓸 수 있습니다.', '사물', '두 글자'], ['동사는 whose 뒤 명사에 ___를 맞춥니다.', '수', '한 글자']],
+  fill: [
+    ['basic', 'I know a girl ___ father is a doctor.', 'whose', ['who', 'whose', 'whom'], '나는 아버지가 의사인 소녀를 안다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+    ['basic', 'This is the house ___ roof is red.', 'whose', ['whose', 'which', 'that'], '이것은 지붕이 빨간 집이다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+    ['basic', 'He is the man ___ car was stolen.', 'whose', ['whom', 'who', 'whose'], '그는 차를 도난당한 남자이다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+    ['intermediate', 'I have a friend ___ dog is big.', 'whose', ['whose', 'who', 'which'], '나는 개가 큰 친구가 있다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+    ['intermediate', 'She has a cat ___ eyes are blue.', 'whose', ['which', 'whose', 'that'], '그녀는 눈이 파란 고양이를 키운다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+    ['intermediate', 'She is a girl whose parents ___ teachers.', 'are', ['is', 'be', 'are'], '그녀는 부모님이 교사인 소녀이다.', 'parents가 복수라서 are입니다.', '복수'],
+    ['advanced', 'I know a boy whose sister ___ a singer.', 'is', ['are', 'is', 'be'], '나는 누나가 가수인 소년을 안다.', 'sister가 단수라서 is입니다.', '단수'],
+    ['advanced', 'We visited a town ___ streets are narrow.', 'whose', ['whose', 'which', 'where'], '우리는 거리가 좁은 마을을 방문했다.', '소유의 뜻이므로 whose입니다.', '소유격'],
+  ],
+  fix: [
+    ['basic', 'I know a girl who father is a doctor.', 'who', ['whose'], ['father는 fathers여야 합니다.', '소유의 뜻이므로 whose를 씁니다.', 'is는 are여야 합니다.'], 1, 'I know a girl whose father is a doctor. → whose'],
+    ['intermediate', 'This is the house which roof is red.', 'which', ['whose'], ['소유의 뜻이므로 whose를 씁니다.', 'roof는 roofs여야 합니다.', 'house는 houses여야 합니다.'], 0, 'This is the house whose roof is red. → whose'],
+    ['intermediate', 'I know a girl whose father are a doctor.', 'are', ['is'], ['girl은 girls여야 합니다.', 'doctor는 doctors여야 합니다.', 'father가 단수라서 is를 씁니다.'], 2, 'I know a girl whose father is a doctor. → 수 일치'],
+  ],
+  questions: [
+    pc('Which sentence about a girl is correct?', '소녀에 대한 올바른 문장을 고르세요.', 'basic', [['I know a girl who father is a doctor.', '나는 아버지가 의사인 소녀를 안다.'], ['I know a girl whom father is a doctor.', '나는 아버지가 의사인 소녀를 안다.'], ['I know a girl whose father is a doctor.', '나는 아버지가 의사인 소녀를 안다.'], ['I know a girl which father is a doctor.', '나는 아버지가 의사인 소녀를 안다.']], 2, '소유의 뜻이므로 whose입니다.'),
+    pc('Which sentence about a house is correct?', '집에 대한 올바른 문장을 고르세요.', 'basic', [['This is the house whose roof is red.', '이것은 지붕이 빨간 집이다.'], ['This is the house which roof is red.', '이것은 지붕이 빨간 집이다.'], ['This is the house that roof is red.', '이것은 지붕이 빨간 집이다.'], ['This is the house whose its roof is red.', '이것은 지붕이 빨간 집이다.']], 0, 'whose가 its를 대신하므로 its를 또 쓰지 않습니다.'),
+    pc('Which sentence about a dog is correct?', '개에 대한 올바른 문장을 고르세요.', 'basic', [['I have a friend whose his dog is big.', '나는 개가 큰 친구가 있다.'], ['I have a friend who dog is big.', '나는 개가 큰 친구가 있다.'], ['I have a friend whom dog is big.', '나는 개가 큰 친구가 있다.'], ['I have a friend whose dog is big.', '나는 개가 큰 친구가 있다.']], 3, 'whose + 명사입니다.'),
+    pc('Which sentence has the correct verb?', '동사가 올바른 문장을 고르세요.', 'intermediate', [['She is a girl whose parents is teachers.', '그녀는 부모님이 교사인 소녀이다.'], ['She is a girl whose parents are teachers.', '그녀는 부모님이 교사인 소녀이다.'], ['She is a girl whose parents be teachers.', '그녀는 부모님이 교사인 소녀이다.'], ['She is a girl whose parents am teachers.', '그녀는 부모님이 교사인 소녀이다.']], 1, 'parents가 복수라서 are입니다.'),
+    pc('Which sentence correctly joins "I know a boy." and "His sister is a singer."?', '"I know a boy."와 "His sister is a singer."를 올바르게 연결한 문장을 고르세요.', 'intermediate', [['I know a boy whose sister is a singer.', '나는 누나가 가수인 소년을 안다.'], ['I know a boy who sister is a singer.', '나는 누나가 가수인 소년을 안다.'], ['I know a boy which sister is a singer.', '나는 누나가 가수인 소년을 안다.'], ['I know a boy whose sister are a singer.', '나는 누나가 가수인 소년을 안다.']], 0, 'His를 whose로 바꿔 연결합니다.'),
+    pc('Choose the sentence in which whose refers to a thing.', 'whose가 사물을 가리키는 문장을 고르세요.', 'intermediate', [['She is the teacher whose class I like.', '그녀는 내가 그 수업을 좋아하는 선생님이다.'], ['He is the man whose car was stolen.', '그는 차를 도난당한 남자이다.'], ['I read a book whose title was long.', '나는 제목이 긴 책을 읽었다.'], ['I know a girl whose father is a doctor.', '나는 아버지가 의사인 소녀를 안다.']], 2, '나머지는 사람이고 이것만 책(사물)입니다.', 'pick_different'),
+    pc('Choose the sentence that is wrong.', '틀린 문장을 고르세요.', 'intermediate', [['There is a boy whose hair is red.', '머리카락이 빨간 소년이 있다.'], ['I met a man whose children are doctors.', '나는 자녀들이 의사인 남자를 만났다.'], ['We visited a town whose streets are narrow.', '우리는 거리가 좁은 마을을 방문했다.'], ['She has a cat which eyes are blue.', '그녀는 눈이 파란 고양이를 키운다.']], 3, '소유의 뜻이므로 which가 아니라 whose를 써야 합니다.', 'pick_different'),
+    cw('How many sentences are wrong?\n① I know a girl who father is a doctor.\n② This is the house whose roof is red.\n③ He is the man whose car was stolen.', 'basic', 1, '①만 틀렸고 whose여야 하므로 틀린 문장은 1개입니다.'),
+    cw('How many sentences are wrong?\n① This is the house which roof is red.\n② I know a girl whose father are a doctor.\n③ I have a friend whose dog is big.\n④ She has a cat whose eyes are blue.', 'advanced', 2, '①은 whose, ②는 is여야 하므로 틀린 문장은 2개입니다.'),
+    pc('Why is "I know a girl who father is a doctor." wrong?', '이 문장이 틀린 이유로 올바른 설명을 고르세요.', 'intermediate', [['Because father should be fathers.', 'father를 fathers로 바꿔야 해서'], ['Because ownership needs whose.', '소유의 뜻이라서 whose를 써야 해서'], ['Because girl should be girls.', 'girl을 girls로 바꿔야 해서'], ['Because is should be are.', 'is를 are로 바꿔야 해서']], 1, '소유를 나타내는 관계대명사는 whose입니다.', 'reason'),
+  ],
+  popup: [['I know a girl ___ father is a doctor.', 'whose', ['who', 'whom'], '소유격'], ['This is the house ___ roof is red.', 'whose', ['which', 'that'], '소유격'], ['She is a girl whose parents ___ teachers.', 'are', ['is', 'be'], '복수'], ['I know a boy whose sister ___ a singer.', 'is', ['are', 'be'], '단수']],
+  written: [
+    { kind: 'fix_write', level: 'basic', prompt: 'I know a girl who father is a doctor.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['I know a girl whose father is a doctor.'], noteKo: '소유의 뜻이므로 whose를 씁니다.' },
+    { kind: 'fix_write', level: 'basic', prompt: 'This is the house which roof is red.', promptKo: '틀린 곳을 찾아 문장 전체를 바르게 고쳐 쓰시오.', answers: ['This is the house whose roof is red.'], noteKo: '소유의 뜻이므로 whose를 씁니다.' },
+  ],
+  top: ['whose + 명사 = ~의 …, 사람과 사물 모두에 쓰며 who·which로 바꾸지 않는다. 동사는 whose 뒤 명사에 수를 맞춘다.', 'I know a girl whose father is a doctor.', '나는 아버지가 의사인 소녀를 안다.'],
+  lecture: [
+    { type: 'text', text: '소유격 관계대명사', narration: '오늘은 소유를 나타내는 관계대명사 [en]whose[/en]를 배워요.' },
+    { type: 'board', title: 'whose (사람)', lines: ['I know a girl [b]whose father[/b] is a doctor. — 나는 아버지가 의사인 소녀를 안다.', 'He is the man whose car was stolen. — 그는 차를 도난당한 남자이다.', 'whose + 명사'], narration: '[en]whose[/en] 바로 뒤에는 명사가 와요. [en]I know a girl whose father is a doctor.[/en] 나는 아버지가 의사인 소녀를 알아요.' },
+    { type: 'board', title: 'whose (사물)', lines: ['This is the house [b]whose roof[/b] is red. — 이것은 지붕이 빨간 집이다.', 'I read a book whose title was long. — 나는 제목이 긴 책을 읽었다.'], narration: '사물에도 [en]whose[/en]를 써요. [en]This is the house whose roof is red.[/en] 이것은 지붕이 빨간 집이에요.' },
+    { type: 'board', title: '두 문장 연결', lines: ['I have a friend. + His dog is big.', '→ I have a friend [b]whose dog[/b] is big. — 나는 개가 큰 친구가 있다.', 'His → whose'], narration: '[en]his[/en], [en]her[/en], [en]its[/en]를 [en]whose[/en]로 바꿔 두 문장을 이어요. [en]I have a friend whose dog is big.[/en] 나는 개가 큰 친구가 있어요.' },
+    { type: 'board', title: '동사의 수 일치', lines: ['She is a girl whose [b]parents are[/b] teachers. — 그녀는 부모님이 교사인 소녀이다.', 'I know a boy whose [b]sister is[/b] a singer. — 나는 누나가 가수인 소년을 안다.'], narration: '동사는 [en]whose[/en] 뒤 명사에 맞춰요. [en]parents[/en]는 복수라서 [en]are[/en], [en]sister[/en]는 단수라서 [en]is[/en]예요.' },
+    { type: 'board', title: '자주 틀리는 문장', lines: ['× I know a girl [b]who[/b] father is a doctor. — 나는 아버지가 의사인 소녀를 안다.', '× This is the house [b]which[/b] roof is red. — 이것은 지붕이 빨간 집이다.', '× I know a girl whose father [b]are[/b] a doctor. — 나는 아버지가 의사인 소녀를 안다.'], narration: '소유의 뜻일 때 [en]who[/en]나 [en]which[/en]를 쓰면 틀려요. [en]whose[/en]를 쓰고, 동사 수도 맞춰요.' },
+    { type: 'text', text: '정리: whose + 명사 = ~의 …', narration: '정리할게요. [en]whose[/en] 뒤에는 명사가 오고, 뜻은 의예요.' },
+  ],
+});

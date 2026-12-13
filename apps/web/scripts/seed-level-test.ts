@@ -1,12 +1,12 @@
-#!/usr/bin/env node
+﻿#!/usr/bin/env node
 
 /**
- * 레벨 테스트 문제은행 초기 시딩 (트랙 지정).
- * grammar/vocab/reading × 해당 트랙의 전체 단계 각 1문항 + speaking/writing(중급) 각 1문항.
+ * ?덈꺼 ?뚯뒪??臾몄젣???珥덇린 ?쒕뵫 (?몃옓 吏??.
+ * grammar/vocab/reading 횞 ?대떦 ?몃옓???꾩껜 ?④퀎 媛?1臾명빆 + speaking/writing(以묎툒) 媛?1臾명빆.
  *
- * lib/level-test/generateQuestion.ts, lib/supabase/service.ts는 `import "server-only"`가 있어
- * 이 standalone 스크립트에서 직접 import할 수 없다 (Next 서버 컨텍스트 밖에서는 무조건 throw).
- * 그래서 같은 프롬프트/삽입 로직을 여기에 인라인으로 복제했다 — 원본 로직이 바뀌면 이 스크립트도 같이 봐야 함.
+ * lib/level-test/generateQuestion.ts, lib/supabase/service.ts??`import "server-only"`媛 ?덉뼱
+ * ??standalone ?ㅽ겕由쏀듃?먯꽌 吏곸젒 import?????녿떎 (Next ?쒕쾭 而⑦뀓?ㅽ듃 諛뽰뿉?쒕뒗 臾댁“嫄?throw).
+ * 洹몃옒??媛숈? ?꾨＼?꾪듃/?쎌엯 濡쒖쭅???ш린???몃씪?몄쑝濡?蹂듭젣?덈떎 ???먮낯 濡쒖쭅??諛붾뚮㈃ ???ㅽ겕由쏀듃??媛숈씠 遊먯빞 ??
  *
  * Usage:
  * npx tsx scripts/seed-level-test.ts toefl
@@ -16,6 +16,8 @@
 import fs from "fs";
 import path from "path";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { createClient } from "@supabase/supabase-js";
 import { getSectionDescriptor, levelLabel, TRACK_LEVELS, type Track, type Section, type SubLevel } from "../lib/level-test/proficiencyLevels";
 
@@ -43,8 +45,8 @@ const anthropic = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "" })
 
 const CHOICE_IDS = ["a", "b", "c", "d", "e"];
 
-// generate-speech.ts는 ELEVENLABS_API_KEY를 모듈 top-level에서 읽으므로, loadEnv() 이후
-// 동적 import로 불러와야 한다 (정적 import는 loadEnv()보다 먼저 평가되어 빈 키를 캡처함).
+// generate-speech.ts??ELEVENLABS_API_KEY瑜?紐⑤뱢 top-level?먯꽌 ?쎌쑝誘濡? loadEnv() ?댄썑
+// ?숈쟻 import濡?遺덈윭????쒕떎 (?뺤쟻 import??loadEnv()蹂대떎 癒쇱? ?됯??섏뼱 鍮??ㅻ? 罹≪쿂??.
 let generateSpeech: typeof import("../lib/elevenlabs/generate-speech").generateSpeech;
 
 type GeneratedQuestion = {
@@ -56,37 +58,37 @@ type GeneratedQuestion = {
   topicLabel: string | null;
 };
 
-// lib/level-test/generateQuestion.ts의 buildPrompt/generateLevelTestQuestion을 그대로 복제.
+// lib/level-test/generateQuestion.ts??buildPrompt/generateLevelTestQuestion??洹몃?濡?蹂듭젣.
 function buildPrompt(track: Track, section: Section, subLevel: SubLevel, topic: string, avoidTopics: string[]): string {
   const level = levelLabel(track, subLevel);
   const descriptor = getSectionDescriptor(track, subLevel, section);
-  const topicLine = topic.trim() ? `주제/소재: ${topic.trim()}` : "주제/소재는 자유롭게 정하되 학습자에게 흥미로운 것으로.";
+  const topicLine = topic.trim() ? `二쇱젣/?뚯옱: ${topic.trim()}` : "二쇱젣/?뚯옱???먯쑀濡?쾶 ?뺥븯???숈뒿?먯뿉寃??λ?濡쒖슫 寃껋쑝濡?";
   const avoidLine = avoidTopics.length > 0
-    ? `\n이미 사용된 주제들이니 반드시 피하세요 (같은 소재나 인물, 이론을 다시 쓰지 마세요): ${avoidTopics.join(", ")}`
+    ? `\n?대? ?ъ슜??二쇱젣?ㅼ씠??諛섎뱶???쇳븯?몄슂 (媛숈? ?뚯옱???몃Ъ, ?대줎???ㅼ떆 ?곗? 留덉꽭??: ${avoidTopics.join(", ")}`
     : "";
 
-  const common = `당신은 영어 레벨 테스트 문제를 만드는 전문 출제자입니다.
-대상 레벨: ${level}
-이 레벨의 ${section} 영역 기준: ${descriptor}
+  const common = `?뱀떊? ?곸뼱 ?덈꺼 ?뚯뒪??臾몄젣瑜?留뚮뱶???꾨Ц 異쒖젣?먯엯?덈떎.
+????덈꺼: ${level}
+???덈꺼??${section} ?곸뿭 湲곗?: ${descriptor}
 ${topicLine}${avoidLine}
 
-반드시 이 레벨 기준에 맞는 난이도로 만드세요 — 너무 쉽거나 어려우면 안 됩니다.
-JSON 형식으로만 응답하세요. 다른 텍스트는 절대 포함하지 마세요.
-JSON에는 항상 "topicLabel" 필드를 포함하세요 — 이 문항의 소재/주제를 3~6단어의 짧은 한국어 라벨로 요약한 것.`;
+諛섎뱶?????덈꺼 湲곗???留욌뒗 ?쒖씠?꾨줈 留뚮뱶?몄슂 ???덈Т ?쎄굅???대젮?곕㈃ ???⑸땲??
+JSON ?뺤떇?쇰줈留??묐떟?섏꽭?? ?ㅻⅨ ?띿뒪?몃뒗 ?덈? ?ы븿?섏? 留덉꽭??
+JSON?먮뒗 ??긽 "topicLabel" ?꾨뱶瑜??ы븿?섏꽭??????臾명빆???뚯옱/二쇱젣瑜?3~6?⑥뼱??吏㏃? ?쒓뎅???쇰꺼濡??붿빟??寃?`;
 
   switch (section) {
     case "grammar":
-      return `${common}\n\n문법 객관식 문제 1개를 만드세요. 빈칸이 있는 영어 문장과 4개의 보기, 정답 인덱스, 간단한 한국어 해설을 만드세요.\nJSON: {"prompt":"빈칸____이 있는 영어 문장","choices":["보기1","보기2","보기3","보기4"],"correctIndex":0,"explanation":"한국어 해설 1줄","topicLabel":"짧은 라벨"}`;
+      return `${common}\n\n臾몃쾿 媛앷???臾몄젣 1媛쒕? 留뚮뱶?몄슂. 鍮덉뭏???덈뒗 ?곸뼱 臾몄옣怨?4媛쒖쓽 蹂닿린, ?뺣떟 ?몃뜳?? 媛꾨떒???쒓뎅???댁꽕??留뚮뱶?몄슂.\nJSON: {"prompt":"鍮덉뭏____???덈뒗 ?곸뼱 臾몄옣","choices":["蹂닿린1","蹂닿린2","蹂닿린3","蹂닿린4"],"correctIndex":0,"explanation":"?쒓뎅???댁꽕 1以?,"topicLabel":"吏㏃? ?쇰꺼"}`;
     case "vocab":
-      return `${common}\n\n어휘 객관식 문제 1개를 만드세요. 영어 단어를 실제 문맥(짧은 영어 문장) 속에서 제시하고, 그 단어의 뜻으로 가장 적절한 것을 고르게 하세요. 보기는 한국어 뜻 4개.\nJSON: {"prompt":"밑줄 친 단어의 뜻으로 가장 적절한 것은? \\"...문장 속 word...\\"","choices":["뜻1","뜻2","뜻3","뜻4"],"correctIndex":0,"topicLabel":"짧은 라벨 (테스트하는 단어)"}`;
+      return `${common}\n\n?댄쐶 媛앷???臾몄젣 1媛쒕? 留뚮뱶?몄슂. ?곸뼱 ?⑥뼱瑜??ㅼ젣 臾몃㎘(吏㏃? ?곸뼱 臾몄옣) ?띿뿉???쒖떆?섍퀬, 洹??⑥뼱???살쑝濡?媛???곸젅??寃껋쓣 怨좊Ⅴ寃??섏꽭?? 蹂닿린???쒓뎅????4媛?\nJSON: {"prompt":"諛묒쨪 移??⑥뼱???살쑝濡?媛???곸젅??寃껋?? \\"...臾몄옣 ??word...\\"","choices":["??","??","??","??"],"correctIndex":0,"topicLabel":"吏㏃? ?쇰꺼 (?뚯뒪?명븯???⑥뼱)"}`;
     case "reading":
-      return `${common}\n\n짧은 영어 지문과 이해도 객관식 문제 1개를 만드세요. 지문 길이와 문장 복잡도는 반드시 이 레벨 기준에 맞추세요.\nJSON: {"passageText":"영어 지문 (레벨에 맞는 길이)","prompt":"문제 (예: What is the main idea of the passage?)","choices":["보기1","보기2","보기3","보기4"],"correctIndex":0,"topicLabel":"짧은 라벨"}`;
+      return `${common}\n\n吏㏃? ?곸뼱 吏臾멸낵 ?댄빐??媛앷???臾몄젣 1媛쒕? 留뚮뱶?몄슂. 吏臾?湲몄씠? 臾몄옣 蹂듭옟?꾨뒗 諛섎뱶?????덈꺼 湲곗???留욎텛?몄슂.\nJSON: {"passageText":"?곸뼱 吏臾?(?덈꺼??留욌뒗 湲몄씠)","prompt":"臾몄젣 (?? What is the main idea of the passage?)","choices":["蹂닿린1","蹂닿린2","蹂닿린3","蹂닿린4"],"correctIndex":0,"topicLabel":"吏㏃? ?쇰꺼"}`;
     case "listening":
-      return `${common}\n\nTTS(음성 합성)로 읽힐 영어 대본과 이해도 객관식 문제 1개를 만드세요. 대본은 한 명의 화자가 말하는 안내방송/짧은 강의/이야기 형식으로, 자연스러운 구어체로 쓰고 실제로 소리 내어 읽었을 때 어색하지 않아야 합니다. 길이와 문장 복잡도는 반드시 이 레벨 기준에 맞추세요.\nJSON: {"script":"TTS로 읽을 영어 대본 (레벨에 맞는 길이, 구어체)","prompt":"문제 (예: What is the speaker mainly talking about?)","choices":["보기1","보기2","보기3","보기4"],"correctIndex":0,"topicLabel":"짧은 라벨"}`;
+      return `${common}\n\nTTS(?뚯꽦 ?⑹꽦)濡??쏀옄 ?곸뼱 ?蹂멸낵 ?댄빐??媛앷???臾몄젣 1媛쒕? 留뚮뱶?몄슂. ?蹂몄? ??紐낆쓽 ?붿옄媛 留먰븯???덈궡諛⑹넚/吏㏃? 媛뺤쓽/?댁빞湲??뺤떇?쇰줈, ?먯뿰?ㅻ윭??援ъ뼱泥대줈 ?곌퀬 ?ㅼ젣濡??뚮━ ?댁뼱 ?쎌뿀?????댁깋?섏? ?딆븘???⑸땲?? 湲몄씠? 臾몄옣 蹂듭옟?꾨뒗 諛섎뱶?????덈꺼 湲곗???留욎텛?몄슂.\nJSON: {"script":"TTS濡??쎌쓣 ?곸뼱 ?蹂?(?덈꺼??留욌뒗 湲몄씠, 援ъ뼱泥?","prompt":"臾몄젣 (?? What is the speaker mainly talking about?)","choices":["蹂닿린1","蹂닿린2","蹂닿린3","蹂닿린4"],"correctIndex":0,"topicLabel":"吏㏃? ?쇰꺼"}`;
     case "speaking":
-      return `${common}\n\n말하기 프롬프트 1개를 만드세요 (객관식 아님 — 학생이 이 프롬프트를 보고 영어로 말하며 녹음합니다). 이 레벨 학생이 도전할 만한 주제와, 몇 초 정도 말하면 되는지 한국어로 안내하세요.\nJSON: {"prompt":"한국어 안내문 + 영어로 답해야 할 질문/주제. 예: 'oo에 대해 20초 동안 영어로 설명해 보세요: (English prompt)'","topicLabel":"짧은 라벨"}`;
+      return `${common}\n\n留먰븯湲??꾨＼?꾪듃 1媛쒕? 留뚮뱶?몄슂 (媛앷????꾨떂 ???숈깮?????꾨＼?꾪듃瑜?蹂닿퀬 ?곸뼱濡?留먰븯硫??뱀쓬?⑸땲??. ???덈꺼 ?숈깮???꾩쟾??留뚰븳 二쇱젣?, 紐?珥??뺣룄 留먰븯硫??섎뒗吏 ?쒓뎅?대줈 ?덈궡?섏꽭??\nJSON: {"prompt":"?쒓뎅???덈궡臾?+ ?곸뼱濡??듯빐????吏덈Ц/二쇱젣. ?? 'oo?????20珥??숈븞 ?곸뼱濡??ㅻ챸??蹂댁꽭?? (English prompt)'","topicLabel":"吏㏃? ?쇰꺼"}`;
     case "writing":
-      return `${common}\n\n쓰기 프롬프트 1개를 만드세요 (서술형 — 학생이 이 프롬프트를 보고 영어로 글을 씁니다). 이 레벨에 맞는 주제와 분량(단어 수)을 한국어로 안내하세요.\nJSON: {"prompt":"한국어 안내문 + 영어 작문 주제. 예: '다음 주제에 대해 3~5문장으로 영어로 써 보세요: (English prompt)'","topicLabel":"짧은 라벨"}`;
+      return `${common}\n\n?곌린 ?꾨＼?꾪듃 1媛쒕? 留뚮뱶?몄슂 (?쒖닠?????숈깮?????꾨＼?꾪듃瑜?蹂닿퀬 ?곸뼱濡?湲???곷땲??. ???덈꺼??留욌뒗 二쇱젣? 遺꾨웾(?⑥뼱 ?????쒓뎅?대줈 ?덈궡?섏꽭??\nJSON: {"prompt":"?쒓뎅???덈궡臾?+ ?곸뼱 ?묐Ц 二쇱젣. ?? '?ㅼ쓬 二쇱젣?????3~5臾몄옣?쇰줈 ?곸뼱濡???蹂댁꽭?? (English prompt)'","topicLabel":"吏㏃? ?쇰꺼"}`;
     default:
       throw new Error(`Unsupported section: ${section}`);
   }
@@ -95,7 +97,7 @@ JSON에는 항상 "topicLabel" 필드를 포함하세요 — 이 문항의 소�
 async function generateLevelTestQuestion(track: Track, section: Section, subLevel: SubLevel, avoidTopics: string[]): Promise<GeneratedQuestion> {
   const prompt = buildPrompt(track, section, subLevel, "", avoidTopics);
   const message = await anthropic.messages.create({
-    model: "claude-sonnet-4-6",
+    model: getPremiumModel(),
     max_tokens: 2048,
     messages: [{ role: "user", content: prompt }],
   });
@@ -162,7 +164,7 @@ async function main() {
         .eq("sub_level", job.subLevel)
         .eq("generated_by_ai", true);
       if (count && count > 0) {
-        console.log(`⏭️  ${label}: 이미 존재, 건너뜀`);
+        console.log(`??툘  ${label}: ?대? 議댁옱, 嫄대꼫?`);
         skipped += 1;
         continue;
       }
@@ -207,18 +209,20 @@ async function main() {
       });
       if (error) throw new Error(error.message);
 
-      console.log(`✅ ${label} [${q.topicLabel ?? "-"}]: ${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? "…" : ""}`);
+      console.log(`??${label} [${q.topicLabel ?? "-"}]: ${q.prompt.slice(0, 60)}${q.prompt.length > 60 ? "?? : ""}`);
       ok += 1;
     } catch (e: any) {
-      console.error(`❌ ${label}: ${e?.message ?? e}`);
+      console.error(`??${label}: ${e?.message ?? e}`);
       failed += 1;
     }
   }
 
-  console.log(`\n완료: ${ok}개 성공, ${skipped}개 건너뜀, ${failed}개 실패`);
+  console.log(`\n?꾨즺: ${ok}媛??깃났, ${skipped}媛?嫄대꼫?, ${failed}媛??ㅽ뙣`);
 }
 
 main().catch((e) => {
   console.error(e);
   process.exit(1);
 });
+
+

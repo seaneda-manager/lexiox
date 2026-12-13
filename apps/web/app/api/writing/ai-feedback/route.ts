@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { getServerSupabase } from "@/lib/supabase/server";
 import { logAnthropicUsage } from "@/lib/ai/logAnthropicUsage";
 import type { WWritingTest2026 } from "@/models/writing";
@@ -37,7 +39,7 @@ export async function POST(req: NextRequest) {
 
     if (!allText.trim()) return NextResponse.json({ error: "No answers to analyze" }, { status: 400 });
 
-    // 테스트 구조 가져오기 (있으면 프롬프트 컨텍스트에 포함)
+    // ?뚯뒪??援ъ“ 媛?몄삤湲?(?덉쑝硫??꾨＼?꾪듃 而⑦뀓?ㅽ듃???ы븿)
     let testContext = "";
     const { data: testRow } = await supabase
       .from("writing_tests")
@@ -101,35 +103,27 @@ Please provide feedback in Korean with the following JSON-compatible structure:
   "total_score": <auto-calculated>
 }
 
-### 1. 전체 평가 (Overall Assessment)
-전반적인 Writing 수준과 강점/약점을 2-3문장으로 평가하세요.
+### 1. ?꾩껜 ?됯? (Overall Assessment)
+?꾨컲?곸씤 Writing ?섏?怨?媛뺤젏/?쎌젏??2-3臾몄옣?쇰줈 ?됯??섏꽭??
 
-### 2. Email Writing 피드백 (Task 2)
-- 단어 수: [count] 단어 → [점수] 점
-- 형식 & 구조: [피드백] → [점수] 점
-- 내용 & 일관성: [피드백] → [점수] 점
-- 문법 & 표현: [피드백] → [점수] 점
+### 2. Email Writing ?쇰뱶諛?(Task 2)
+- ?⑥뼱 ?? [count] ?⑥뼱 ??[?먯닔] ??- ?뺤떇 & 援ъ“: [?쇰뱶諛? ??[?먯닔] ??- ?댁슜 & ?쇨??? [?쇰뱶諛? ??[?먯닔] ??- 臾몃쾿 & ?쒗쁽: [?쇰뱶諛? ??[?먯닔] ??
+### 3. Academic Discussion ?쇰뱶諛?(Task 3)
+- ?⑥뼱 ?? [count] ?⑥뼱 ??[?먯닔] ??- ?쇱젏 紐낇솗?? [?쇰뱶諛? ??[?먯닔] ??- 洹쇨굅 & 諛쒖쟾: [?쇰뱶諛? ??[?먯닔] ??- 臾몃쾿 & ?쒗쁽: [?쇰뱶諛? ??[?먯닔] ??
+### 4. 臾몃쾿 & ?쒗쁽 ?ㅻ쪟 (Grammar & Expression Errors)
+二쇱슂 臾몃쾿 ?ㅻ쪟瑜??섏뿴?섏꽭??
+- ?ㅻ쪟: [wrong] ???섏젙: [correct] (?ㅻ챸)
 
-### 3. Academic Discussion 피드백 (Task 3)
-- 단어 수: [count] 단어 → [점수] 점
-- 논점 명확성: [피드백] → [점수] 점
-- 근거 & 발전: [피드백] → [점수] 점
-- 문법 & 표현: [피드백] → [점수] 점
+### 5. ?댄쐶 & ?쒗쁽 媛쒖꽑 (Vocabulary & Expression Improvements)
+???먯뿰?ㅻ읇嫄곕굹 ?숈닠?곸씤 ?쒗쁽?쇰줈 媛쒖꽑??遺遺꾩쓣 ?쒖븞?섏꽭??
 
-### 4. 문법 & 표현 오류 (Grammar & Expression Errors)
-주요 문법 오류를 나열하세요:
-- 오류: [wrong] → 수정: [correct] (설명)
-
-### 5. 어휘 & 표현 개선 (Vocabulary & Expression Improvements)
-더 자연스럽거나 학술적인 표현으로 개선할 부분을 제안하세요.
-
-### 6. 핵심 개선 포인트 (Key Improvement Points)
-다음 번 Writing을 위한 3가지 핵심 개선 사항을 구체적으로 제시하세요.
+### 6. ?듭떖 媛쒖꽑 ?ъ씤??(Key Improvement Points)
+?ㅼ쓬 踰?Writing???꾪븳 3媛吏 ?듭떖 媛쒖꽑 ?ы빆??援ъ껜?곸쑝濡??쒖떆?섏꽭??
 
 Be specific, encouraging, and practical. Keep English examples in English.`;
 
     const message = await anthropic.messages.create({
-      model: "claude-opus-4-8",
+      model: getPremiumModel(),
       max_tokens: 2048,
       thinking: { type: "adaptive" },
       messages: [{ role: "user", content: prompt }],
@@ -141,7 +135,7 @@ Be specific, encouraging, and practical. Keep English examples in English.`;
       .map((b) => (b as { type: "text"; text: string }).text)
       .join("\n");
 
-    // 점수 파싱
+    // ?먯닔 ?뚯떛
     let scores = { task1_score: 0, task2_score: 0, task3_score: 0, total_score: 0 };
     const jsonMatch = feedbackText.match(/\{[\s\S]*?"task1_score"[\s\S]*?\}/);
     if (jsonMatch) {
@@ -182,3 +176,5 @@ Be specific, encouraging, and practical. Keep English examples in English.`;
     return NextResponse.json({ error: "Internal server error" }, { status: 500 });
   }
 }
+
+

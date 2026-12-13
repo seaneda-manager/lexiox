@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from "next/server";
 import Anthropic from "@anthropic-ai/sdk";
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import { logAnthropicUsage } from "@/lib/ai/logAnthropicUsage";
 
 export const runtime = "nodejs";
@@ -12,15 +14,15 @@ const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || "placeho
 type PersonaKey = "beginner" | "advanced";
 
 const PERSONA_LABEL: Record<PersonaKey, string> = {
-  beginner: "초급",
-  advanced: "고급",
+  beginner: "珥덇툒",
+  advanced: "怨좉툒",
 };
 
 const PERSONA_DESCRIPTION: Record<PersonaKey, string> = {
   beginner:
-    "기초 문법과 어휘만 아는 초급 학습자. 어려운 단어나 복잡한 문장 구조는 자주 헷갈려하고, 문맥 추론이 서툽니다.",
+    "湲곗큹 臾몃쾿怨??댄쐶留??꾨뒗 珥덇툒 ?숈뒿?? ?대젮???⑥뼱??蹂듭옟??臾몄옣 援ъ“???먯＜ ?룰컝?ㅽ븯怨? 臾몃㎘ 異붾줎???쒗댙?덈떎.",
   advanced:
-    "상당한 실력을 갖춘 고급 학습자이지만 최고급(원어민 수준)은 아닙니다. 대부분의 문제를 풀 수 있지만 미묘한 뉘앙스나 아주 어려운 어휘에서는 실수할 수 있습니다.",
+    "?곷떦???ㅻ젰??媛뽰텣 怨좉툒 ?숈뒿?먯씠吏留?理쒓퀬湲??먯뼱誘??섏?)? ?꾨떃?덈떎. ?遺遺꾩쓽 臾몄젣瑜?? ???덉?留?誘몃쵖???섏븰?ㅻ굹 ?꾩＜ ?대젮???댄쐶?먯꽌???ㅼ닔?????덉뒿?덈떎.",
 };
 
 interface BlindItem {
@@ -39,7 +41,7 @@ function buildBlindItems(items: any[]): BlindItem[] {
         itemId: item.id,
         taskKind: item.taskKind,
         label: `Complete the Words #${i + 1}`,
-        prompt: `단락 (빈칸은 __ 로 표시됨, order 순서대로 총 ${item.blanks?.length ?? 0}개):\n${item.paragraphHtml}`,
+        prompt: `?⑤씫 (鍮덉뭏? __ 濡??쒖떆?? order ?쒖꽌?濡?珥?${item.blanks?.length ?? 0}媛?:\n${item.paragraphHtml}`,
         answerKind: "blanks",
         expectedCount: item.blanks?.length ?? 0,
       };
@@ -58,7 +60,7 @@ function buildBlindItems(items: any[]): BlindItem[] {
       itemId: item.id,
       taskKind: item.taskKind,
       label: `${item.taskKind === "academic_passage" ? "Academic Passage" : "Daily Life"} #${i + 1}`,
-      prompt: `지문:\n${passageText}\n\n문제:\n${qText}`,
+      prompt: `吏臾?\n${passageText}\n\n臾몄젣:\n${qText}`,
       answerKind: "choices",
       expectedCount: questions.length,
     };
@@ -70,25 +72,25 @@ function buildPersonaPrompt(persona: PersonaKey, blindItems: BlindItem[]): strin
     .map((bi, i) => `=== ITEM ${i} (${bi.label}, id="${bi.itemId}") ===\n${bi.prompt}`)
     .join("\n\n");
 
-  return `당신은 지금 ${PERSONA_LABEL[persona]} 수준의 실제 학생 역할을 맡습니다: ${PERSONA_DESCRIPTION[persona]}
+  return `?뱀떊? 吏湲?${PERSONA_LABEL[persona]} ?섏????ㅼ젣 ?숈깮 ??븷??留≪뒿?덈떎: ${PERSONA_DESCRIPTION[persona]}
 
-아래 리딩 문제들을 이 학생의 실력으로 실제로 풀어보세요. 정답을 미리 아는 척하지 말고, 이 레벨 학생이라면 자연스럽게 틀릴 만한 곳에서는 실제로 틀리세요.
+?꾨옒 由щ뵫 臾몄젣?ㅼ쓣 ???숈깮???ㅻ젰?쇰줈 ?ㅼ젣濡???대낫?몄슂. ?뺣떟??誘몃━ ?꾨뒗 泥숉븯吏 留먭퀬, ???덈꺼 ?숈깮?대씪硫??먯뿰?ㅻ읇寃??由?留뚰븳 怨녹뿉?쒕뒗 ?ㅼ젣濡??由ъ꽭??
 
-동시에 출제자 관점에서 문제 자체에 이상이 없는지도 관찰하세요. 예:
-- complete_words: 문맥만으로는 정답을 확신할 수 없는 빈칸, 부자연스러운 단어 선택
-- daily_life/academic: 정답이 2개 이상 그럴듯한 선택지, 지문에 없는 내용을 묻는 문제, 부자연스러운 영어, 이 레벨에 비해 너무 쉽거나 어려운 문제
+?숈떆??異쒖젣??愿?먯뿉??臾몄젣 ?먯껜???댁긽???녿뒗吏??愿李고븯?몄슂. ??
+- complete_words: 臾몃㎘留뚯쑝濡쒕뒗 ?뺣떟???뺤떊?????녿뒗 鍮덉뭏, 遺?먯뿰?ㅻ윭???⑥뼱 ?좏깮
+- daily_life/academic: ?뺣떟??2媛??댁긽 洹몃윺??븳 ?좏깮吏, 吏臾몄뿉 ?녿뒗 ?댁슜??臾삳뒗 臾몄젣, 遺?먯뿰?ㅻ윭???곸뼱, ???덈꺼??鍮꾪빐 ?덈Т ?쎄굅???대젮??臾몄젣
 
 ${itemsText}
 
-각 ITEM에 대해 답하세요. complete_words는 blankGuesses(빈칸 order 순서대로, 각 빈칸의 나머지 부분 추측), 그 외는 choiceAnswers(문제 순서대로 A/B/C/D)를 채우세요. 문제가 있으면 problems에 한국어로 짧게 적으세요 (없으면 빈 배열).
+媛?ITEM??????듯븯?몄슂. complete_words??blankGuesses(鍮덉뭏 order ?쒖꽌?濡? 媛?鍮덉뭏???섎㉧吏 遺遺?異붿륫), 洹??몃뒗 choiceAnswers(臾몄젣 ?쒖꽌?濡?A/B/C/D)瑜?梨꾩슦?몄슂. 臾몄젣媛 ?덉쑝硫?problems???쒓뎅?대줈 吏㏐쾶 ?곸쑝?몄슂 (?놁쑝硫?鍮?諛곗뿴).
 
-반드시 이 JSON 형식으로만 응답하세요 (다른 텍스트 없이, 코드블록 없이):
+諛섎뱶????JSON ?뺤떇?쇰줈留??묐떟?섏꽭??(?ㅻⅨ ?띿뒪???놁씠, 肄붾뱶釉붾줉 ?놁씠):
 {
   "items": [
-    {"itemId": "...", "blankGuesses": ["단어조각1", "..."], "choiceAnswers": [], "problems": ["..."]},
+    {"itemId": "...", "blankGuesses": ["?⑥뼱議곌컖1", "..."], "choiceAnswers": [], "problems": ["..."]},
     {"itemId": "...", "blankGuesses": [], "choiceAnswers": ["A", "B"], "problems": []}
   ],
-  "overallProblems": ["전체적으로 느낀 문제점 (없으면 빈 배열)"]
+  "overallProblems": ["?꾩껜?곸쑝濡??먮? 臾몄젣??(?놁쑝硫?鍮?諛곗뿴)"]
 }`;
 }
 
@@ -106,7 +108,7 @@ function scoreItems(items: any[], blindItems: BlindItem[], modelItems: any[]) {
         const actual = String(b.correctToken ?? "").trim().toLowerCase();
         const isRight = guess.length > 0 && guess === actual;
         if (isRight) correct++;
-        return { order: b.order, guess: guesses[i] ?? "(무응답)", correct: b.correctToken, isRight };
+        return { order: b.order, guess: guesses[i] ?? "(臾댁쓳??", correct: b.correctToken, isRight };
       });
       return {
         itemId: bi.itemId,
@@ -131,7 +133,7 @@ function scoreItems(items: any[], blindItems: BlindItem[], modelItems: any[]) {
       const correctIdx = choices.findIndex((c: any) => c.isCorrect);
       return {
         question: i + 1,
-        picked: answers[i] ?? "(무응답)",
+        picked: answers[i] ?? "(臾댁쓳??",
         correct: correctIdx >= 0 ? String.fromCharCode(65 + correctIdx) : "?",
         isRight,
       };
@@ -152,7 +154,7 @@ export async function POST(req: Request) {
   try {
     const { items } = (await req.json()) as { items: any[] };
     if (!Array.isArray(items) || items.length === 0) {
-      return NextResponse.json({ ok: false, error: "items가 필요합니다." }, { status: 400 });
+      return NextResponse.json({ ok: false, error: "items媛 ?꾩슂?⑸땲??" }, { status: 400 });
     }
 
     const blindItems = buildBlindItems(items);
@@ -160,7 +162,7 @@ export async function POST(req: Request) {
     async function runPersona(persona: PersonaKey) {
       const prompt = buildPersonaPrompt(persona, blindItems);
       const message = await client.messages.create({
-        model: "claude-sonnet-4-6",
+        model: getPremiumModel(),
         max_tokens: 8000,
         messages: [{ role: "user", content: prompt }],
       });
@@ -169,7 +171,7 @@ export async function POST(req: Request) {
       const raw = (message.content[0] as any).text as string;
       const jsonStart = raw.indexOf("{");
       const jsonEnd = raw.lastIndexOf("}");
-      if (jsonStart === -1 || jsonEnd === -1) throw new Error(`${PERSONA_LABEL[persona]} 리뷰 응답에서 JSON을 찾을 수 없습니다.`);
+      if (jsonStart === -1 || jsonEnd === -1) throw new Error(`${PERSONA_LABEL[persona]} 由щ럭 ?묐떟?먯꽌 JSON??李얠쓣 ???놁뒿?덈떎.`);
       const parsed = JSON.parse(raw.slice(jsonStart, jsonEnd + 1));
 
       return {
@@ -186,3 +188,5 @@ export async function POST(req: Request) {
     return NextResponse.json({ ok: false, error: err?.message ?? "Unknown error" }, { status: 500 });
   }
 }
+
+

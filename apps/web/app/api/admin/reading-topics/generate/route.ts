@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder' });
 
@@ -52,7 +54,7 @@ Return ONLY valid JSON (no markdown):
     let message;
     try {
       message = await client.messages.create({
-        model: 'claude-opus-5',
+        model: getPremiumModel(),
         max_tokens: 2000,
         messages: [
           {
@@ -61,9 +63,9 @@ Return ONLY valid JSON (no markdown):
           },
         ],
       });
-      console.log('✓ Claude API call successful');
+      console.log('??Claude API call successful');
     } catch (apiErr: any) {
-      console.error('❌ Claude API Error:', apiErr);
+      console.error('??Claude API Error:', apiErr);
       throw new Error(`Claude API failed: ${apiErr.message}`);
     }
 
@@ -131,3 +133,5 @@ Return ONLY valid JSON (no markdown):
     );
   }
 }
+
+

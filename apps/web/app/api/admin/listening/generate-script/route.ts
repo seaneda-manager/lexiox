@@ -1,7 +1,9 @@
-export const dynamic = 'force-dynamic';
+﻿export const dynamic = 'force-dynamic';
 
 import { NextRequest, NextResponse } from 'next/server';
 import Anthropic from '@anthropic-ai/sdk';
+import { getPremiumModel } from '@/lib/ai/models';
+import { cachedSystemPrompt } from '@/lib/ai/caching';
 import type { ScriptSegment } from '@/models/listening';
 
 const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY || 'placeholder' });
@@ -14,13 +16,13 @@ interface RequestBody {
 /**
  * POST /api/admin/listening/generate-script
  *
- * Transcript를 받아서 Claude를 사용해 단어 레벨 타임스탐프를 생성합니다.
+ * Transcript瑜?諛쏆븘??Claude瑜??ъ슜???⑥뼱 ?덈꺼 ??꾩뒪?먰봽瑜??앹꽦?⑸땲??
  *
- * 입력:
+ * ?낅젰:
  * - transcript: "Professor: Good morning... Student: Hi..."
  * - taskKind: 'conversation' | 'academic_lecture' | 'campus_audio_log'
  *
- * 출력:
+ * 異쒕젰:
  * - scriptSegments: ScriptSegment[]
  */
 export async function POST(request: NextRequest) {
@@ -35,7 +37,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Claude를 사용해 타임스탐프가 있는 JSON 생성
+    // Claude瑜??ъ슜????꾩뒪?먰봽媛 ?덈뒗 JSON ?앹꽦
     const systemPrompt = `You are an expert in TOEFL listening tests.
 Your task is to parse a transcript and generate word-level timestamps for each segment.
 
@@ -72,9 +74,11 @@ ${transcript}
 Generate ScriptSegment objects with word-level timestamps. Output must be valid JSON array only.`;
 
     const response = await client.messages.create({
-      model: 'claude-sonnet-4-6',
+      model: getPremiumModel(),
       max_tokens: 4000,
-      system: systemPrompt,
+      system: [
+        cachedSystemPrompt(systemPrompt),
+      ],
       messages: [
         {
           role: 'user',
@@ -83,16 +87,16 @@ Generate ScriptSegment objects with word-level timestamps. Output must be valid 
       ],
     });
 
-    // Claude의 응답 추출
+    // Claude???묐떟 異붿텧
     const content = response.content[0];
     if (content.type !== 'text') {
       throw new Error('Unexpected response type from Claude');
     }
 
-    // JSON 파싱
+    // JSON ?뚯떛
     let scriptSegments: ScriptSegment[];
     try {
-      // JSON 추출 (마크다운 코드블록이 있을 경우 처리)
+      // JSON 異붿텧 (留덊겕?ㅼ슫 肄붾뱶釉붾줉???덉쓣 寃쎌슦 泥섎━)
       let jsonStr = content.text;
       const jsonMatch = jsonStr.match(/\[[\s\S]*\]/);
       if (jsonMatch) {
@@ -104,13 +108,11 @@ Generate ScriptSegment objects with word-level timestamps. Output must be valid 
       throw new Error('Failed to parse generated script segments');
     }
 
-    // 데이터 검증
-    if (!Array.isArray(scriptSegments)) {
+    // ?곗씠??寃利?    if (!Array.isArray(scriptSegments)) {
       throw new Error('Response must be an array of ScriptSegment objects');
     }
 
-    // 각 segment 검증
-    for (const seg of scriptSegments) {
+    // 媛?segment 寃利?    for (const seg of scriptSegments) {
       if (!seg.id || !seg.speaker || !seg.text || typeof seg.startTime !== 'number' || !Array.isArray(seg.words)) {
         throw new Error('Invalid ScriptSegment structure');
       }
@@ -133,3 +135,5 @@ Generate ScriptSegment objects with word-level timestamps. Output must be valid 
     );
   }
 }
+
+
