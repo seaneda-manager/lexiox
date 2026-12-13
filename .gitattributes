@@ -1,5 +1,4 @@
-# Enforce LF for text files
-* text=auto eol=lf
-
-# Windows batch files keep CRLF
-*.bat text eol=crlf
+*.ts text=auto encoding=UTF-8
+*.tsx text=auto encoding=UTF-8
+*.js text=auto encoding=UTF-8
+*.json text=auto encoding=UTF-8
