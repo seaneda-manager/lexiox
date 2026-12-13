@@ -20,7 +20,7 @@
     "productName": "LEXiOX Kiosk",
     "artifactName": "${productName}-${version}-${arch}.${ext}",
     "files": [
-      "dist/**/*",
+      "dist/*.js",
       "public/**/*",
       "package.json"
     ],
