@@ -1,6 +1,6 @@
 {
   "name": "lexiox-kiosk-windows",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "LEXiOX Kiosk 모드 - Windows 용 Electron 앱",
   "main": "dist/main.js",
   "homepage": "./",

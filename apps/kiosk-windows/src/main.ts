@@ -1,5 +1,5 @@
 import { createHash } from 'crypto';
-import { app, BrowserWindow, globalShortcut, ipcMain, IpcMainInvokeEvent, Menu, powerMonitor, session } from 'electron';
+import { app, BrowserView, BrowserWindow, globalShortcut, ipcMain, IpcMainInvokeEvent, Menu, powerMonitor, session } from 'electron';
 import fs from 'fs';
 import path from 'path';
 
@@ -17,7 +17,7 @@ const WINDOWED = process.argv.includes('--windowed');
 const EXIT_SHORTCUT = 'CommandOrControl+Shift+Q';
 
 let main: BrowserWindow | null = null;
-let unlock: BrowserWindow | null = null;
+let unlock: BrowserView | null = null;
 let config: Config | null = null;
 let allowQuit = false;
 let idleCleared = false;
@@ -71,15 +71,18 @@ function applyLock() {
 }
 
 function reclaimFocus() {
-  if (!main || !locked() || allowQuit || unlock) return;
+  if (!main || !locked() || allowQuit) return;
+  if (main.isFocused() && !main.isMinimized()) return;
   if (main.isMinimized()) main.restore();
   applyLock();
   main.moveTop();
   main.focus();
+  unlock?.webContents.focus();
 }
 
 function showHome() {
   if (!main) return;
+  closeUnlock();
   applyLock();
   if (config) void main.loadURL(SERVER_URL).catch(() => {});
   else void main.loadFile(page('setup.html'));
@@ -136,25 +139,27 @@ function createWindow() {
   showHome();
 }
 
+// 별도 창을 띄우면 Windows 가 작업 표시줄을 올리므로 같은 창 위에 덮는다.
 function openUnlock() {
   if (!main) return;
   if (!config) return app.quit();
-  if (unlock) return unlock.focus();
-  unlock = new BrowserWindow({
-    parent: main,
-    modal: true,
-    width: 380,
-    height: 240,
-    frame: false,
-    resizable: false,
-    alwaysOnTop: true,
+  if (unlock) return unlock.webContents.focus();
+  unlock = new BrowserView({
     webPreferences: { preload: path.join(__dirname, 'preload.js'), devTools: WINDOWED },
   });
-  unlock.setAlwaysOnTop(true, 'screen-saver');
-  void unlock.loadFile(page('unlock.html'));
-  unlock.on('closed', () => {
-    unlock = null;
-  });
+  main.addBrowserView(unlock);
+  const [width, height] = main.getContentSize();
+  unlock.setBounds({ x: 0, y: 0, width, height });
+  unlock.setAutoResize({ width: true, height: true });
+  void unlock.webContents.loadFile(page('unlock.html')).then(() => unlock?.webContents.focus());
+}
+
+function closeUnlock() {
+  if (!main || !unlock) return;
+  main.removeBrowserView(unlock);
+  unlock.webContents.close();
+  unlock = null;
+  main.webContents.focus();
 }
 
 // PIN 입력과 암호 확인은 앱에 들어 있는 화면에서만 받는다.
@@ -189,7 +194,7 @@ ipcMain.handle('unlock', async (event, password: string) => {
 });
 
 ipcMain.handle('request-exit', () => openUnlock());
-ipcMain.handle('close-unlock', () => unlock?.close());
+ipcMain.handle('close-unlock', () => closeUnlock());
 ipcMain.handle('retry', () => showHome());
 
 // 서버에서 암호·설정 변경을 받는다. 인터넷이 끊겨도 저장된 설정으로 잠금은 유지된다.
