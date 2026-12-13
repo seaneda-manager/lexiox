@@ -62,9 +62,25 @@ function isAllowed(url: string) {
 
 const locked = () => !!config && !WINDOWED;
 
-function showHome() {
+// 전체 화면만으로는 Windows 키를 눌렀을 때 작업 표시줄과 다른 창이 위로 올라온다.
+function applyLock() {
   if (!main) return;
   main.setKiosk(locked());
+  main.setMinimizable(!locked());
+  main.setAlwaysOnTop(locked(), 'screen-saver');
+}
+
+function reclaimFocus() {
+  if (!main || !locked() || allowQuit || unlock) return;
+  if (main.isMinimized()) main.restore();
+  applyLock();
+  main.moveTop();
+  main.focus();
+}
+
+function showHome() {
+  if (!main) return;
+  applyLock();
   if (config) void main.loadURL(SERVER_URL).catch(() => {});
   else void main.loadFile(page('setup.html'));
 }
@@ -109,6 +125,8 @@ function createWindow() {
     `);
   });
 
+  main.on('blur', () => setTimeout(reclaimFocus, 100));
+  main.on('minimize', () => setTimeout(reclaimFocus, 100));
   main.on('close', (event) => {
     if (locked() && !allowQuit) event.preventDefault();
   });
@@ -132,6 +150,7 @@ function openUnlock() {
     alwaysOnTop: true,
     webPreferences: { preload: path.join(__dirname, 'preload.js'), devTools: WINDOWED },
   });
+  unlock.setAlwaysOnTop(true, 'screen-saver');
   void unlock.loadFile(page('unlock.html'));
   unlock.on('closed', () => {
     unlock = null;
@@ -217,6 +236,7 @@ if (!app.requestSingleInstanceLock()) {
       void api('login').catch(() => {});
     }
     setInterval(sync, 60_000);
+    setInterval(reclaimFocus, 1_000);
     setInterval(checkIdle, 30_000);
   });
   app.on('will-quit', () => globalShortcut.unregisterAll());
