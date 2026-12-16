@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getServerSupabase } from '@/lib/supabase/server';
+import { startHiNaesinDrillSessionAction } from '../../../passages/actions';
 
 // ── 변형문제 있으면 링크 노출 ─────────────────────────────
 async function VariantLink({ passageId }: { passageId: string }) {
@@ -222,12 +223,16 @@ export default async function HiNaesinDrillCompletePage({
         >
           대시보드
         </Link>
-        <Link
-          href={`/hi-naesin/drill/${sessionId}?step=0`}
-          className="rounded-xl border px-6 py-3 text-sm font-semibold text-neutral-700 text-center hover:bg-neutral-50"
-        >
-          다시 풀기
-        </Link>
+        {/* 제출된 세션은 다시 열 수 없으므로 새 세션으로 시작 */}
+        <form action={startHiNaesinDrillSessionAction}>
+          <input type="hidden" name="passage_id" value={session.passage_id} />
+          <button
+            type="submit"
+            className="w-full rounded-xl border px-6 py-3 text-sm font-semibold text-neutral-700 hover:bg-neutral-50"
+          >
+            다시 풀기
+          </button>
+        </form>
       </div>
     </main>
   );

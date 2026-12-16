@@ -1,6 +1,7 @@
 'use server';
 
 import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
 import { getServerSupabase } from '@/lib/supabase/server';
 import { gradeTranslation, gradeWriting } from '@/lib/hi-naesin/translation-grader';
 import { gradeSentenceAnalysis, validateSentenceAnalysis } from '@/lib/hi-naesin/sentenceAnalysis';
@@ -343,11 +344,16 @@ export async function pollResponseClientAction(
   return data as ClientResponseRow | null;
 }
 
-export async function completeSessionClientAction(sessionId: string): Promise<void> {
+export async function completeSessionClientAction(
+  sessionId: string,
+): Promise<{ ok: true } | { error: string }> {
   const supabase = await getServerSupabase();
-  await supabase.from('hi_naesin_sessions')
+  const { error } = await supabase.from('hi_naesin_sessions')
     .update({ status: 'submitted', submitted_at: new Date().toISOString() })
     .eq('id', sessionId);
+  if (error) return { error: error.message };
+  revalidatePath('/hi-naesin');
+  return { ok: true };
 }
 
 // ── 해석/작문 AI 채점 (클라이언트가 제출 후 비동기 호출 → 제출 응답 블로킹 방지) ──

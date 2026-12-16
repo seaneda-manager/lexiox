@@ -2,13 +2,13 @@ import { notFound, redirect } from 'next/navigation';
 import { getServerSupabase } from '@/lib/supabase/server';
 import DrillClient from './_components/DrillClient';
 import { passageSourceLabel } from '@/lib/hi-naesin/passageLabel';
+import { PLAYABLE_DRILL_TYPES } from '@/lib/hi-naesin/progress';
 
 export const dynamic = 'force-dynamic';
 
 type Params = Promise<{ sessionId: string }>;
 type SearchParams = Promise<{ type?: string; step?: string }>;
 
-const TYPE_ORDER = ['vocab', 'structure_svo', 'translation', 'fill_blank', 'writing', 'grammar_choice'] as const;
 
 type DrillRow = {
   id: string;
@@ -86,7 +86,7 @@ export default async function HiNaesinDrillPage({
     drillsByType[d.drill_type].push(d);
   }
   const enabledDrillTypes = (assignmentData as any)?.enabled_drill_types as string[] | null ?? null;
-  const availableTypes = (TYPE_ORDER as readonly string[]).filter(
+  const availableTypes = (PLAYABLE_DRILL_TYPES as readonly string[]).filter(
     (t) => (drillsByType[t]?.length ?? 0) > 0
       && (enabledDrillTypes === null || enabledDrillTypes.includes(t)),
   );

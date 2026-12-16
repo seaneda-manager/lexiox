@@ -21,6 +21,8 @@ export async function startHiNaesinDrillSessionAction(
     .eq('passage_id', passageId)
     .eq('session_type', 'drill')
     .eq('status', 'started')
+    .order('started_at', { ascending: false })
+    .limit(1)
     .maybeSingle();
 
   // 배정 ID 조회

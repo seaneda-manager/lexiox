@@ -170,14 +170,7 @@ export default async function PtSummaryPage() {
   const grammarDone  = (grammarToday ?? []).length > 0;
   const grammarCount = (grammarToday ?? []).length;
 
-  // 취약 문법 (최근 오답 기준)
-  const { data: grammarWrongRows } = await supabase
-    .from('hi_naesin_drill_responses')
-    .select('drill_id')
-    .eq('student_id', user.id)
-    .eq('is_correct', false)
-    .gte('created_at', today);
-
+  // 취약 문법 (아직 미구현)
   const weakGrammar: string[] = []; // 실제론 drill payload의 category 조인 필요
 
   // ── 5. 스피킹 ─────────────────────────────────────────────

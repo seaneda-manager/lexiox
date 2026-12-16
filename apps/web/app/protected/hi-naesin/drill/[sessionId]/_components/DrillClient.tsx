@@ -169,6 +169,25 @@ export default function DrillClient({
   const needsSelfCheck  = isSelfCheckType && isAnswered && response?.is_correct === null;
   const showNextButton  = isSelfCheckType && isAnswered && response?.is_correct !== null;
 
+  // ── 완료 처리 ─────────────────────────────────────────
+  const [finishing, setFinishing] = useState(false);
+  const [finishError, setFinishError] = useState(false);
+  const allAnswered = availableTypes.every((t) => typeInfoMap[t].done >= typeInfoMap[t].total);
+
+  const finish = useCallback(() => {
+    setFinishing(true);
+    setFinishError(false);
+    startTransition(async () => {
+      const result = await completeSessionClientAction(sessionId).catch(() => ({ error: 'network' }));
+      if ('error' in result) {
+        setFinishing(false);
+        setFinishError(true);
+        return;
+      }
+      router.push(`/hi-naesin/drill/${sessionId}/complete`);
+    });
+  }, [sessionId, router]);
+
   // ── 네비게이션 헬퍼 ───────────────────────────────────
   const goNext = useCallback(() => {
     const nextStep = currentStep + 1;
@@ -178,12 +197,9 @@ export default function DrillClient({
       setCurrentType(nextType);
       setCurrentStep(typeInfoMap[nextType]?.firstUnanswered ?? 0);
     } else {
-      startTransition(async () => {
-        await completeSessionClientAction(sessionId);
-        router.push(`/hi-naesin/drill/${sessionId}/complete`);
-      });
+      finish();
     }
-  }, [currentStep, typeTotal, nextType, typeInfoMap, sessionId, router]);
+  }, [currentStep, typeTotal, nextType, typeInfoMap, finish]);
 
   // ── 답변 제출 ─────────────────────────────────────────
   const handleSubmit = useCallback((e: React.FormEvent<HTMLFormElement>) => {
@@ -358,6 +374,26 @@ export default function DrillClient({
               );
             })}
           </div>
+
+          {/* 순서를 건너뛰며 풀어도 다 풀면 바로 완료할 수 있게 */}
+          {(allAnswered || finishing) && !needsSelfCheck && (
+            <div role="status" className="space-y-3 rounded-2xl border-2 border-emerald-300 bg-emerald-50 p-4 text-center">
+              <p className="text-sm font-bold text-emerald-800">🎉 모든 문제를 다 풀었어요!</p>
+              <button
+                type="button"
+                onClick={finish}
+                disabled={finishing}
+                className="w-full rounded-xl bg-emerald-600 py-3 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              >
+                {finishing ? '완료 처리 중...' : '완료하고 결과 보기 →'}
+              </button>
+            </div>
+          )}
+          {finishError && (
+            <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              완료 처리에 실패했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.
+            </p>
+          )}
 
           {/* 블록 내 진행 바 */}
           <div className="space-y-1">

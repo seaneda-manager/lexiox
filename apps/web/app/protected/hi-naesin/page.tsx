@@ -6,17 +6,21 @@ import type { HiNaesinDrillType, HiNaesinSourceType } from '@/models/hi-naesin';
 import { startHiNaesinDrillSessionAction } from './passages/actions';
 import SectionGuide from '@/app/components/SectionGuide';
 import { passageSourceLabel, passageGroup, passageUnitLabel } from '@/lib/hi-naesin/passageLabel';
+import { PLAYABLE_DRILL_TYPES, fetchAllRows } from '@/lib/hi-naesin/progress';
 
 export const dynamic = 'force-dynamic';
 
 // ── 드릴 타입 표시 순서 & 라벨 (고등용) ─────────────────────
 const DRILL_COLS: { type: HiNaesinDrillType; label: string; short: string }[] = [
-  { type: 'vocab',          label: '단어',   short: '단어' },
-  { type: 'translation',    label: '해석',   short: '해석' },
-  { type: 'writing',        label: '작문',   short: '작문' },
-  { type: 'fill_blank',     label: '빈칸',   short: '빈칸' },
-  { type: 'grammar_choice', label: '문법',   short: '문법' },
-  { type: 'summary',        label: '요약',   short: '요약' },
+  { type: 'vocab',               label: '단어',      short: '단어' },
+  { type: 'structure_svo',       label: '구조 분석', short: '구조' },
+  { type: 'translation_arrange', label: '해석 배열', short: '해석배열' },
+  { type: 'translation',         label: '해석',      short: '해석' },
+  { type: 'translation_choice',  label: '해석 확인', short: '해석확인' },
+  { type: 'fill_blank',          label: '빈칸',      short: '빈칸' },
+  { type: 'writing_arrange',     label: '작문 배열', short: '작문배열' },
+  { type: 'writing',             label: '작문',      short: '작문' },
+  { type: 'grammar_choice',      label: '문법',      short: '문법' },
 ];
 
 type CellStatus = 'done' | 'partial' | 'empty' | 'none'; // none = 해당 드릴 없음
@@ -40,6 +44,7 @@ type PassageProgress = {
   }>;
   totalDone:   number;
   totalDrills: number;
+  isDone:      boolean;
 };
 
 
@@ -88,7 +93,7 @@ export default async function HiNaesinDashboard() {
 
   const { data: assignments } = await supabase
     .from('hi_naesin_assignments')
-    .select('passage_id, due_at, assigned_at')
+    .select('passage_id, due_at, assigned_at, enabled_drill_types')
     .eq('student_id', user.id);
 
   // 시험이 지난 지 4개월(120일) 넘은 배정만 숨김 (직후엔 복습용으로 계속 보임)
@@ -127,67 +132,74 @@ export default async function HiNaesinDashboard() {
   );
 
   // ── 4. 드릴 목록 (passage_id + drill_type + id) ───────────
-  const { data: drills } = await supabase
-    .from('hi_naesin_drills')
-    .select('id, passage_id, drill_type')
-    .in('passage_id', assignedIds)
-    .eq('is_published', true);
+  // 풀이 화면과 같은 기준: is_published 는 보지 않고, 배정에서 켠 유형만 센다.
+  const enabledByPassage = new Map<string, Set<string> | null>();
+  for (const a of activeAssignments as any[]) {
+    enabledByPassage.set(
+      a.passage_id,
+      a.enabled_drill_types ? new Set<string>(a.enabled_drill_types) : null,
+    );
+  }
 
-  // drillId → {passageId, drillType}
-  const drillMeta = new Map(
-    (drills ?? []).map((d: any) => [d.id as string, {
-      passageId: d.passage_id as string,
-      drillType: d.drill_type as HiNaesinDrillType,
-    }])
+  const drills = await fetchAllRows<{ id: string; passage_id: string; drill_type: string }>((from, to) =>
+    supabase
+      .from('hi_naesin_drills')
+      .select('id, passage_id, drill_type')
+      .in('passage_id', assignedIds)
+      .in('drill_type', [...PLAYABLE_DRILL_TYPES])
+      .order('id')
+      .range(from, to),
   );
-  const drillIds = [...drillMeta.keys()];
 
-  // passageId → drillType → count
+  // drillId → {passageId, drillType},  passageId → drillType → count
+  const drillMeta = new Map<string, { passageId: string; drillType: string }>();
   const drillCount: Record<string, Record<string, number>> = {};
-  for (const d of drills ?? []) {
-    const pid = (d as any).passage_id as string;
-    const dt  = (d as any).drill_type as string;
-    if (!drillCount[pid]) drillCount[pid] = {};
-    drillCount[pid][dt] = (drillCount[pid][dt] ?? 0) + 1;
+  for (const d of drills) {
+    const enabled = enabledByPassage.get(d.passage_id);
+    if (enabled && !enabled.has(d.drill_type)) continue;
+    drillMeta.set(d.id, { passageId: d.passage_id, drillType: d.drill_type });
+    drillCount[d.passage_id] ??= {};
+    drillCount[d.passage_id][d.drill_type] = (drillCount[d.passage_id][d.drill_type] ?? 0) + 1;
   }
 
-  // ── 5. 학생 응답 (해당 드릴에 대한) ──────────────────────
-  const { data: responses } = drillIds.length > 0
-    ? await supabase
-        .from('hi_naesin_drill_responses')
-        .select('drill_id')
-        .eq('student_id', user.id)
-        .in('drill_id', drillIds)
-    : { data: [] };
-
-  // passageId → drillType → 응답 수
-  const answeredCount: Record<string, Record<string, number>> = {};
-  for (const r of responses ?? []) {
-    const meta = drillMeta.get((r as any).drill_id as string);
-    if (!meta) continue;
-    const { passageId, drillType } = meta;
-    if (!answeredCount[passageId]) answeredCount[passageId] = {};
-    answeredCount[passageId][drillType] =
-      (answeredCount[passageId][drillType] ?? 0) + 1;
-  }
-
-  // ── 6. 세션 정보 (이어하기용) ────────────────────────────
+  // ── 5. 세션 정보 (완료 여부 + 이어하기) ───────────────────
   const { data: sessions } = await supabase
     .from('hi_naesin_sessions')
     .select('id, passage_id, status')
     .eq('student_id', user.id)
+    .eq('session_type', 'drill')
     .in('passage_id', assignedIds)
     .order('started_at', { ascending: false });
 
-  // 지문별 가장 최근 세션
+  // 지문별 가장 최근 세션 + 한 번이라도 끝낸 지문
   const sessionMap = new Map<string, { id: string; status: string }>();
-  for (const s of sessions ?? []) {
-    if (!sessionMap.has((s as any).passage_id)) {
-      sessionMap.set((s as any).passage_id, {
-        id:     (s as any).id,
-        status: (s as any).status,
-      });
-    }
+  const submittedPassages = new Set<string>();
+  for (const s of (sessions ?? []) as any[]) {
+    if (!sessionMap.has(s.passage_id)) sessionMap.set(s.passage_id, { id: s.id, status: s.status });
+    if (s.status !== 'started') submittedPassages.add(s.passage_id);
+  }
+
+  // ── 6. 학생 응답 (응답 테이블엔 student_id 가 없어 세션으로 조회) ──
+  const sessionIds = ((sessions ?? []) as any[]).map((s) => s.id as string);
+  const responses = sessionIds.length > 0
+    ? await fetchAllRows<{ drill_id: string }>((from, to) =>
+        supabase
+          .from('hi_naesin_drill_responses')
+          .select('drill_id')
+          .in('session_id', sessionIds)
+          .order('id')
+          .range(from, to),
+      )
+    : [];
+
+  // passageId → drillType → 응답한 드릴 수 (다시 풀어도 한 번만)
+  const answeredCount: Record<string, Record<string, number>> = {};
+  for (const drillId of new Set(responses.map((r) => r.drill_id))) {
+    const meta = drillMeta.get(drillId);
+    if (!meta) continue;
+    const { passageId, drillType } = meta;
+    answeredCount[passageId] ??= {};
+    answeredCount[passageId][drillType] = (answeredCount[passageId][drillType] ?? 0) + 1;
   }
 
   // ── 7. PassageProgress 조합 ───────────────────────────────
@@ -231,6 +243,7 @@ export default async function HiNaesinDashboard() {
       cols,
       totalDone,
       totalDrills,
+      isDone: submittedPassages.has(pid) || (totalDrills > 0 && totalDone >= totalDrills),
     };
   });
 
@@ -253,12 +266,12 @@ export default async function HiNaesinDashboard() {
   // ── 8. "이어하기" 타겟 — 첫 번째 미완성 지문 ─────────────
   const nextPassage =
     progressList.find(
-      (p) => p.totalDrills > 0 && p.totalDone < p.totalDrills
+      (p) => p.totalDrills > 0 && !p.isDone
     ) ?? null;
 
   // 전체 완주 여부
   const allDone = progressList.every(
-    (p) => p.totalDrills === 0 || p.totalDone >= p.totalDrills
+    (p) => p.totalDrills === 0 || p.isDone
   );
 
   return (
@@ -426,7 +439,7 @@ export default async function HiNaesinDashboard() {
                 const pct = p.totalDrills > 0
                   ? Math.round((p.totalDone / p.totalDrills) * 100)
                   : 0;
-                const isAllDone = p.totalDrills > 0 && p.totalDone >= p.totalDrills;
+                const isAllDone = p.isDone;
 
                 // 날짜 prefix 제거 (예: "2026-6-21 35 제목" → "제목")
                 const displayTitle = p.title.replace(/^\d{4}-\d{1,2}-\d{1,2}\s+\d+\s*/, '');
