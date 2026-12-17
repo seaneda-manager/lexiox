@@ -202,6 +202,7 @@ function allItems(role: StaffRole): StaffNavItem[] {
 
     // ── 본사 ──
     { section: S.hq, href: "/admin/franchise", label: "프랜차이즈 허브", icon: Building2, perm: "franchise.hq" },
+    { section: S.hq, href: "/teacher/naesin/branches", label: "학원별 내신 콘텐츠", icon: Library, perm: "branches.view_all" },
 
     // ── 시스템 (Super) ──
     { section: S.system, href: "/admin/kiosk-settings", label: "Kiosk 설정", icon: Monitor, perm: "system.admin" },

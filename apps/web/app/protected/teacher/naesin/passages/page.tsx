@@ -37,9 +37,14 @@ export default async function PassagesPage({ searchParams }: { searchParams: Pro
     const { data } = await db.from("organizations").select("id, name").in("id", orgIds);
     for (const o of data ?? []) orgName.set((o as any).id, (o as any).name);
   }
+  const filteredOrg = actor.isHq && sp.org && /^[0-9a-f-]{36}$/i.test(sp.org) ? sp.org : null;
+  if (filteredOrg && !orgName.has(filteredOrg)) {
+    const { data } = await db.from("organizations").select("id, name").eq("id", filteredOrg).maybeSingle();
+    if (data) orgName.set((data as any).id, (data as any).name);
+  }
   const owner = (oid: string | null) => (!oid ? "본사" : actor.isHq ? orgName.get(oid) ?? "학원" : "우리 학원");
   const chip = (k: string, l: string) => (
-    <Link href={`/teacher/naesin/passages?scope=${k}${q ? `&q=${encodeURIComponent(q)}` : ""}`} className={`rounded-full border px-3 py-1 text-xs font-semibold ${scope === k ? "bg-slate-900 text-white" : "bg-white"}`}>{l}</Link>
+    <Link href={`/teacher/naesin/passages?scope=${k}${q ? `&q=${encodeURIComponent(q)}` : ""}${sp.org && actor.isHq ? `&org=${sp.org}` : ""}`} className={`rounded-full border px-3 py-1 text-xs font-semibold ${scope === k ? "bg-slate-900 text-white" : "bg-white"}`}>{l}</Link>
   );
 
   return (
@@ -51,7 +56,14 @@ export default async function PassagesPage({ searchParams }: { searchParams: Pro
         </div>
         <Link href="/teacher/naesin/passages/new" className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white">+ 새 지문</Link>
       </header>
+      {filteredOrg && (
+        <p className="flex items-center gap-2 rounded-lg bg-indigo-50 px-3 py-2 text-xs text-indigo-800">
+          {orgName.get(filteredOrg) ?? "학원"} 지문만 보는 중
+          <Link href="/teacher/naesin/passages" className="font-semibold underline">필터 해제</Link>
+        </p>
+      )}
       <form className="flex flex-wrap items-center gap-2">
+        {filteredOrg && <input type="hidden" name="org" value={filteredOrg} />}
         <input name="q" defaultValue={q} placeholder="제목·학교 검색" className="rounded-lg border px-3 py-1.5 text-sm" />
         <input type="hidden" name="scope" value={scope} />
         <button className="rounded-lg border px-3 py-1.5 text-sm">검색</button>
