@@ -68,6 +68,8 @@ export function isStaffRole(role: string): role is StaffRole {
 // 섹션 이름 (한 곳에서 관리)
 export const S = {
   today: "오늘 운영",
+  eval: "학생 평가",
+  words: "단어 관리",
   people: "학생·반 관리",
   assign: "배정·시험 관리",
   tools: "수업 도구",
@@ -99,44 +101,48 @@ function homeFor(role: StaffRole): StaffNavItem {
 
 function allItems(role: StaffRole): StaffNavItem[] {
   const items: StaffNavItem[] = [
-    // ── 오늘 운영 ──
+    // ── 오늘 운영 (오늘 바로 할 일) ──
     homeFor(role),
     { section: S.today, href: "/teacher/session", label: "오늘의 수업", icon: ClipboardCheck, perm: "today.sessions" },
     { section: S.today, href: "/admin/attendance", label: "출석 현황", icon: Calendar, perm: "attendance.check" },
     { section: S.today, href: "/admin/homework", label: "숙제 관리", icon: ClipboardCheck, perm: "homework.grade" },
-    { section: S.today, href: "/teacher/students", label: "학생 현황", icon: Users, perm: "students.view" },
-    { section: S.today, href: "/admin/dashboard", label: "학생 진행 현황", icon: BarChart2, perm: "students.view" },
-    { section: S.today, href: "/teacher/feedback", label: "피드백 현황", icon: ClipboardCheck, perm: "students.view" },
-    { section: S.today, href: "/teacher/reviews", label: "리뷰 관리", icon: ClipboardCheck, perm: "students.view" },
-    { section: S.today, href: "/teacher/vocab-review", label: "단어 복습 현황", icon: RotateCcw, perm: "reports.view" },
-    { section: S.today, href: "/teacher/reports/students", label: "활동 리포트", icon: BarChart2, perm: "reports.view" },
+    { section: S.today, href: "/teacher/study-check", label: "학습 완료 체크", icon: CheckSquare, perm: "study_check.write" },
     { section: S.today, href: "/teacher/tasks", label: "할 일 관리", icon: CheckSquare },
 
-    // ── 학생·반 관리 ──
+    // ── 학생 평가 (결과 보고, 피드백, 기록) ──
+    { section: S.eval, href: "/teacher/students", label: "학생 평가", icon: Users, perm: "students.view" },
+    { section: S.eval, href: "/teacher/feedback", label: "피드백 현황", icon: ClipboardCheck, perm: "students.view" },
+    { section: S.eval, href: "/teacher/reviews", label: "리뷰 관리", icon: ClipboardCheck, perm: "students.view" },
+    { section: S.eval, href: "/teacher/reports/students", label: "활동 리포트", icon: BarChart2, perm: "reports.view" },
+    { section: S.eval, href: "/admin/dashboard", label: "학생 진행 현황", icon: BarChart2, perm: "students.view" },
+    { section: S.eval, href: "/teacher/vocab-review", label: "단어 복습 현황", icon: RotateCcw, perm: "reports.view" },
+    { section: S.eval, href: "/teacher/lesson-log", label: "수업 로그", icon: ClipboardCheck, perm: "lesson_log.write" },
+    { section: S.eval, href: "/admin/deepcheck", label: "DeepCheck 현황", icon: BookText, perm: "reports.view" },
+    { section: S.eval, href: "/teacher/middle-naesin-drill-results", label: "중학내신 드릴 결과", icon: BarChart2, perm: "reports.view" },
+
+    // ── 배정·시험 관리 ──
+    { section: S.assign, href: "/teacher/homework-calendar", label: "배정 캘린더", icon: Calendar, perm: "assign.manage" },
+    { section: S.assign, href: "/teacher/exam-schedule", label: "시험 배정", icon: ClipboardList, perm: "assign.manage" },
+    { section: S.assign, href: "/admin/homework/books", label: "교재별 정기 숙제", icon: Library, perm: "assign.manage" },
+    { section: S.assign, href: "/teacher/game-assign", label: "게임 배정", icon: Gamepad2, perm: "assign.manage" },
+    { section: S.assign, href: "/teacher/reports/assignments", label: "배정 과제 현황", icon: BarChart2, perm: "reports.view" },
+    { section: S.assign, href: "/admin/exam-scope", label: "내신 시험 범위", icon: BookOpen, perm: "assign.manage" },
+    { section: S.assign, href: "/admin/level-test", label: "레벨 테스트", icon: BarChart2, perm: "assign.manage" },
+
+    // ── 단어 ──
+    { section: S.words, href: "/admin/vocab/assign", label: "단어 배정", icon: UserPlus, perm: "assign.manage" },
+    { section: S.words, href: "/admin/vocab/Tracks", label: "트랙 배포", icon: Send, perm: "assign.manage" },
+    { section: S.words, href: "/teacher/vocab-exams", label: "단어 시험 출제", icon: FileText, perm: "exam.create" },
+    { section: S.words, href: "/teacher/vocab-test-config", label: "단어 시험 설정", icon: Settings, perm: "exam.create" },
+
+    // ── 학생·반 관리 (등록·정보) ──
     { section: S.people, href: "/admin/students", label: "학생 추가/관리", icon: UserPlus, perm: "students.manage" },
     { section: S.people, href: "/admin/classes", label: "반 관리", icon: Users, perm: "classes.manage" },
     { section: S.people, href: "/admin/guardians", label: "학부모 연락처", icon: Users, perm: "guardians.view" },
     { section: S.people, href: "/admin/schools", label: "학교 관리", icon: School, perm: "students.manage" },
     { section: S.people, href: "/admin/exam-mode", label: "시험모드 현황", icon: Calendar, perm: "students.view" },
-    { section: S.people, href: "/admin/exam-scope", label: "내신 시험 범위", icon: BookOpen, perm: "assign.manage" },
-    { section: S.people, href: "/teacher/homework-calendar", label: "배정 캘린더", icon: Calendar, perm: "assign.manage" },
-    { section: S.people, href: "/teacher/lesson-log", label: "수업 로그", icon: ClipboardCheck, perm: "lesson_log.write" },
-    { section: S.people, href: "/teacher/study-check", label: "학습 완료 체크", icon: CheckSquare, perm: "study_check.write" },
     // 원장이 선생님 직급과 권한을 정하는 화면 (2단계에서 구현)
     { section: S.people, label: "직급·권한 관리 (soon)", icon: ShieldCheck, perm: "branch.staff", disabled: true },
-
-    // ── 배정·시험 관리 ──
-    { section: S.assign, href: "/teacher/exam-schedule", label: "시험 배정", icon: ClipboardList, perm: "assign.manage" },
-    { section: S.assign, href: "/teacher/vocab-exams", label: "단어 시험 출제", icon: FileText, perm: "exam.create" },
-    { section: S.assign, href: "/teacher/vocab-test-config", label: "단어 시험 설정", icon: Settings, perm: "exam.create" },
-    { section: S.assign, href: "/admin/homework/books", label: "교재별 정기 숙제", icon: Library, perm: "assign.manage" },
-    { section: S.assign, href: "/teacher/game-assign", label: "게임 배정", icon: Gamepad2, perm: "assign.manage" },
-    { section: S.assign, href: "/admin/vocab/assign", label: "단어 배정", icon: UserPlus, perm: "assign.manage" },
-    { section: S.assign, href: "/admin/vocab/Tracks", label: "트랙 배포", icon: Send, perm: "assign.manage" },
-    { section: S.assign, href: "/admin/level-test", label: "레벨 테스트", icon: BarChart2, perm: "assign.manage" },
-    { section: S.assign, href: "/admin/deepcheck", label: "DeepCheck 현황", icon: BookText, perm: "reports.view" },
-    { section: S.assign, href: "/teacher/reports/assignments", label: "배정 과제 현황", icon: BarChart2, perm: "reports.view" },
-    { section: S.assign, href: "/teacher/middle-naesin-drill-results", label: "중학내신 드릴 결과", icon: BarChart2, perm: "reports.view" },
 
     // ── 수업 도구 (선생님·원장이 수업에 바로 쓰는 것) ──
     { section: S.tools, href: "/vocab/hub-new", label: "단어 학습", icon: Library },
