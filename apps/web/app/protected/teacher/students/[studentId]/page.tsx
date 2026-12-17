@@ -1,455 +1,256 @@
-// apps/web/app/(protected)/teacher/students/[studentId]/page.tsx
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  BarChart2,
-  BookOpen,
-  Headphones,
-  Mic2,
-  PenLine,
-  NotebookText,
-  CalendarDays,
-} from "lucide-react";
-import { getServerSupabase } from "@/lib/supabase/server";
-import { getSubjectReadiness, getRecentWeaknessNotes } from "@/lib/planner/readiness";
+import { notFound, redirect } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { getStaffId } from "@/lib/diagnosis/auth";
+import { getServiceSupabase } from "@/lib/supabase/service";
+import { loadDiagnosis } from "@/lib/diagnosis/load";
+import { loadRemediations } from "@/lib/diagnosis/remediation";
+import { buildCards } from "@/lib/diagnosis/summary";
+import { PART_LABEL, PART_ORDER } from "@/lib/diagnosis/taxonomy";
+import { loadExecution } from "@/lib/teacher/execution";
+import type { OneOnOneLog } from "@/lib/teacher/oneOnOne";
+import DiagnosisView from "@/components/diagnosis/DiagnosisView";
+import ClassTimesEditor from "./_components/ClassTimesEditor";
+import OneOnOneLogForm from "./_components/OneOnOneLogForm";
 
 export const dynamic = "force-dynamic";
-export const revalidate = 0;
+export const maxDuration = 120;
 
-type PageProps = {
+const TABS = [
+  { key: "homework", label: "숙제 (집)" },
+  { key: "academy", label: "학원 온라인" },
+  { key: "diagnosis", label: "진단 · 평가" },
+  { key: "log", label: "1:1 로그" },
+] as const;
+type Tab = (typeof TABS)[number]["key"];
+
+const pct = (a: number, b: number) => (b ? Math.round((a / b) * 100) : null);
+const tone = (p: number | null) =>
+  p === null
+    ? "border-gray-200 bg-white text-gray-400"
+    : p >= 80
+      ? "border-emerald-300 bg-emerald-50 text-emerald-800"
+      : p >= 60
+        ? "border-amber-300 bg-amber-50 text-amber-800"
+        : "border-rose-300 bg-rose-50 text-rose-800";
+const STATUS = { practice: "drill 중", test: "시험 대기", resolved: "해결", failed: "미달" } as const;
+
+export default async function StudentPage({
+  params,
+  searchParams,
+}: {
   params: Promise<{ studentId: string }>;
-};
-
-function fmtDate(iso: string | null) {
-  if (!iso) return "날짜 정보 없음";
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return "날짜 정보 없음";
-  return `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
-}
-
-function scoreColor(pct: number) {
-  if (pct >= 70) return "bg-emerald-50 text-emerald-700";
-  if (pct >= 50) return "bg-amber-50 text-amber-700";
-  return "bg-rose-50 text-rose-700";
-}
-
-async function fetchLabels(
-  supabase: Awaited<ReturnType<typeof getServerSupabase>>,
-  table: string,
-  ids: (string | null)[],
-) {
-  const uniqueIds = [...new Set(ids.filter((id): id is string => !!id))];
-  const map = new Map<string, string>();
-  if (uniqueIds.length === 0) return map;
-
-  const { data, error } = await supabase.from(table).select("id, label").in("id", uniqueIds);
-  if (error) {
-    console.error(`TeacherStudentDetailPage ${table} label lookup error`, error);
-    return map;
-  }
-  (data ?? []).forEach((row: any) => map.set(row.id, row.label ?? "시험"));
-  return map;
-}
-
-export default async function TeacherStudentDetailPage({ params }: PageProps) {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  if (!(await getStaffId())) redirect("/auth/forbidden");
   const { studentId } = await params;
-  const supabase = await getServerSupabase();
+  if (!/^[0-9a-f-]{36}$/i.test(studentId)) notFound();
+  const sp = await searchParams;
+  const tab: Tab = TABS.some((t) => t.key === sp.tab) ? (sp.tab as Tab) : "homework";
 
-  // 1) 학생 프로필
-  const { data: profile, error: profileError } = await supabase
-    .from("profiles")
-    .select("id, full_name")
-    .eq("id", studentId)
+  const svc = getServiceSupabase();
+  const { data: academy } = await svc
+    .from("academy_students")
+    .select("id, display_name, school, grade")
+    .or(`id.eq.${studentId},auth_user_id.eq.${studentId},user_id.eq.${studentId}`)
+    .limit(1)
     .maybeSingle();
+  const { data: profile } = academy ? { data: null } : await svc.from("profiles").select("full_name").eq("id", studentId).maybeSingle();
+  if (!academy && !profile) notFound();
+  const name = (academy?.display_name ?? profile?.full_name ?? "학생") as string;
 
-  if (profileError || !profile) {
-    notFound();
-  }
-
-  const studentName = profile!.full_name ?? "이름 미등록";
-
-  // 2) R/L/S/W 결과 (각 최신 10건)
-  const [
-    { data: readingRows, error: readingError },
-    { data: listeningRows, error: listeningError },
-    { data: speakingRows, error: speakingError },
-    { data: writingRows, error: writingError },
-  ] = await Promise.all([
-    supabase
-      .from("reading_results_2026")
-      .select("id, test_id, total_questions, finished_at")
-      .eq("user_id", studentId)
-      .order("finished_at", { ascending: false })
-      .limit(10),
-    supabase
-      .from("listening_results_2026")
-      .select("id, test_id, module, difficulty, correct_count, total_questions, finished_at")
-      .eq("user_id", studentId)
-      .order("finished_at", { ascending: false })
-      .limit(10),
-    supabase
-      .from("speaking_results_2026")
-      .select("id, test_id, final_total_score, ai_total_score, grading_status, created_at")
-      .eq("user_id", studentId)
-      .order("created_at", { ascending: false })
-      .limit(10),
-    supabase
-      .from("writing_2026_sessions")
-      .select("id, test_id, final_total_score, grading_status, created_at")
-      .eq("user_id", studentId)
-      .order("created_at", { ascending: false })
-      .limit(10),
-  ]);
-
-  for (const [name, error] of [
-    ["reading_results_2026", readingError],
-    ["listening_results_2026", listeningError],
-    ["speaking_results_2026", speakingError],
-    ["writing_2026_sessions", writingError],
-  ] as const) {
-    if (error) console.error(`TeacherStudentDetailPage ${name} error`, error);
-  }
-
-  const reading = readingRows ?? [];
-  const listening = listeningRows ?? [];
-  const speaking = speakingRows ?? [];
-  const writing = writingRows ?? [];
-
-  // 3) 시험 라벨 (test_id → label)
-  const [readingLabels, listeningLabels, speakingLabels, writingLabels] = await Promise.all([
-    fetchLabels(supabase, "reading_tests_2026", reading.map((r: any) => r.test_id)),
-    fetchLabels(supabase, "listening_tests_2026", listening.map((r: any) => r.test_id)),
-    fetchLabels(supabase, "speaking_tests", speaking.map((r: any) => r.test_id)),
-    fetchLabels(supabase, "writing_tests", writing.map((r: any) => r.test_id)),
-  ]);
-
-  // 4) 요약 통계
-  const listeningAvg = listening.length
-    ? Math.round(
-        listening.reduce(
-          (sum: number, r: any) =>
-            sum + (r.total_questions ? (r.correct_count / r.total_questions) * 100 : 0),
-          0,
-        ) / listening.length,
-      )
+  const times = academy
+    ? await svc.from("student_class_times").select("weekday, start_time, end_time").eq("student_id", academy.id).order("weekday")
     : null;
+  const slots = ((times?.data ?? []) as any[]).map((t) => ({
+    weekday: t.weekday as number,
+    start: String(t.start_time).slice(0, 5),
+    end: String(t.end_time).slice(0, 5),
+  }));
 
-  const gradedSpeaking = speaking.filter(
-    (r: any) => r.final_total_score != null || r.ai_total_score != null,
-  );
-  const speakingAvg = gradedSpeaking.length
-    ? Math.round(
-        gradedSpeaking.reduce(
-          (sum: number, r: any) => sum + (r.final_total_score ?? r.ai_total_score ?? 0),
-          0,
-        ) / gradedSpeaking.length,
-      )
-    : null;
+  const data = await loadDiagnosis(studentId);
+  const remediations = await loadRemediations(data.studentId);
+  const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
-  const gradedWriting = writing.filter((r: any) => r.final_total_score != null);
-  const writingAvg = gradedWriting.length
-    ? Math.round(
-        gradedWriting.reduce((sum: number, r: any) => sum + (r.final_total_score ?? 0), 0) /
-          gradedWriting.length,
-      )
-    : null;
+  let body: React.ReactNode = null;
 
-  const hasAnyResult = reading.length + listening.length + speaking.length + writing.length > 0;
-
-  // 5) 시험 준비도 + 약점 메모 (academy_students.id 해석 — profiles.id와 다를 수 있음)
-  let academyStudentId: string | null = null;
-  for (const col of ["id", "auth_user_id", "user_id", "profile_id"] as const) {
-    const { data } = await supabase
-      .from("academy_students")
-      .select("id")
-      .eq(col as string, studentId)
-      .maybeSingle();
-    if (data?.id) {
-      academyStudentId = String(data.id);
-      break;
-    }
-  }
-
-  const examReadiness = academyStudentId
-    ? await getSubjectReadiness(supabase, academyStudentId).catch(() => [])
-    : [];
-  const weaknessNotes = academyStudentId
-    ? await getRecentWeaknessNotes(supabase, academyStudentId).catch(() => [])
-    : [];
-
-  return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6">
-      {/* 상단 헤더 */}
-      <header className="space-y-3">
-        <Link
-          href="/teacher/students"
-          className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium text-gray-700 hover:border-emerald-500 hover:text-emerald-700"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          학생 목록으로
-        </Link>
-
-        <div className="rounded-xl border bg-white p-4 shadow-sm">
-          <div className="text-xs font-semibold text-gray-500">Student Profile</div>
-          <h1 className="text-xl font-bold tracking-tight text-gray-900">{studentName}</h1>
-        </div>
-      </header>
-
-      {/* 섹션별 요약 카드 */}
-      <div className="grid gap-3 sm:grid-cols-4">
-        <StatCard
-          icon={<BookOpen className="h-4 w-4" />}
-          label="Reading"
-          count={reading.length}
-          sub="응시 횟수"
-        />
-        <StatCard
-          icon={<Headphones className="h-4 w-4" />}
-          label="Listening"
-          count={listening.length}
-          sub={listeningAvg !== null ? `평균 정답률 ${listeningAvg}%` : "응시 횟수"}
-        />
-        <StatCard
-          icon={<Mic2 className="h-4 w-4" />}
-          label="Speaking"
-          count={speaking.length}
-          sub={
-            speakingAvg !== null
-              ? `평균 점수 ${speakingAvg}/30`
-              : speaking.length > 0
-                ? "채점 대기중"
-                : "응시 횟수"
-          }
-        />
-        <StatCard
-          icon={<PenLine className="h-4 w-4" />}
-          label="Writing"
-          count={writing.length}
-          sub={
-            writingAvg !== null
-              ? `평균 점수 ${writingAvg}/30`
-              : writing.length > 0
-                ? "채점 대기중"
-                : "응시 횟수"
-          }
-        />
-      </div>
-
-      {!hasAnyResult && (
-        <div className="rounded-xl border border-dashed bg-gray-50 p-8 text-center text-sm text-gray-500">
-          아직 응시한 R/L/S/W 시험 기록이 없습니다. 학생이 시험을 완료하면 이곳에 자동으로 표시됩니다.
-        </div>
-      )}
-
-      {/* 섹션별 히스토리 */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <ResultSection title="Reading" icon={<BookOpen className="h-4 w-4 text-sky-600" />} empty={reading.length === 0}>
-          {reading.map((r: any) => (
-            <ResultRow
-              key={r.id}
-              label={readingLabels.get(r.test_id) ?? "Reading 시험"}
-              date={fmtDate(r.finished_at)}
-              rightLabel={r.total_questions != null ? `${r.total_questions}문항` : "-"}
-              href={`/student/review/reading/${r.id}`}
-            />
-          ))}
-        </ResultSection>
-
-        <ResultSection title="Listening" icon={<Headphones className="h-4 w-4 text-violet-600" />} empty={listening.length === 0}>
-          {listening.map((r: any) => {
-            const pct =
-              r.total_questions != null ? Math.round((r.correct_count / r.total_questions) * 100) : null;
-            return (
-              <ResultRow
-                key={r.id}
-                label={listeningLabels.get(r.test_id) ?? "Listening 시험"}
-                date={fmtDate(r.finished_at)}
-                rightLabel={pct !== null ? `${pct}%` : "-"}
-                rightClass={pct !== null ? scoreColor(pct) : undefined}
-                href={`/student/review/listening/${r.id}`}
-              />
-            );
-          })}
-        </ResultSection>
-
-        <ResultSection title="Speaking" icon={<Mic2 className="h-4 w-4 text-amber-600" />} empty={speaking.length === 0}>
-          {speaking.map((r: any) => {
-            const score = r.final_total_score ?? r.ai_total_score;
-            return (
-              <ResultRow
-                key={r.id}
-                label={speakingLabels.get(r.test_id) ?? "Speaking 시험"}
-                date={fmtDate(r.created_at)}
-                rightLabel={score != null ? `${score}/30` : "채점 대기중"}
-                href={`/student/review/speaking/${r.id}`}
-              />
-            );
-          })}
-        </ResultSection>
-
-        <ResultSection title="Writing" icon={<PenLine className="h-4 w-4 text-emerald-600" />} empty={writing.length === 0}>
-          {writing.map((r: any) => (
-            <ResultRow
-              key={r.id}
-              label={writingLabels.get(r.test_id) ?? "Writing 시험"}
-              date={fmtDate(r.created_at)}
-              rightLabel={r.final_total_score != null ? `${r.final_total_score}/30` : "채점 대기중"}
-              href={`/student/review/writing/${r.id}`}
-            />
-          ))}
-        </ResultSection>
-      </div>
-
-      {/* 시험 준비도 + 학생 계획 체크인 약점 메모 */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="rounded-xl border bg-white p-4 shadow-sm">
-          <div className="flex items-center justify-between">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-              <BarChart2 className="h-4 w-4 text-emerald-600" />
-              약점 요약
-            </h2>
-            {academyStudentId && (
-              <Link href={`/teacher/students/${studentId}/plan`} className="text-[11px] text-emerald-600 hover:underline">
-                계획표 보기 →
-              </Link>
-            )}
-          </div>
-          {!academyStudentId ? (
-            <div className="mt-2 rounded-lg border border-dashed bg-gray-50 p-3 text-[11px] text-gray-600">
-              학원 학생 프로필을 찾지 못해 계획 체크인 데이터를 불러올 수 없습니다.
+  if (tab === "homework") {
+    const exec = (await loadExecution([data.studentId])).get(data.studentId);
+    const week = Date.now() - 7 * 86400000;
+    const rows = PART_ORDER.filter((p) => p !== "vocab_test")
+      .map((p) => {
+        const all = data.items.filter((i) => i.part === p);
+        const w = all.filter((i) => Date.parse(i.at) >= week);
+        return {
+          p,
+          week: w.length,
+          weekPct: pct(w.filter((i) => i.correct).length, w.length),
+          allPct: pct(all.filter((i) => i.correct).length, all.length),
+          total: all.length,
+        };
+      })
+      .filter((r) => r.total > 0);
+    body = (
+      <div className="space-y-4">
+        <div className="rounded-2xl border bg-white p-4">
+          <p className="text-xs font-semibold text-gray-500">배정 숙제 실행률 (Hi-내신 드릴)</p>
+          {exec ? (
+            <div className="mt-2 flex items-center gap-3">
+              <div className="h-3 flex-1 overflow-hidden rounded-full bg-gray-100">
+                <div className="h-full bg-emerald-500" style={{ width: `${pct(exec.done, exec.total)}%` }} />
+              </div>
+              <span className="text-sm font-bold">
+                {pct(exec.done, exec.total)}% <span className="font-normal text-gray-400">({exec.done}/{exec.total})</span>
+              </span>
             </div>
           ) : (
-            <div className="mt-2 space-y-3">
-              {examReadiness.length > 0 && (
-                <div className="space-y-1.5">
-                  {examReadiness.map((r) => (
-                    <div key={`${r.examId}-${r.subject}`} className="flex items-center justify-between text-[11px]">
-                      <span className="text-gray-700">
-                        {r.subject} <span className="text-gray-400">· {r.examTitle} D-{r.dDay}</span>
-                      </span>
-                      <span className={`rounded px-1.5 py-0.5 font-semibold ${scoreColor(r.readinessPct)}`}>
-                        {r.readinessPct}% 준비됨
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {weaknessNotes.length === 0 ? (
-                <div className="rounded-lg border border-dashed bg-gray-50 p-3 text-[11px] text-gray-600">
-                  아직 학생이 계획 체크인에 남긴 약점 메모가 없습니다.
-                </div>
-              ) : (
-                <div className="space-y-1.5">
-                  {weaknessNotes.map((n, i) => (
-                    <div key={i} className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-[11px] text-amber-800">
-                      <span className="font-medium">{fmtDate(n.blockDate)}{n.subject ? ` · ${n.subject}` : ""}</span>
-                      <p className="mt-0.5 text-amber-700">{n.note}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
+            <p className="mt-1 text-sm text-gray-400">배정된 숙제가 없습니다.</p>
           )}
         </div>
-
-        <div className="rounded-xl border bg-white p-4 shadow-sm">
-          <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-            <NotebookText className="h-4 w-4 text-emerald-600" />
-            메모 & 코멘트 (Coming Soon)
-          </h2>
-          <div className="mt-2 rounded-lg border border-dashed bg-gray-50 p-3 text-[11px] text-gray-600">
-            수업 메모/코멘트 기능은 아직 준비 중입니다.
+        <div>
+          <h2 className="mb-2 text-sm font-bold text-gray-600">분야별 (최근 7일 정답률, 전체 정답률)</h2>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {rows.map((r) => (
+              <div key={r.p} className={`rounded-xl border-2 p-3 ${tone(r.weekPct ?? r.allPct)}`}>
+                <p className="text-sm font-semibold">{PART_LABEL[r.p]}</p>
+                <p className="text-xl font-bold">{r.weekPct === null ? "—" : `${r.weekPct}%`}</p>
+                <p className="text-[11px]">
+                  이번 주 {r.week}문항 · 전체 {r.allPct}% ({r.total})
+                </p>
+              </div>
+            ))}
           </div>
+          {!rows.length && <p className="rounded-xl border border-dashed bg-white p-6 text-center text-sm text-gray-400">숙제 기록이 없습니다.</p>}
         </div>
+        <p className="text-xs text-gray-500">
+          틀린 문항과 원인은{" "}
+          <Link className="text-indigo-600 underline" href={`/teacher/students/${studentId}?tab=diagnosis`}>
+            진단 · 평가
+          </Link>
+          에서 볼 수 있습니다.
+        </p>
       </div>
+    );
+  } else if (tab === "academy") {
+    const vt = data.items.filter((i) => i.part === "vocab_test");
+    const byDay = new Map<string, { c: number; n: number }>();
+    for (const i of vt) {
+      const d = i.at.slice(0, 10);
+      const v = byDay.get(d) ?? { c: 0, n: 0 };
+      v.n++;
+      if (i.correct) v.c++;
+      byDay.set(d, v);
+    }
+    const tests = [...byDay.entries()].sort(([a], [b]) => b.localeCompare(a)).slice(0, 8);
+    const wrongBy = new Map<string, number>();
+    for (const i of data.items.filter((x) => !x.correct && Date.parse(x.at) >= Date.now() - 7 * 86400000)) {
+      wrongBy.set(i.part, (wrongBy.get(i.part) ?? 0) + 1);
+    }
+    body = (
+      <div className="space-y-4">
+        <section className="rounded-2xl border bg-white p-4">
+          <h2 className="mb-2 text-sm font-bold text-gray-600">단어 시험</h2>
+          {!tests.length && <p className="text-sm text-gray-400">응시 기록이 없습니다.</p>}
+          <ul className="space-y-1 text-sm">
+            {tests.map(([d, v]) => (
+              <li key={d} className="flex justify-between border-b py-1 last:border-0">
+                <span>{d}</span>
+                <span className="font-semibold">
+                  {pct(v.c, v.n)}% <span className="font-normal text-gray-400">({v.c}/{v.n})</span>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <Link href="/teacher/vocab-review" className="mt-2 inline-block text-xs text-indigo-600 underline">
+            단어 복습 현황
+          </Link>
+        </section>
+        <section className="rounded-2xl border bg-white p-4">
+          <h2 className="mb-2 text-sm font-bold text-gray-600">오답 체크·수정 대상 (최근 7일 오답)</h2>
+          {!wrongBy.size && <p className="text-sm text-gray-400">최근 7일 오답이 없습니다.</p>}
+          <p className="flex flex-wrap gap-2 text-xs">
+            {[...wrongBy.entries()].map(([p, n]) => (
+              <span key={p} className="rounded-full bg-rose-50 px-3 py-1 font-semibold text-rose-700">
+                {PART_LABEL[p] ?? p} {n}
+              </span>
+            ))}
+          </p>
+        </section>
+        <section className="rounded-2xl border bg-white p-4">
+          <h2 className="mb-2 text-sm font-bold text-gray-600">약점 보완 drill · 확인 시험</h2>
+          {remediations === null && <p className="text-sm text-amber-700">배정 표(20261216000001 마이그레이션)가 아직 없습니다.</p>}
+          {remediations?.length === 0 && <p className="text-sm text-gray-400">배정한 과제가 없습니다. 진단 · 평가 탭에서 배정할 수 있습니다.</p>}
+          <ul className="space-y-1 text-sm">
+            {remediations?.map((r) => (
+              <li key={r.id} className="flex flex-wrap justify-between gap-2 border-b py-1 last:border-0">
+                <span>{r.title}</span>
+                <span className="text-xs text-gray-600">
+                  {STATUS[r.status]}
+                  {r.practice_score !== null && ` · drill ${r.practice_score}점`}
+                  {r.test_score !== null && ` · 시험 ${r.test_score}점`}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+    );
+  } else if (tab === "diagnosis") {
+    body = (
+      <div className="-mx-4">
+        <DiagnosisView data={data} remediations={remediations} />
+      </div>
+    );
+  } else {
+    const suggestions = [
+      ...new Set([
+        ...(remediations ?? []).filter((r) => r.status !== "resolved").map((r) => r.title),
+        ...buildCards(data.items, data.peerSeconds).slice(0, 8).map((c) => c.title),
+      ]),
+    ];
+    const res = await svc
+      .from("student_one_on_one_logs")
+      .select("id, log_date, items, memo")
+      .eq("student_id", data.studentId)
+      .order("log_date", { ascending: false })
+      .limit(30);
+    body = res.error ? (
+      <p className="rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-800">
+        1:1 로그 표(20261217000001 마이그레이션)가 아직 없습니다. 적용하면 기록할 수 있습니다.
+      </p>
+    ) : (
+      <OneOnOneLogForm studentId={data.studentId} today={todayKst} suggestions={suggestions} history={(res.data ?? []) as OneOnOneLog[]} />
+    );
+  }
+
+  return (
+    <main className="mx-auto max-w-5xl space-y-4 px-4 py-6">
+      <Link href="/teacher/students" className="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-xs font-medium text-gray-700 hover:border-emerald-500">
+        <ArrowLeft className="h-3.5 w-3.5" /> 학생 목록으로
+      </Link>
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-900">{name}</h1>
+          <p className="text-xs text-gray-500">{[academy?.school, academy?.grade].filter(Boolean).join(" · ")}</p>
+        </div>
+        <Link href={`/teacher/students/${studentId}/records`} className="text-xs text-gray-500 underline">
+          시험 결과 기록 (R/L/S/W)
+        </Link>
+      </header>
+      {academy && !times?.error && <ClassTimesEditor academyStudentId={academy.id} initial={slots} />}
+      <nav className="flex gap-1 border-b" aria-label="학생 화면">
+        {TABS.map((t) => (
+          <Link
+            key={t.key}
+            href={`/teacher/students/${studentId}?tab=${t.key}`}
+            aria-current={t.key === tab ? "page" : undefined}
+            className={`-mb-px border-b-2 px-4 py-2 text-sm font-semibold ${t.key === tab ? "border-gray-900 text-gray-900" : "border-transparent text-gray-500 hover:text-gray-800"}`}
+          >
+            {t.label}
+          </Link>
+        ))}
+      </nav>
+      {body}
     </main>
-  );
-}
-
-function StatCard({
-  icon,
-  label,
-  count,
-  sub,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  count: number;
-  sub: string;
-}) {
-  return (
-    <div className="rounded-xl border bg-white p-4 shadow-sm">
-      <div className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
-        {icon}
-        {label}
-      </div>
-      <div className="mt-1 text-2xl font-bold text-gray-900">{count}</div>
-      <div className="mt-0.5 text-[11px] text-gray-500">{sub}</div>
-    </div>
-  );
-}
-
-function ResultSection({
-  title,
-  icon,
-  empty,
-  children,
-}: {
-  title: string;
-  icon: React.ReactNode;
-  empty: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <section className="space-y-2 rounded-xl border bg-white p-4 shadow-sm">
-      <h2 className="flex items-center gap-2 text-sm font-semibold text-gray-800">
-        {icon}
-        {title}
-      </h2>
-      {empty ? (
-        <div className="rounded-lg border border-dashed bg-gray-50 p-3 text-[11px] text-gray-600">
-          아직 {title} 시험 기록이 없습니다.
-        </div>
-      ) : (
-        <div className="space-y-2">{children}</div>
-      )}
-    </section>
-  );
-}
-
-function ResultRow({
-  label,
-  date,
-  rightLabel,
-  rightClass,
-  href,
-}: {
-  label: string;
-  date: string;
-  rightLabel: string;
-  rightClass?: string;
-  href: string;
-}) {
-  return (
-    <Link
-      href={href}
-      className="flex items-center justify-between gap-2 rounded-lg border border-gray-200 p-2.5 text-xs hover:border-emerald-400 hover:bg-emerald-50"
-    >
-      <div className="min-w-0">
-        <div className="flex items-center gap-1 truncate font-medium text-gray-900">
-          <CalendarDays className="h-3 w-3 shrink-0 text-gray-400" />
-          {label}
-        </div>
-        <div className="mt-0.5 text-[10px] text-gray-500">{date}</div>
-      </div>
-      <span
-        className={`shrink-0 rounded-full px-2 py-1 text-[11px] font-semibold ${
-          rightClass ?? "bg-gray-100 text-gray-700"
-        }`}
-      >
-        {rightLabel}
-      </span>
-    </Link>
   );
 }

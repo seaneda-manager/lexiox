@@ -246,6 +246,7 @@ export async function submitAnswerClientAction(
   let isCorrect:    boolean | null = null;
   let scorePct:     number  | null = null;
   let feedbackText: string  | null = null;
+  const elapsed = Number(fd.get('elapsed_sec')) || 0;
 
   if (drillType === 'fill_blank') {
     const answer = (fd.get('answer') as string)?.trim().toLowerCase();
@@ -304,6 +305,8 @@ export async function submitAnswerClientAction(
     is_correct:      isCorrect,
     score_pct:       scorePct,
     feedback_text:   feedbackText,
+    // 10분 넘으면 자리를 비운 것으로 보고 저장하지 않는다
+    elapsed_sec:     elapsed > 0 && elapsed <= 600 ? elapsed : null,
   };
 
   const { error } = await supabase.from('hi_naesin_drill_responses')

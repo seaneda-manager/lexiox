@@ -227,6 +227,12 @@ export default async function StudentAnalyticsPage({ params }: PageProps) {
         </div>
         <div className="flex gap-2">
           <Link
+            href={`/admin/students/${id}/diagnosis`}
+            className="self-start rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700"
+          >
+            진단 · 약점 보완
+          </Link>
+          <Link
             href={`/admin/students?edit=${encodeURIComponent(id)}`}
             className="self-start rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
           >

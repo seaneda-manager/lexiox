@@ -7,6 +7,7 @@ import { startHiNaesinDrillSessionAction } from './passages/actions';
 import SectionGuide from '@/app/components/SectionGuide';
 import { passageSourceLabel, passageGroup, passageUnitLabel } from '@/lib/hi-naesin/passageLabel';
 import { PLAYABLE_DRILL_TYPES, fetchAllRows } from '@/lib/hi-naesin/progress';
+import { loadRemediations } from '@/lib/diagnosis/remediation';
 
 export const dynamic = 'force-dynamic';
 
@@ -59,6 +60,11 @@ export default async function HiNaesinDashboard() {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) notFound();
 
+  // 선생님이 배정한 약점 보완 과제 (지금 풀 수 있는 것)
+  const openFixes = ((await loadRemediations(user.id)) ?? []).filter(
+    (r) => r.status === 'practice' || (r.status === 'test' && (!r.test_open_at || Date.parse(r.test_open_at) <= Date.now())),
+  ).length;
+
   // ── 1. 시험 일정 (가장 가까운 다음 시험) ─────────────────
   const today = new Date().toISOString().slice(0, 10);
   const { data: examRows } = await supabase
@@ -108,7 +114,7 @@ export default async function HiNaesinDashboard() {
 
   const assignedIds = [...new Set(activeAssignments.map((a: any) => a.passage_id as string))];
   if (assignedIds.length === 0) {
-    return <EmptyState />;
+    return <EmptyState openFixes={openFixes} />;
   }
 
   // ── 3. 지문 기본 정보 ─────────────────────────────────────
@@ -276,6 +282,8 @@ export default async function HiNaesinDashboard() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-6 pb-12">
+
+      {openFixes > 0 && <FixCard count={openFixes} />}
 
       <SectionGuide
         storageKey="guide-seen-hi-naesin"
@@ -582,10 +590,20 @@ export default async function HiNaesinDashboard() {
 }
 
 
+function FixCard({ count }: { count: number }) {
+  return (
+    <Link href="/student/remediation" className="flex items-center justify-between gap-3 rounded-2xl border-2 border-rose-200 bg-rose-50 px-5 py-4 hover:bg-rose-100">
+      <span className="text-sm font-bold text-rose-800">🎯 내가 고칠 것 {count}개</span>
+      <span className="text-sm font-semibold text-rose-700">풀러 가기 →</span>
+    </Link>
+  );
+}
+
 // ── 배정 없을 때 ───────────────────────────────────────────────
-function EmptyState() {
+function EmptyState({ openFixes }: { openFixes: number }) {
   return (
     <main className="space-y-6">
+      {openFixes > 0 && <FixCard count={openFixes} />}
       <header>
         <h1 className="text-2xl font-bold text-neutral-900">고등 내신 준비</h1>
       </header>

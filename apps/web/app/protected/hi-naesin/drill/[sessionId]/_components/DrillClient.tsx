@@ -202,11 +202,17 @@ export default function DrillClient({
   }, [currentStep, typeTotal, nextType, typeInfoMap, finish]);
 
   // ── 답변 제출 ─────────────────────────────────────────
+  // 문항별 풀이 시간 (진단에서 사용)
+  const shownAt = useRef(Date.now());
+  useEffect(() => { shownAt.current = Date.now(); }, [drill?.id]);
+
   const handleSubmit = useCallback((e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!drill) return;
+    const elapsedSec = Math.round((Date.now() - shownAt.current) / 1000);
     startTransition(async () => {
       const fd = new FormData(e.currentTarget);
+      fd.set('elapsed_sec', String(elapsedSec));
       const result = await submitAnswerClientAction(sessionId, drill.id, fd);
       if ('error' in result) {
         console.error(result.error);
