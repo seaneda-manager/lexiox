@@ -4,6 +4,7 @@ import { getStaffId } from "@/lib/diagnosis/auth";
 import { getServiceSupabase } from "@/lib/supabase/service";
 import { loadExecution } from "@/lib/teacher/execution";
 import { WEEKDAYS } from "@/lib/teacher/oneOnOne";
+import { CLEANUP_DAYS } from "@/lib/teacher/feedback";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -52,6 +53,21 @@ export default async function TeacherStudentsPage({ searchParams }: { searchPara
 
   const execution = await loadExecution(students.map((s) => s.authId));
 
+  // 최근 30일 안에 확인 안 한 오답 수 (학생별)
+  const sinceIso = new Date(Date.now() - CLEANUP_DAYS * 86400000).toISOString();
+  const authToAcademy = new Map(students.map((s) => [s.authId, s.authId]));
+  const sess = await svc.from("hi_naesin_sessions").select("id, student_id").in("student_id", [...authToAcademy.keys()]);
+  const sessionOwner = new Map((sess.data ?? []).map((x: any) => [x.id as string, x.student_id as string]));
+  const pendingFeedback = new Map<string, number>();
+  const sIds = [...sessionOwner.keys()];
+  for (let i = 0; i < sIds.length; i += 100) {
+    const r = await svc.from("hi_naesin_drill_responses").select("session_id").in("session_id", sIds.slice(i, i + 100)).eq("is_correct", false).is("reviewed_at", null).gte("created_at", sinceIso).limit(5000);
+    for (const x of r.data ?? []) {
+      const o = sessionOwner.get((x as any).session_id);
+      if (o) pendingFeedback.set(o, (pendingFeedback.get(o) ?? 0) + 1);
+    }
+  }
+
   const logs = await svc.from("student_one_on_one_logs").select("student_id").eq("log_date", today10);
   const loggedToday = new Set((logs.data ?? []).map((l: any) => l.student_id as string));
 
@@ -79,6 +95,9 @@ export default async function TeacherStudentsPage({ searchParams }: { searchPara
         </div>
         <div className="flex items-center gap-3">
           <Bar done={e?.done ?? 0} total={e?.total ?? 0} />
+          {!!pendingFeedback.get(s.authId) && (
+            <span className="rounded-full bg-rose-50 px-2 py-0.5 text-[10px] font-semibold text-rose-700">피드백 {pendingFeedback.get(s.authId)}</span>
+          )}
           {day === today && (
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${loggedToday.has(s.authId) ? "bg-emerald-100 text-emerald-700" : "bg-gray-100 text-gray-500"}`}>
               {loggedToday.has(s.authId) ? "1:1 기록됨" : "1:1 미기록"}

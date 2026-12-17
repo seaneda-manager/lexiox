@@ -3,6 +3,7 @@ import { getServiceSupabase } from '@/lib/supabase/service';
 import { fetchAllRows } from '@/lib/hi-naesin/progress';
 import { toItem, type ResponseRow } from './items';
 import { median } from './summary';
+import { mapPool } from './pool';
 import type { Diagnosis, Item } from './types';
 
 type Row = Record<string, any>;
@@ -45,11 +46,12 @@ function gapSeconds(rows: ResponseRow[]): Map<string, number> {
 async function loadDrills(ids: string[]): Promise<Map<string, Row>> {
   const svc = getServiceSupabase();
   const map = new Map<string, Row>();
-  for (const part of chunk(ids)) {
+  const parts = await mapPool(chunk(ids), 8, async (part) => {
     const { data, error } = await svc.from('hi_naesin_drills').select('id, drill_type, payload').in('id', part);
     if (error) throw new Error(error.message);
-    for (const d of data ?? []) map.set(d.id, d);
-  }
+    return data ?? [];
+  });
+  for (const d of parts.flat()) map.set(d.id, d);
   return map;
 }
 
@@ -66,8 +68,8 @@ async function loadVocabTest(authId: string): Promise<Item[]> {
   );
   const atById = new Map(tests.map((t) => [t.id, t.created_at as string]));
   const items: Item[] = [];
-  for (const ids of chunk(tests.map((t) => t.id as string))) {
-    const rows = await fetchAllRows<Row>((from, to) =>
+  const batches = await mapPool(chunk(tests.map((t) => t.id as string)), 4, (ids) =>
+    fetchAllRows<Row>((from, to) =>
       svc
         .from('vocab_test_questions')
         .select('session_id, question_number, word_text, options, correct_answer, student_answer, is_correct')
@@ -76,7 +78,9 @@ async function loadVocabTest(authId: string): Promise<Item[]> {
         .order('session_id')
         .order('question_number')
         .range(from, to),
-    );
+    ),
+  );
+  for (const rows of batches) {
     for (const q of rows) {
       const text = (v: unknown) =>
         (Array.isArray(q.options) ? q.options : []).find((o: Row) => String(o.id) === String(v))?.text ??
@@ -104,17 +108,22 @@ async function loadVocabTest(authId: string): Promise<Item[]> {
 }
 
 /** 최근 응답 3000건 기준 파트별 풀이 시간 중앙값 (비교 기준) */
+// 서버 인스턴스마다 30분 캐시 (학생을 바꿔 열 때마다 다시 계산하지 않는다)
+let peerCache: { at: number; value: Record<string, number> } | null = null;
+
 async function loadPeerSeconds(): Promise<Record<string, number>> {
+  if (peerCache && Date.now() - peerCache.at < 30 * 60 * 1000) return peerCache.value;
   const svc = getServiceSupabase();
-  const rows: ResponseRow[] = [];
-  for (let from = 0; from < 3000; from += 1000) {
-    const { data } = await svc
-      .from('hi_naesin_drill_responses')
-      .select(RESPONSE_COLS)
-      .order('created_at', { ascending: false })
-      .range(from, from + 999);
-    rows.push(...((data ?? []) as ResponseRow[]));
-  }
+  const pages = await Promise.all(
+    [0, 1000, 2000].map((from) =>
+      svc
+        .from('hi_naesin_drill_responses')
+        .select(RESPONSE_COLS)
+        .order('created_at', { ascending: false })
+        .range(from, from + 999),
+    ),
+  );
+  const rows = pages.flatMap((p) => (p.data ?? []) as ResponseRow[]);
   const drills = await loadDrills([...new Set(rows.map((r) => r.drill_id))]);
   const gaps = gapSeconds(rows);
   const byType: Record<string, number[]> = {};
@@ -123,7 +132,9 @@ async function loadPeerSeconds(): Promise<Record<string, number>> {
     const sec = r.elapsed_sec ?? gaps.get(r.id);
     if (type && sec) (byType[type] ??= []).push(sec);
   }
-  return Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, median(v) as number]));
+  const value = Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, median(v) as number]));
+  peerCache = { at: Date.now(), value };
+  return value;
 }
 
 export async function loadDiagnosis(anyId: string): Promise<Diagnosis> {
@@ -146,14 +157,16 @@ export async function loadDiagnosis(anyId: string): Promise<Diagnosis> {
     }
   }
 
-  const responses: ResponseRow[] = [];
-  for (const ids of chunk(sessions.map((s) => s.id as string))) {
-    responses.push(
-      ...(await fetchAllRows<ResponseRow>((from, to) =>
+  // 학원 전체 비교값과 학생 기록 조회를 동시에 시작
+  const peerPromise = loadPeerSeconds();
+  const vocabPromise = loadVocabTest(authId);
+  const responses = (
+    await mapPool(chunk(sessions.map((s) => s.id as string)), 4, (ids) =>
+      fetchAllRows<ResponseRow>((from, to) =>
         svc.from('hi_naesin_drill_responses').select(RESPONSE_COLS).in('session_id', ids).order('id').range(from, to),
-      )),
-    );
-  }
+      ),
+    )
+  ).flat();
 
   const drills = await loadDrills([...new Set(responses.map((r) => r.drill_id))]);
   const gaps = gapSeconds(responses);
@@ -170,7 +183,7 @@ export async function loadDiagnosis(anyId: string): Promise<Diagnosis> {
     );
     if (item) items.push(item);
   }
-  items.push(...(await loadVocabTest(authId)));
+  items.push(...(await vocabPromise));
 
-  return { studentId: authId, studentName: name, items, peerSeconds: await loadPeerSeconds() };
+  return { studentId: authId, studentName: name, items, peerSeconds: await peerPromise };
 }

@@ -12,6 +12,8 @@ import type { OneOnOneLog } from "@/lib/teacher/oneOnOne";
 import DiagnosisView from "@/components/diagnosis/DiagnosisView";
 import ClassTimesEditor from "./_components/ClassTimesEditor";
 import OneOnOneLogForm from "./_components/OneOnOneLogForm";
+import AssignmentManager from "./_components/AssignmentManager";
+import { loadStudentAssignments } from "@/lib/teacher/assignments";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
@@ -21,6 +23,7 @@ const TABS = [
   { key: "academy", label: "학원 온라인" },
   { key: "diagnosis", label: "진단 · 평가" },
   { key: "log", label: "1:1 로그" },
+  { key: "assign", label: "배정 정리" },
 ] as const;
 type Tab = (typeof TABS)[number]["key"];
 
@@ -68,8 +71,10 @@ export default async function StudentPage({
     end: String(t.end_time).slice(0, 5),
   }));
 
-  const data = await loadDiagnosis(studentId);
-  const remediations = await loadRemediations(data.studentId);
+  // 배정 정리 탭은 진단 데이터가 필요 없어 건너뛴다 (로딩이 빨라진다)
+  const needsDiagnosis = tab !== "assign";
+  const data = needsDiagnosis ? await loadDiagnosis(studentId) : ({ studentId, studentName: "", items: [], peerSeconds: {} } as Awaited<ReturnType<typeof loadDiagnosis>>);
+  const remediations = needsDiagnosis ? await loadRemediations(data.studentId) : null;
   const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
 
   let body: React.ReactNode = null;
@@ -201,6 +206,9 @@ export default async function StudentPage({
         <DiagnosisView data={data} remediations={remediations} />
       </div>
     );
+  } else if (tab === "assign") {
+    const a = await loadStudentAssignments(studentId);
+    body = <AssignmentManager studentId={studentId} studentName={name} rows={a.rows} />;
   } else {
     const suggestions = [
       ...new Set([

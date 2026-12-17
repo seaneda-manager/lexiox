@@ -18,13 +18,24 @@ export default async function TeacherStudentsReportPage() {
   const supabase = getServiceSupabase();
 
   // academy_students에서 school + grade 포함해서 가져오기
-  const { data: academyStudents } = await supabase
+  // program 은 academy_students 가 아니라 profiles 에 있다 (없는 컬럼을 고르면 조회 전체가 실패해 화면이 비어 보인다)
+  const { data: academyStudents, error: studentsError } = await supabase
     .from("academy_students")
-    .select("id, full_name, email, school, grade, program, auth_user_id")
+    .select("id, full_name, email, school, grade, auth_user_id")
     .eq("is_active", true)
     .order("full_name", { ascending: true });
+  if (studentsError) console.error("[reports/students] academy_students", studentsError);
 
-  const students: AcademyStudentRow[] = academyStudents ?? [];
+  const authIds = (academyStudents ?? []).map((s) => s.auth_user_id).filter((id): id is string => !!id);
+  const { data: profileRows } = authIds.length
+    ? await supabase.from("profiles").select("id, program").in("id", authIds)
+    : { data: [] as { id: string; program: string | null }[] };
+  const programById = new Map((profileRows ?? []).map((p: any) => [p.id as string, (p.program ?? null) as string | null]));
+
+  const students: AcademyStudentRow[] = (academyStudents ?? []).map((s) => ({
+    ...s,
+    program: s.auth_user_id ? (programById.get(s.auth_user_id) ?? null) : null,
+  }));
 
   // 활동 데이터 조회용 ID: auth_user_id (profiles.id와 동일)
   const studentIds = students

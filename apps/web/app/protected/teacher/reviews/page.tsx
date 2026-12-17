@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getServerSupabase } from "@/lib/supabase/server";
 import ReviewManager, { type ManagedRow, type ReviewState } from "./_client/ReviewManager";
 import { summarizeAttempts } from "@/lib/reviewAttempts";
+import { dismissedIds } from "@/lib/teacher/feedback";
 
 export const dynamic = "force-dynamic";
 
@@ -49,6 +50,10 @@ export default async function ReviewsAdminPage({ searchParams }: { searchParams:
     if (error) loadError = error.message;
     rawRows = data ?? [];
   }
+
+  // 일괄 정리로 닫은 항목은 목록에서 뺀다 (공개된 것은 그대로 보인다)
+  const dismissed = await dismissedIds(kind);
+  if (dismissed?.size) rawRows = rawRows.filter((r) => !dismissed.has(r.id) || r.review_status === "published");
 
   // 학생 이름 / 시험 이름
   const userIds = [...new Set(rawRows.map((r) => r.user_id).filter(Boolean))] as string[];
