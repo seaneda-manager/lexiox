@@ -6,8 +6,9 @@ export const dynamic = 'force-dynamic';
 
 const STEPS = [
   { n: 1, href: '/teacher/naesin/scope', title: '학교별 시험 범위 입력', desc: '학교·시험기간·학년별로 범위를 정합니다. 그 학교 학생 전원의 일정에 반영됩니다.' },
-  { n: 2, href: '/teacher/naesin/generate', title: '범위로 drill 만들기', desc: '범위의 지문을 고르고 원하는 drill을 만든 뒤, 검수해서 학생에게 배정합니다.' },
-  { n: 3, href: '/teacher/students', title: '학생별 진행 확인', desc: '학생 평가에서 실행률과 약점, 피드백을 봅니다.' },
+  { n: 2, href: '/teacher/naesin/passages', title: '지문 등록·관리', desc: '우리 학교 교과서 지문을 직접 입력합니다. 본사 지문은 읽기만 가능하고, 등록한 지문은 본사에서도 볼 수 있습니다.' },
+  { n: 3, href: '/teacher/naesin/generate', title: '범위로 drill 만들기', desc: '범위의 지문을 고르고 원하는 drill을 만든 뒤, 검수해서 학생에게 배정합니다.' },
+  { n: 4, href: '/teacher/students', title: '학생별 진행 확인', desc: '학생 평가에서 실행률과 약점, 피드백을 봅니다.' },
 ];
 
 export default async function NaesinPrepHome() {
@@ -32,7 +33,6 @@ export default async function NaesinPrepHome() {
           </li>
         ))}
       </ol>
-      <p className="text-xs text-slate-400">지문 직접 입력과 중학 단원 준비는 다음 단계에서 이어집니다.</p>
     </main>
   );
 }

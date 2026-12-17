@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { passageEditHref } from '@/lib/naesin/passageHref';
 import { useEffect, useRef, useState } from 'react';
 import type { ItemReview } from '@/lib/hi-naesin/mockExam/reviewCore';
 import { reviewAndPublishAction, reviewTargetsAction, revalidateHiNaesinAction, type ReviewTarget } from './review-publish-actions';
@@ -10,6 +12,7 @@ type Held = ReviewTarget & { review?: ItemReview; error?: string };
 
 /** 비공개 변형문제·시험형 서답을 감수하고 통과한 것만 공개한다 */
 export default function ReviewPublishPanel({ passages, busy }: { passages: Array<{ id: string; title: string }>; busy: boolean }) {
+  const pathname = usePathname();
   const names = new Map(passages.map((p) => [p.id, p.title]));
   const idsKey = passages.map((p) => p.id).join(',');
   const [targets, setTargets] = useState<ReviewTarget[] | null>(null);
@@ -110,7 +113,7 @@ export default function ReviewPublishPanel({ passages, busy }: { passages: Array
                 </span>
                 <span className="font-medium text-neutral-800">{names.get(h.passageId) ?? h.passageId}</span>
                 <span className="rounded-full bg-indigo-50 px-2 py-0.5 text-indigo-700">{h.kind}</span>
-                <Link href={`/admin/hi-naesin/passages/${h.passageId}/edit`} target="_blank" className="text-violet-700 underline">지문 편집에서 보기</Link>
+                <Link href={passageEditHref(pathname, h.passageId)} target="_blank" className="text-violet-700 underline">지문 편집에서 보기</Link>
               </div>
               {h.error && <p className="mt-1 text-red-600">{h.error}</p>}
               {h.review?.issues.map((x, i) => (

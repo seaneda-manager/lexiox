@@ -17,6 +17,13 @@ import {
 } from '../passages/[id]/edit/sentence-actions';
 import { generateVariantQuestionsAction } from '../passages/[id]/edit/variant-actions';
 import { DRILL_KINDS, type DrillKey } from './kinds';
+import { canEditPassage, getPrepActor, NOT_EDITABLE } from '@/lib/naesin/ownership';
+
+/** 선생님은 자기 학원 지문만 만들 수 있다 (본사 지문은 이미 있는 것을 쓴다) */
+async function mayEdit(passageId: string): Promise<boolean> {
+  const actor = await getPrepActor();
+  return !!actor && (await canEditPassage(actor, passageId));
+}
 
 export type JobResult = { status: 'made' | 'skipped' | 'failed'; message: string };
 
@@ -145,6 +152,7 @@ const EDITOR_ACTIONS: Record<Exclude<DrillKey, 'writing_target' | 'exam_writing'
  */
 export async function generateDrillAction(passageId: string, key: DrillKey): Promise<JobResult> {
   await requireStaff();
+  if (!(await mayEdit(passageId))) return { status: 'skipped', message: NOT_EDITABLE };
   if (key === 'writing_target') return makeWritingTargets(passageId);
   if (key === 'exam_writing') return makeExamWriting(passageId);
 
@@ -187,6 +195,7 @@ export async function generateDrillAction(passageId: string, key: DrillKey): Pro
 /** 지문 1개의 변형문제. 이미 있는 유형은 제외하고 만든다. */
 export async function generateVariantsAction(passageId: string, types: AiVariantType[]): Promise<JobResult> {
   await requireStaff();
+  if (!(await mayEdit(passageId))) return { status: 'skipped', message: NOT_EDITABLE };
   const db = getServiceSupabase();
   const count = async () => {
     const { data } = await db.from('hi_naesin_variant_questions').select('question_type').eq('passage_id', passageId);

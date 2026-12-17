@@ -132,6 +132,7 @@ function allItems(role: StaffRole): StaffNavItem[] {
     // ── 내신 준비 (선생님이 학교별 범위·drill 준비) ──
     { section: S.prep, href: "/teacher/naesin", label: "내신 준비 순서", icon: ClipboardList, perm: "naesin.prepare" },
     { section: S.prep, href: "/teacher/naesin/scope", label: "학교별 시험 범위", icon: BookOpen, perm: "naesin.prepare" },
+    { section: S.prep, href: "/teacher/naesin/passages", label: "지문 관리", icon: FileText, perm: "naesin.prepare" },
     { section: S.prep, href: "/teacher/naesin/generate", label: "범위로 drill 만들기", icon: ClipboardList, perm: "naesin.prepare" },
 
     // ── 단어 ──

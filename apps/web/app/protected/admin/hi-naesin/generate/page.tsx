@@ -27,7 +27,7 @@ export default async function RangeGeneratePage() {
         <h1 className="text-2xl font-bold text-neutral-900">범위로 드릴 만들기</h1>
         <p className="mt-1 text-sm text-neutral-500">
           범위를 정하고 원하는 드릴을 골라 만듭니다.{' '}
-          <Link href="/admin/hi-naesin/writing" className="underline">서술형 문장 검수·공개</Link>
+          {profile?.role === 'admin' && <Link href="/admin/hi-naesin/writing" className="underline">서술형 문장 검수·공개</Link>}
         </p>
       </div>
       {error ? (

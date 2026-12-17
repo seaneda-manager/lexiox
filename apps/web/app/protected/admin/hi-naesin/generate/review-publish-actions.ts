@@ -19,6 +19,7 @@ import {
 } from '@/lib/hi-naesin/mockExam/reviewStore';
 import { reviewHash, type ItemReview, type ReviewVerdict } from '@/lib/hi-naesin/mockExam/reviewCore';
 import { kindSpec } from '@/lib/hi-naesin/mockExam/catalog';
+import { canEditPassage, getPrepActor, NOT_EDITABLE } from '@/lib/naesin/ownership';
 
 export type ReviewTarget = { table: 'variant' | 'writing'; id: string; passageId: string; kind: string; cachedVerdict: ReviewVerdict | null };
 
@@ -64,6 +65,10 @@ export async function reviewAndPublishAction(
 ): Promise<{ review?: ItemReview; published?: boolean; error?: string }> {
   await requireStaff();
   const db = getServiceSupabase();
+  const owner = await db.from(REVIEW_TABLES[table]).select('passage_id').eq('id', id).maybeSingle();
+  const actor = await getPrepActor();
+  const pid = (owner.data as { passage_id?: string } | null)?.passage_id;
+  if (!actor || !pid || !(await canEditPassage(actor, pid))) return { error: NOT_EDITABLE };
   const loaded = await loadPoolItem(db, table, id);
   if (!loaded?.item) return { error: '문항을 읽지 못했습니다.' };
   if (loaded.isPublished) return { error: '이미 공개된 문항입니다.' };

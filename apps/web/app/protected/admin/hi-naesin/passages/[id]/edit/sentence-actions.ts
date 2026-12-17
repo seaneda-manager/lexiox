@@ -4,6 +4,7 @@ import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { getServerSupabase } from '@/lib/supabase/server';
 import { getServiceSupabase } from '@/lib/supabase/service';
+import { canEditPassage, getPrepActor } from '@/lib/naesin/ownership';
 import {
   splitEnglish,
   splitKorean,
@@ -39,6 +40,10 @@ export async function generateSentencePairsAction(
   passageId: string,
 ): Promise<Ok<{ count: number }> | Fail> {
   const supabase = await getServerSupabase();
+  // 선생님도 자기 학원 지문은 문장을 나눌 수 있다. 쓰기는 서비스 권한으로 하므로 여기서 직접 확인한다.
+  const actor = await getPrepActor();
+  if (!actor || !(await canEditPassage(actor, passageId))) return { ok: false, error: '이 지문은 수정할 수 없습니다.' };
+  const svc = getServiceSupabase();
 
   const { data: passage, error: pErr } = await supabase
     .from('hi_naesin_passages')
@@ -57,7 +62,7 @@ export async function generateSentencePairsAction(
   if (pairs.length === 0) return { ok: false, error: '문장을 분리할 수 없습니다.' };
 
   // 기존 문장 쌍 삭제 후 재생성
-  await supabase
+  await svc
     .from('hi_naesin_passage_sentences')
     .delete()
     .eq('passage_id', passageId);
@@ -69,7 +74,7 @@ export async function generateSentencePairsAction(
     sentence_ko: p.sentenceKo || null,
   }));
 
-  const { error } = await supabase
+  const { error } = await svc
     .from('hi_naesin_passage_sentences')
     .insert(rows);
 

@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { passageEditHref } from '@/lib/naesin/passageHref';
 import { useEffect, useMemo, useState } from 'react';
 import { matchRange, type LocatedPassage, type NumberMode, type RangeItem } from '@/lib/hi-naesin/examRange';
 
@@ -33,6 +35,7 @@ export default function RangePicker({
   const [excluded, setExcluded] = useState<string[]>([]);
   const [added, setAdded] = useState<string[]>([]);
 
+  const pathname = usePathname();
   const { matched, unnumbered } = useMemo(() => matchRange(passages, items), [passages, items]);
   const selected = useMemo(() => [
     ...matched.filter((p) => !excluded.includes(p.id)),
@@ -51,7 +54,7 @@ export default function RangePicker({
       <span className="w-40 shrink-0 text-xs text-neutral-500">
         {p.unit || p.groupTitle} {p.number != null ? `· ${p.number}번${p.estimated ? ' (추정)' : ''}` : ''}
       </span>
-      <Link href={`/admin/hi-naesin/passages/${p.id}/edit`} target="_blank" className="text-neutral-800 hover:underline">{p.title}</Link>
+      <Link href={passageEditHref(pathname, p.id)} target="_blank" className="text-neutral-800 hover:underline">{p.title}</Link>
     </label>
   );
 

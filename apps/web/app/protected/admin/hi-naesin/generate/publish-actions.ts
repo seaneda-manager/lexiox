@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { getUserAndProfile } from '@/lib/getUserAndProfile';
 import { getServiceSupabase } from '@/lib/supabase/service';
 import { PUBLISH_KINDS, type PublishKind } from './publish-kinds';
+import { editablePassageIds, getPrepActor, NOT_EDITABLE } from '@/lib/naesin/ownership';
 
 export type PublishCounts = Record<PublishKind, { total: number; published: number }>;
 
@@ -43,6 +44,11 @@ export async function publishRangeAction(
 ): Promise<{ changed: number } | { error: string }> {
   if (!(await isStaff())) return { error: '선생님/관리자만 사용할 수 있습니다.' };
   if (passageIds.length === 0 || kinds.length === 0) return { error: '지문과 종류를 선택하세요.' };
+  // 본사 지문의 공개 상태는 선생님이 바꿀 수 없다 — 자기 학원 지문만 처리한다
+  const actor = await getPrepActor();
+  if (!actor) return { error: '선생님/관리자만 사용할 수 있습니다.' };
+  passageIds = await editablePassageIds(actor, passageIds);
+  if (passageIds.length === 0) return { error: NOT_EDITABLE };
   const db = getServiceSupabase();
   let changed = 0;
   for (const kind of PUBLISH_KINDS.filter((k) => kinds.includes(k.key))) {
