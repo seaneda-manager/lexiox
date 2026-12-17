@@ -36,7 +36,7 @@ type NavSection =
   | '내신' | 'Hi-내신' | '어휘' | '숙제'   // lingx
   | '학습' | '내 현황'          // toefl / gap
   | '내 학습' | '학습 콘텐츠'   // unassigned (legacy)
-  | '오늘 운영' | '학생 평가' | '단어 관리' | '학생·반 관리' | '배정·시험 관리' | '수업 도구' | '본사'  // staff (admin/hq/franchisee/teacher)
+  | '오늘 운영' | '학생 평가' | '단어 관리' | '내신 준비' | '학생·반 관리' | '배정·시험 관리' | '수업 도구' | '본사'  // staff (admin/hq/franchisee/teacher)
   | '오늘' | '공부하기' | '시험·복습' | '연습·게임' | '내 기록'  // toefl / gap (재구성)
   | '공부' | 'TOEFL' | '중학 내신'  // 학생 공용 메뉴 (studentNav.ts)
   // Shared
@@ -67,6 +67,7 @@ const SECTION_EN: Record<NavSection, string> = {
   '오늘 운영': 'Today',
   '학생 평가': 'Student Evaluation',
   '단어 관리': 'Vocabulary',
+  '내신 준비': 'Exam Prep',
   '학생·반 관리': 'Students & Classes',
   '배정·시험 관리': 'Assignments & Tests',
   '수업 도구': 'Class Tools',
@@ -92,6 +93,7 @@ const SECTION_GROUP: Record<string, string> = {
   '오늘 운영':      'OPERATIONS',
   '학생 평가':      'OPERATIONS',
   '단어 관리':      'OPERATIONS',
+  '내신 준비':      'OPERATIONS',
   '학생·반 관리':   'OPERATIONS',
   '배정·시험 관리': 'OPERATIONS',
   '수업 도구':      'OPERATIONS',
@@ -134,7 +136,7 @@ function collapsedLabel(section: string) {
     '학생 관리': '관',
     '내신': '내', 'Hi-내신': 'Hi', '어휘': '어', '숙제': '숙', '학습': '학', '내 현황': '현',
     '내 학습': '나', '학습 콘텐츠': '콘',
-    '오늘 운영': '운', '학생 평가': '평', '단어 관리': '단', '학생·반 관리': '학', '배정·시험 관리': '배', '수업 도구': '도', '본사': '본',
+    '오늘 운영': '운', '학생 평가': '평', '단어 관리': '단', '내신 준비': '준', '학생·반 관리': '학', '배정·시험 관리': '배', '수업 도구': '도', '본사': '본',
     '오늘': '오', '공부하기': '공', '시험·복습': '시', '연습·게임': '연', '내 기록': '기',
     '공부': '공', 'TOEFL': 'T', '중학 내신': '중',
     '설정': '설',
@@ -169,6 +171,7 @@ const SECTION_THEME: Record<string, SectionTheme> = {
   '숙제':         { header: 'text-rose-500',    active: 'border-rose-400    bg-rose-50    text-rose-700',    hover: 'hover:bg-rose-50    hover:text-rose-900',    chevron: 'text-rose-300',    dot: 'bg-rose-400'    },
   '오늘 운영':    { header: 'text-rose-500',    active: 'border-rose-400    bg-rose-50    text-rose-700',    hover: 'hover:bg-rose-50    hover:text-rose-900',    chevron: 'text-rose-300',    dot: 'bg-rose-400'    },
   '학생 평가':    { header: 'text-emerald-600', active: 'border-emerald-400 bg-emerald-50 text-emerald-700', hover: 'hover:bg-emerald-50 hover:text-emerald-900', chevron: 'text-emerald-300', dot: 'bg-emerald-400' },
+  '내신 준비':    { header: 'text-cyan-600',    active: 'border-cyan-400    bg-cyan-50    text-cyan-700',    hover: 'hover:bg-cyan-50    hover:text-cyan-900',    chevron: 'text-cyan-300',    dot: 'bg-cyan-400'    },
   '단어 관리':    { header: 'text-indigo-600',  active: 'border-indigo-400  bg-indigo-50  text-indigo-700',  hover: 'hover:bg-indigo-50  hover:text-indigo-900',  chevron: 'text-indigo-300',  dot: 'bg-indigo-400'  },
   '학생·반 관리': { header: 'text-teal-600',    active: 'border-teal-400    bg-teal-50    text-teal-700',    hover: 'hover:bg-teal-50    hover:text-teal-900',    chevron: 'text-teal-300',    dot: 'bg-teal-400'    },
   '배정·시험 관리': { header: 'text-violet-600', active: 'border-violet-400  bg-violet-50  text-violet-700',  hover: 'hover:bg-violet-50  hover:text-violet-900',  chevron: 'text-violet-300',  dot: 'bg-violet-400'  },

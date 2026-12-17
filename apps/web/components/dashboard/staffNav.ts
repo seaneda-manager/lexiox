@@ -70,6 +70,7 @@ export const S = {
   today: "오늘 운영",
   eval: "학생 평가",
   words: "단어 관리",
+  prep: "내신 준비",
   people: "학생·반 관리",
   assign: "배정·시험 관리",
   tools: "수업 도구",
@@ -126,8 +127,12 @@ function allItems(role: StaffRole): StaffNavItem[] {
     { section: S.assign, href: "/admin/homework/books", label: "교재별 정기 숙제", icon: Library, perm: "assign.manage" },
     { section: S.assign, href: "/teacher/game-assign", label: "게임 배정", icon: Gamepad2, perm: "assign.manage" },
     { section: S.assign, href: "/teacher/reports/assignments", label: "배정 과제 현황", icon: BarChart2, perm: "reports.view" },
-    { section: S.assign, href: "/admin/exam-scope", label: "내신 시험 범위", icon: BookOpen, perm: "assign.manage" },
     { section: S.assign, href: "/admin/level-test", label: "레벨 테스트", icon: BarChart2, perm: "assign.manage" },
+
+    // ── 내신 준비 (선생님이 학교별 범위·drill 준비) ──
+    { section: S.prep, href: "/teacher/naesin", label: "내신 준비 순서", icon: ClipboardList, perm: "naesin.prepare" },
+    { section: S.prep, href: "/teacher/naesin/scope", label: "학교별 시험 범위", icon: BookOpen, perm: "naesin.prepare" },
+    { section: S.prep, href: "/teacher/naesin/generate", label: "범위로 drill 만들기", icon: ClipboardList, perm: "naesin.prepare" },
 
     // ── 단어 ──
     { section: S.words, href: "/admin/vocab/assign", label: "단어 배정", icon: UserPlus, perm: "assign.manage" },
