@@ -31,6 +31,7 @@ export async function saveConceptPlanAction(input: {
   startDate: string;
   weekdays: number[];
   perSession: number;
+  scheduleUnit?: 'concept' | 'book_unit';
 }): Promise<Result> {
   const who = await requireStaff();
   if ('error' in who) return who;
@@ -42,6 +43,7 @@ export async function saveConceptPlanAction(input: {
   if (!Number.isInteger(input.perSession) || input.perSession < 1 || input.perSession > 10) return { error: '회당 개념 수는 1~10 입니다.' };
   if (!Number.isInteger(input.level) || input.level < 1 || input.level > 5) return { error: '레벨은 1~5 입니다.' };
   if (input.currentUnitId && !input.bookId) return { error: '교재를 먼저 선택하세요.' };
+  if (input.scheduleUnit === 'book_unit' && !input.bookId) return { error: '유닛 단위 배정은 교재를 선택해야 합니다.' };
 
   const db = getServiceSupabase();
   const { data: stu } = await db.from('profiles').select('id, role').eq('id', input.studentId).maybeSingle();
@@ -55,6 +57,7 @@ export async function saveConceptPlanAction(input: {
     start_date: input.startDate,
     weekdays,
     units_per_session: input.perSession,
+    ...(input.scheduleUnit ? { schedule_unit: input.scheduleUnit } : {}),
     is_enabled: true,
     updated_at: new Date().toISOString(),
   };

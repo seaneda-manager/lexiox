@@ -19,6 +19,7 @@ type PlanRec = {
   is_paused: boolean | null;
   kind: 'regular' | 'naesin' | null;
   exam_period_id: string | null;
+  schedule_unit?: string | null;
 };
 type AssignRec = { plan_id: string; student_id: string; concept_id: string; scheduled_date: string; seq: number };
 
@@ -40,6 +41,14 @@ export default async function ConceptSchedulePage() {
       missingTable ? Promise.resolve({ data: [] }) : db.from('student_grammar_concept_done').select('student_id, concept_id, level'),
       db.from('profiles').select('id, full_name, name, email, grade').eq('role', 'student').order('full_name', { ascending: true }),
     ]);
+  // 책 유닛 단위 배정(마이그레이션 20261222000001). 테이블이 아직 없으면 비워 둔다.
+  const [{ data: unitAssignData }, { data: unitConceptData }] = await Promise.all([
+    db.from('student_grammar_unit_assignments').select('plan_id, book_unit_id, scheduled_date, seq'),
+    db.from('grammar_unit_concepts').select('unit_id, concept_id'),
+  ]);
+  const conceptsOfUnit = new Map<string, string[]>();
+  for (const l of (unitConceptData ?? []) as { unit_id: string; concept_id: string }[]) conceptsOfUnit.set(l.unit_id, [...(conceptsOfUnit.get(l.unit_id) ?? []), l.concept_id]);
+  const unitLabel = new Map<string, string>(((bookUnits ?? []) as { id: string; chapter_no: number; unit_no: number; title: string }[]).map((u) => [u.id, `${u.chapter_no}-${u.unit_no} ${u.title}`]));
   const { data: periodData } = await db.from('school_exam_periods').select('id, year, semester, exam_type, schools(name)');
   const periodLabel = new Map<string, string>(
     ((periodData ?? []) as unknown as { id: string; year: number; semester: number; exam_type: string; schools: { name: string } | null }[]).map((p) => [p.id, `${p.schools?.name ?? '학교'} ${p.year}년 ${p.semester}학기 ${p.exam_type === 'midterm' ? '중간' : '기말'}`]),
@@ -65,6 +74,29 @@ export default async function ConceptSchedulePage() {
   const assignments = (assignData ?? []) as AssignRec[];
 
   const rows = plans.map((p) => {
+    if (p.schedule_unit === 'book_unit') {
+      const mineU = ((unitAssignData ?? []) as { plan_id: string; book_unit_id: string; scheduled_date: string; seq: number }[]).filter((a) => a.plan_id === p.id);
+      const unitDone = (u: string) => {
+        const cs = conceptsOfUnit.get(u) ?? [];
+        return cs.length > 0 && cs.every((c) => doneKey.has(`${p.student_id}:${c}:${p.level}`));
+      };
+      const doneU = new Set(mineU.filter((a) => unitDone(a.book_unit_id)).map((a) => a.book_unit_id));
+      const sumU = summarizePlan(mineU.map((a) => ({ unit_id: a.book_unit_id, scheduled_date: a.scheduled_date, seq: a.seq })), doneU, today);
+      const upcomingU: UpcomingItem[] = mineU
+        .filter((a) => !unitDone(a.book_unit_id))
+        .sort((a, b) => (a.scheduled_date === b.scheduled_date ? a.seq - b.seq : a.scheduled_date < b.scheduled_date ? -1 : 1))
+        .slice(0, 14)
+        .map((a) => ({
+          date: a.scheduled_date,
+          label: unitLabel.get(a.book_unit_id) ?? a.book_unit_id,
+          ready: (conceptsOfUnit.get(a.book_unit_id) ?? []).some((c) => finalLessons.has(`${c}:${p.level}`)),
+          overdue: a.scheduled_date < today,
+        }));
+      const bookU = p.book_id ? bookById.get(p.book_id) : null;
+      const curU = bookU?.units.find((u) => u.id === p.current_unit_id);
+      const bookLabelU = bookU ? `유닛 단위 · ${bookU.title}${curU ? ` · 현재 ${curU.label}` : ' · 처음부터'}` : '교재 없음';
+      return { plan: p, sum: sumU, upcoming: upcomingU, bookLabel: bookLabelU, kind: (p.kind ?? 'regular') as 'regular' | 'naesin', scopeLabel: undefined as string | undefined };
+    }
     const mine = assignments.filter((a) => a.plan_id === p.id);
     const isDone = (c: string) => doneKey.has(`${p.student_id}:${c}:${p.level}`);
     const doneIds = new Set(mine.filter((a) => isDone(a.concept_id)).map((a) => a.concept_id));
@@ -156,11 +188,12 @@ export default async function ConceptSchedulePage() {
                 startDate: plan.start_date,
                 weekdays: plan.weekdays ?? [],
                 perSession: plan.units_per_session ?? 1,
+                scheduleUnit: plan.schedule_unit === 'book_unit' ? 'book_unit' : 'concept',
               }}
               total={sum.total}
               done={sum.done}
               overdue={sum.overdue}
-              todayLabels={sum.todayUnitIds.map((id) => conceptTitle.get(id) ?? id)}
+              todayLabels={sum.todayUnitIds.map((id) => conceptTitle.get(id) ?? unitLabel.get(id) ?? id)}
               nextDate={sum.nextDate}
               lastDate={sum.lastDate}
               upcoming={upcoming}

@@ -35,11 +35,34 @@ export default async function StudentGrammarListPage() {
   // 선생님이 잡아 준 내 일정 (오늘 · 밀린 것 · 다가오는 것). 테이블이 아직 없으면 조용히 비워 둔다.
   const today = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" });
   // 정규 + 내신 플랜이 둘 다 있을 수 있다. 시험기간 hold 로 멈춘 플랜(is_paused)은 일정에서 뺀다.
-  const { data: myPlans } = await supabase.from("student_grammar_concept_plans").select("id, level, kind, is_paused, is_enabled").eq("student_id", user.id);
+  const { data: myPlans } = await supabase.from("student_grammar_concept_plans").select("*").eq("student_id", user.id);
   type Sched = { scheduled_date: string; seq: number; concept: { id: string; key: string; title_ko: string } | null };
   let schedule: { date: string; key: string; title: string; ready: boolean; overdue: boolean; level: number; kind: string }[] = [];
   const activePlans = (myPlans ?? []).filter((p) => p.is_enabled !== false && !p.is_paused);
   for (const plan of activePlans) {
+    if ((plan as { schedule_unit?: string }).schedule_unit === "book_unit") {
+      // 책 유닛 단위 일정: 유닛마다 연결된 개념 레슨으로 이어진다. 연결 개념을 모두 끝내면 유닛 완료.
+      const [{ data: uAssigns }, { data: doneRows }] = await Promise.all([
+        supabase
+          .from("student_grammar_unit_assignments")
+          .select("scheduled_date, seq, unit:grammar_book_units(id, chapter_no, unit_no, title, concepts:grammar_unit_concepts(concept:grammar_concepts(id, key)))")
+          .eq("plan_id", plan.id)
+          .order("scheduled_date")
+          .order("seq"),
+        supabase.from("student_grammar_concept_done").select("concept_id").eq("student_id", user.id).eq("level", plan.level),
+      ]);
+      const doneC = new Set((doneRows ?? []).map((d) => d.concept_id as string));
+      const readyK = new Set(rows.filter((r) => r.level === plan.level).map((r) => r.concept!.key));
+      type UA = { scheduled_date: string; unit: { chapter_no: number; unit_no: number; title: string; concepts: { concept: { id: string; key: string } | null }[] } | null };
+      for (const a of (uAssigns ?? []) as unknown as UA[]) {
+        if (!a.unit) continue;
+        const cs = a.unit.concepts.map((c) => c.concept).filter((c): c is { id: string; key: string } => !!c);
+        if (cs.length > 0 && cs.every((c) => doneC.has(c.id))) continue;
+        const open = cs.find((c) => !doneC.has(c.id) && readyK.has(c.key));
+        schedule.push({ date: a.scheduled_date, key: (open ?? cs[0])?.key ?? "", title: `${a.unit.chapter_no}-${a.unit.unit_no} ${a.unit.title}`, ready: !!open, overdue: a.scheduled_date < today, level: plan.level as number, kind: "regular" });
+      }
+      continue;
+    }
     const [{ data: assigns }, { data: doneRows }] = await Promise.all([
       supabase
         .from("student_grammar_concept_assignments")
@@ -58,7 +81,7 @@ export default async function StudentGrammarListPage() {
     );
   }
   // 내신(시험 범위)을 먼저, 그다음 날짜순
-  schedule = schedule.sort((x, y) => (x.kind === y.kind ? (x.date < y.date ? -1 : x.date > y.date ? 1 : 0) : x.kind === "naesin" ? -1 : 1)).slice(0, 12);
+  schedule = schedule.sort((x, y) => (x.kind === y.kind ? (x.date < y.date ? -1 : x.date > y.date ? 1 : 0) : x.kind === "naesin" ? -1 : 1)).slice(0, 16);
 
   return (
     <main className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">

@@ -49,7 +49,7 @@ export default function ConceptPlanRow(props: {
             {props.paused && <span className="ml-2 rounded bg-neutral-100 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-500">일시정지</span>}
           </div>
           <div className="mt-0.5 text-xs text-neutral-500">
-            {s.weekdays.map((w) => WEEKDAY_KO[w]).join('·')} · 하루 {s.perSession}개념 · L{s.level} · {s.startDate} 시작
+            {s.weekdays.map((w) => WEEKDAY_KO[w]).join('·')} · 하루 {s.perSession}{s.scheduleUnit === 'book_unit' ? '유닛' : '개념'} · L{s.level} · {s.startDate} 시작
           </div>
           <div className="mt-0.5 text-xs font-medium text-indigo-600">{props.scopeLabel ? `시험 범위: ${props.scopeLabel}` : props.bookLabel}</div>
         </div>

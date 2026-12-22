@@ -15,6 +15,7 @@ export type ConceptPlanInitial = {
   startDate: string;
   weekdays: number[];
   perSession: number;
+  scheduleUnit?: 'concept' | 'book_unit';
 };
 
 const input = 'w-full rounded-xl border border-neutral-200 px-3 py-2 text-sm outline-none focus:border-neutral-400 disabled:bg-neutral-50';
@@ -46,6 +47,7 @@ export default function ConceptPlanForm({
   const [startDate, setStartDate] = useState(initial?.startDate ?? today);
   const [weekdays, setWeekdays] = useState<number[]>(initial?.weekdays ?? [1, 4]);
   const [perSession, setPerSession] = useState(initial?.perSession ?? 1);
+  const [byUnit, setByUnit] = useState(initial?.scheduleUnit === 'book_unit');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -57,7 +59,7 @@ export default function ConceptPlanForm({
     setSaving(true);
     setError('');
     setMessage('');
-    const base = { kind, bookId: bookId || null, currentUnitId: unitId || null, level, startDate, weekdays, perSession };
+    const base = { kind, bookId: bookId || null, currentUnitId: unitId || null, level, startDate, weekdays, perSession, scheduleUnit: byUnit ? ('book_unit' as const) : initial?.scheduleUnit === 'book_unit' ? ('concept' as const) : undefined };
     if (initial) {
       const res = await saveConceptPlanAction({ studentId: initial.studentId, ...base });
       setSaving(false);
@@ -188,7 +190,7 @@ export default function ConceptPlanForm({
           </select>
         </label>
         <label className="space-y-1.5 text-xs font-semibold text-neutral-600">
-          하루 개념 수
+          {byUnit ? '하루 유닛 수' : '하루 개념 수'}
           <input type="number" min={1} max={10} value={perSession} onChange={(e) => setPerSession(Math.max(1, Number(e.target.value) || 1))} className={input} />
         </label>
         <label className="space-y-1.5 text-xs font-semibold text-neutral-600">
@@ -196,6 +198,16 @@ export default function ConceptPlanForm({
           <input type="date" value={startDate} onChange={(e) => setStartDate(e.target.value)} className={input} />
         </label>
       </div>
+
+      <label className={`flex items-start gap-2 rounded-xl border p-3 text-sm ${byUnit ? 'border-indigo-300 bg-indigo-50' : 'border-neutral-200'}`}>
+        <input type="checkbox" checked={byUnit} onChange={(e) => setByUnit(e.target.checked)} disabled={!bookId} className="mt-0.5" />
+        <span>
+          <b>책 유닛 단위로 배정</b>
+          <span className="block text-xs font-normal text-neutral-500">
+            체크하면 개념이 아니라 교재의 유닛(챕터-번호)을 순서대로 하루에 "하루 유닛 수"개씩 배정합니다. 교재가 필요합니다.
+          </span>
+        </span>
+      </label>
 
       {error && <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-600">{error}</div>}
       {message && <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm text-emerald-700">{message}</div>}
