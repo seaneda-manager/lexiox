@@ -157,6 +157,10 @@ function ChalkLine({ text }: { text: string }) {
 
 // 강의: 음성이 있으면 자동 재생 → 칠판이 한 줄씩 써지고 → 끝나면 다음 장면으로 저절로 넘어간다.
 // 음성이 없으면 판서만 한 줄씩 써지고 "다음"으로 직접 넘긴다.
+// 문장 사이·장면 사이에 두는 쉼(밀리초). 음성 파일은 그대로 두고 재생을 잠깐 멈춘다.
+const SENTENCE_GAP_MS = 600;
+const SCENE_GAP_MS = 1000;
+
 function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
   const [c, setC] = useState(0);
   const [shown, setShown] = useState(0); // 칠판에 써진 줄 수
@@ -166,6 +170,14 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
   const [finished, setFinished] = useState(false);
   const [t, setT] = useState(0); // 현재 재생 시간(초) — 음성에 문장별 시간(timings)이 있으면 자막·칠판을 이걸로 맞춘다
   const audioRef = useRef<HTMLAudioElement>(null);
+  const gapRef = useRef<number | null>(null); // 쉬는 중이면 다시 시작할 타이머
+  const passedRef = useRef(0); // 이미 쉼을 넣은 문장 수
+  const clearGap = () => {
+    if (gapRef.current === null) return false;
+    window.clearTimeout(gapRef.current);
+    gapRef.current = null;
+    return true;
+  };
   const seg = segs[c];
   const lines = seg.type === "board" ? seg.lines ?? [] : [];
   const hasAudioAny = segs.some((x) => x.audioUrl);
@@ -181,6 +193,8 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
     setT(0);
     setFinished(false);
     setNeedTap(false);
+    passedRef.current = 0;
+    clearGap();
     const el = audioRef.current;
     let timer: number | undefined;
     const startWriting = (durMs: number) => {
@@ -203,11 +217,11 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
       el.play().then(() => setPlaying(true)).catch(() => { setPlaying(false); setNeedTap(true); });
       // 메타데이터가 안 오는 경우 대비
       const fb = window.setTimeout(onMeta, 1500);
-      return () => { el.removeEventListener("loadedmetadata", onMeta); window.clearTimeout(fb); if (timer) window.clearTimeout(timer); el.pause(); };
+      return () => { el.removeEventListener("loadedmetadata", onMeta); window.clearTimeout(fb); if (timer) window.clearTimeout(timer); clearGap(); el.pause(); };
     }
     setPlaying(false);
     startWriting(lines.length * 1400);
-    return () => { if (timer) window.clearTimeout(timer); };
+    return () => { if (timer) window.clearTimeout(timer); clearGap(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [c]);
 
@@ -215,13 +229,41 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
   const toggle = () => {
     const el = audioRef.current;
     if (!el || !seg.audioUrl) return;
+    if (clearGap()) return setPlaying(false); // 쉬는 중에 누르면 일시정지
+    if (el.ended) passedRef.current = 0;
     if (el.paused) el.play().then(() => { setPlaying(true); setNeedTap(false); }).catch(() => {});
     else { el.pause(); setPlaying(false); }
   };
 
+  // 문장이 끝나는 지점(다음 문장 시작과의 중간)에서 잠깐 멈췄다가 이어 읽는다.
+  useEffect(() => {
+    if (!playing || !timings) return;
+    let raf = 0;
+    const watch = () => {
+      const el = audioRef.current;
+      const k = passedRef.current;
+      if (el && !el.paused && k < timings.length - 1 && el.currentTime >= (timings[k].end + timings[k + 1].start) / 2) {
+        passedRef.current = k + 1;
+        el.pause();
+        gapRef.current = window.setTimeout(() => {
+          gapRef.current = null;
+          el.play().catch(() => setPlaying(false));
+        }, SENTENCE_GAP_MS);
+      }
+      raf = window.requestAnimationFrame(watch);
+    };
+    raf = window.requestAnimationFrame(watch);
+    return () => window.cancelAnimationFrame(raf);
+  }, [playing, timings]);
+
+  const onEnded = () => {
+    setShown(lines.length);
+    gapRef.current = window.setTimeout(() => { gapRef.current = null; setPlaying(false); next(); }, SCENE_GAP_MS);
+  };
+
   return (
     <div className="space-y-3">
-      <audio ref={audioRef} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} onEnded={() => { setPlaying(false); setShown(lines.length); next(); }} preload="auto" />
+      <audio ref={audioRef} onTimeUpdate={(e) => setT(e.currentTarget.currentTime)} onEnded={onEnded} preload="auto" />
       <div className="flex items-center justify-between text-xs text-neutral-500">
         <span>
           강의 {c + 1} / {segs.length}
