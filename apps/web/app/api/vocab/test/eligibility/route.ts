@@ -88,6 +88,19 @@ export async function GET(req: NextRequest) {
     const testConfig = await getTestConfig(admin, user.id, membership?.class_id ?? null);
     const skipLearningCheck = testConfig.skip_learning_check;
 
+    // 학습 없이 보는 학생은 완료한 Day 가 없을 수 있으므로 현재 진도(cursor) Day 로 정한다.
+    // "시험만"은 제출할 때마다 cursor 가 전진하므로, 완료 Day 가 있어도 cursor 를 따른다.
+    if (dayParam == null && (testConfig.test_only || (day == null && skipLearningCheck))) {
+      const { data: plan } = await admin
+        .from("student_vocab_plans")
+        .select("cursor_day_index")
+        .eq("student_id", academyStudentId)
+        .eq("track_id", trackId)
+        .maybeSingle();
+      const cursor = Number(plan?.cursor_day_index);
+      if (Number.isInteger(cursor) && cursor > 0) day = cursor;
+    }
+
     // 해당 Day assignment 완료 여부
     let dayComplete = skipLearningCheck;
     if (day != null && !dayComplete) {
