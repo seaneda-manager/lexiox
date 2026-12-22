@@ -47,7 +47,7 @@ describe("직원 메뉴 (권한으로 거른 공용 정의)", () => {
 
   it("선생님 메뉴: 오늘의 수업·학생 현황·시험 출제는 보이고, 학생 추가·학부모 연락처·콘텐츠는 안 보인다", () => {
     const h = hrefs("teacher");
-    for (const p of ["/teacher/session", "/teacher/students", "/teacher/vocab-exams", "/teacher/vocab-review"]) {
+    for (const p of ["/teacher/session", "/teacher/students", "/teacher/vocab-exams"]) {
       expect(h).toContain(p);
     }
     expect(h).not.toContain("/admin/guardians");

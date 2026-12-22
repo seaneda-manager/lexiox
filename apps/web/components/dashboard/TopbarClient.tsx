@@ -1,7 +1,7 @@
 // components/dashboard/TopbarClient.tsx
 'use client';
 
-import { useEffect, useMemo, useState, useTransition } from 'react';
+import { useEffect, useMemo, useState, useTransition, type ReactNode } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { createSupabaseBrowser } from '@/lib/supabaseBrowser';
 import { ChevronRight } from 'lucide-react';
@@ -12,6 +12,7 @@ import { VIEW_AS_COOKIE, VIEW_AS_OPTIONS, type ViewAs } from '@/lib/auth/viewAs'
 const PATH_LABELS: Record<string, { label: string; skill?: string }> = {
   '/student':              { label: '학습 현황' },
   '/student/home':         { label: '홈' },
+  '/student/today':        { label: '오늘' },
   '/student/schedule':     { label: '스케줄' },
   '/student/homework':     { label: '내 숙제' },
   '/student/test-center':  { label: '시험' },
@@ -21,7 +22,7 @@ const PATH_LABELS: Record<string, { label: string; skill?: string }> = {
   '/student/deepcheck':    { label: 'DeepCheck' },
   '/student/level-test':   { label: '레벨 테스트' },
   '/student/lectures':     { label: '강의' },
-  '/student/review':       { label: '복습' },
+  '/student/review':       { label: '오답 복습' },
   '/student/progress':     { label: '진도 현황' },
   '/vocab/exams':          { label: '선생님 단어 시험' },
   '/vocab/test':           { label: '단어 시험' },
@@ -54,9 +55,11 @@ type Props = {
   role?: 'student' | 'teacher' | 'admin' | 'franchisee' | 'hq_staff';
   /** Super 가 미리보기 중인 역할 (없으면 Super 화면) */
   viewAs?: ViewAs | null;
+  /** 사이드바 대신 상단에 놓는 메뉴 (학생 화면). 있으면 사이드바 토글·breadcrumb 은 숨긴다 */
+  navSlot?: ReactNode;
 };
 
-export default function TopbarClient({ email: initialEmail, role, viewAs = null }: Props) {
+export default function TopbarClient({ email: initialEmail, role, viewAs = null, navSlot }: Props) {
   const router = useRouter();
   const pathname = usePathname();
   const { lang, toggle: toggleLang } = useLang();
@@ -143,7 +146,7 @@ export default function TopbarClient({ email: initialEmail, role, viewAs = null 
         <button
           type="button"
           onClick={toggleSidebar}
-          className="hidden md:flex rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors"
+          className={['rounded-lg p-2 text-neutral-500 hover:bg-neutral-100 hover:text-neutral-900 transition-colors', navSlot ? 'hidden' : 'hidden md:flex'].join(' ')}
           aria-label="Toggle sidebar"
         >
           ☰
@@ -163,7 +166,7 @@ export default function TopbarClient({ email: initialEmail, role, viewAs = null 
 
         {/* 로고 */}
         <div className="flex items-center gap-2.5 shrink-0">
-          <Image src="/LEXiOX.png" alt="LEXiOX" height={40} width={133} className="h-10 w-auto" priority unoptimized />
+          <Image src="/brand/lexiox-logo.svg" alt="LEXiOX" height={40} width={127} className="h-10 w-auto" priority unoptimized />
           {role === 'admin' ? (
             // Super 계정: 본사직원/원장/선생님 화면으로 전환해서 볼 수 있다 (메뉴 구성만 바뀐다)
             <div
@@ -204,7 +207,7 @@ export default function TopbarClient({ email: initialEmail, role, viewAs = null 
         </div>
 
         {/* Breadcrumb — 데스크탑만 */}
-        {breadcrumb && (
+        {breadcrumb && !navSlot && (
           <>
             <ChevronRight className="hidden md:block mx-1 h-3.5 w-3.5 text-neutral-300 shrink-0" />
             <span className={[
@@ -215,6 +218,7 @@ export default function TopbarClient({ email: initialEmail, role, viewAs = null 
             </span>
           </>
         )}
+        {navSlot && <div className="hidden md:flex ml-4 h-14 items-stretch">{navSlot}</div>}
       </div>
 
       {/* 오른쪽: 언어토글 + 프로필 + Sign out */}

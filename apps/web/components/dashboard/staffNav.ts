@@ -34,7 +34,6 @@ import {
   Monitor,
   PenLine,
   PlayCircle,
-  RotateCcw,
   School,
   Send,
   Settings,
@@ -116,7 +115,6 @@ function allItems(role: StaffRole): StaffNavItem[] {
     { section: S.eval, href: "/teacher/reviews", label: "리뷰 관리", icon: ClipboardCheck, perm: "students.view" },
     { section: S.eval, href: "/teacher/reports/students", label: "활동 리포트", icon: BarChart2, perm: "reports.view" },
     { section: S.eval, href: "/admin/dashboard", label: "학생 진행 현황", icon: BarChart2, perm: "students.view" },
-    { section: S.eval, href: "/teacher/vocab-review", label: "단어 복습 현황", icon: RotateCcw, perm: "reports.view" },
     { section: S.eval, href: "/teacher/lesson-log", label: "수업 로그", icon: ClipboardCheck, perm: "lesson_log.write" },
     { section: S.eval, href: "/admin/deepcheck", label: "DeepCheck 현황", icon: BookText, perm: "reports.view" },
     { section: S.eval, href: "/teacher/middle-naesin-drill-results", label: "중학내신 드릴 결과", icon: BarChart2, perm: "reports.view" },
@@ -138,6 +136,7 @@ function allItems(role: StaffRole): StaffNavItem[] {
     // ── 단어 ──
     { section: S.words, href: "/admin/vocab/assign", label: "단어 배정", icon: UserPlus, perm: "assign.manage" },
     { section: S.words, href: "/admin/vocab/Tracks", label: "트랙 배포", icon: Send, perm: "assign.manage" },
+    { section: S.words, href: "/admin/vocab/progress", label: "단어 학습 진행", icon: BarChart2, perm: "reports.view" },
     { section: S.words, href: "/teacher/vocab-exams", label: "단어 시험 출제", icon: FileText, perm: "exam.create" },
     { section: S.words, href: "/teacher/vocab-test-config", label: "단어 시험 설정", icon: Settings, perm: "exam.create" },
 

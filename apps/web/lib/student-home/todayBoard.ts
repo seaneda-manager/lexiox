@@ -22,9 +22,10 @@ export function studentHrefFor(it: AssignmentItem): string {
     case "toefl_group": return "/student/test-center";
     case "vocab": return "/vocab/hub-new";
     case "jr": return "/jr";
-    case "hi_naesin": return "/hi-naesin";
-    case "middle_naesin":
-    case "middle_general": return "/naesin/middle";
+    // middle_general(중학 정규 교재)은 내신 지문 라이브러리의 배정이라 /hi-naesin 에서 열린다
+    case "hi_naesin":
+    case "middle_general": return "/hi-naesin";
+    case "middle_naesin": return "/naesin/middle";
     case "grammar_plan": return "/student/grammar";
     default: return "/student/schedule";
   }
@@ -58,6 +59,9 @@ export type TodayBoard = {
   resume: BoardItem | null;
   yesterdayDone: BoardItem[];
   todayGroups: AreaGroup[];
+  /** 아직 안 한 것 전체(영역별 5개 제한 없음)와 오늘 끝낸 것 — /student/today 가 쓴다 */
+  openItems: BoardItem[];
+  doneTodayItems: BoardItem[];
   sections: TodaySection[];
   todoCount: number;
   doneTodayCount: number;
@@ -174,6 +178,8 @@ export async function getTodayBoard(opts: {
     resume: resumeSrc ? toBoardItem(resumeSrc, todayIso) : null,
     yesterdayDone: doneYesterday.slice(0, 4).map((i) => toBoardItem(i, todayIso)),
     todayGroups: groups,
+    openItems: open.map((i) => toBoardItem(i, todayIso)),
+    doneTodayItems: doneToday.map((i) => toBoardItem(i, todayIso)),
     sections,
     todoCount: open.length,
     doneTodayCount: doneToday.length,

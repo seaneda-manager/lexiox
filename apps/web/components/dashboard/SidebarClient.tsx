@@ -37,7 +37,7 @@ type NavSection =
   | '학습' | '내 현황'          // toefl / gap
   | '내 학습' | '학습 콘텐츠'   // unassigned (legacy)
   | '오늘 운영' | '학생 평가' | '단어 관리' | '내신 준비' | '학생·반 관리' | '배정·시험 관리' | '수업 도구' | '본사'  // staff (admin/hq/franchisee/teacher)
-  | '오늘' | '공부하기' | '시험·복습' | '연습·게임' | '내 기록'  // toefl / gap (재구성)
+  | '오늘' | '공부하기' | '시험·점검' | '연습·게임' | '내 기록'  // toefl / gap (재구성)
   | '공부' | 'TOEFL' | '중학 내신'  // 학생 공용 메뉴 (studentNav.ts)
   // Shared
   | '설정';
@@ -73,7 +73,7 @@ const SECTION_EN: Record<NavSection, string> = {
   '수업 도구': 'Class Tools',
   '본사': 'HQ',
   '공부하기': 'Study',
-  '시험·복습': 'Tests & Review',
+  '시험·점검': 'Tests & Checkups',
   '연습·게임': 'Practice',
   '내 기록': 'My Records',
   '공부': 'Study',
@@ -137,7 +137,7 @@ function collapsedLabel(section: string) {
     '내신': '내', 'Hi-내신': 'Hi', '어휘': '어', '숙제': '숙', '학습': '학', '내 현황': '현',
     '내 학습': '나', '학습 콘텐츠': '콘',
     '오늘 운영': '운', '학생 평가': '평', '단어 관리': '단', '내신 준비': '준', '학생·반 관리': '학', '배정·시험 관리': '배', '수업 도구': '도', '본사': '본',
-    '오늘': '오', '공부하기': '공', '시험·복습': '시', '연습·게임': '연', '내 기록': '기',
+    '오늘': '오', '공부하기': '공', '시험·점검': '시', '연습·게임': '연', '내 기록': '기',
     '공부': '공', 'TOEFL': 'T', '중학 내신': '중',
     '설정': '설',
   };
@@ -179,7 +179,7 @@ const SECTION_THEME: Record<string, SectionTheme> = {
   '본사':         { header: 'text-sky-600',     active: 'border-sky-400     bg-sky-50     text-sky-700',     hover: 'hover:bg-sky-50     hover:text-sky-900',     chevron: 'text-sky-300',     dot: 'bg-sky-400'     },
   '오늘':         { header: 'text-rose-500',    active: 'border-rose-400    bg-rose-50    text-rose-700',    hover: 'hover:bg-rose-50    hover:text-rose-900',    chevron: 'text-rose-300',    dot: 'bg-rose-400'    },
   '공부하기':     { header: 'text-blue-600',    active: 'border-blue-400    bg-blue-50    text-blue-700',    hover: 'hover:bg-blue-50    hover:text-blue-900',    chevron: 'text-blue-300',    dot: 'bg-blue-400'    },
-  '시험·복습':    { header: 'text-violet-600',  active: 'border-violet-400  bg-violet-50  text-violet-700',  hover: 'hover:bg-violet-50  hover:text-violet-900',  chevron: 'text-violet-300',  dot: 'bg-violet-400'  },
+  '시험·점검':    { header: 'text-violet-600',  active: 'border-violet-400  bg-violet-50  text-violet-700',  hover: 'hover:bg-violet-50  hover:text-violet-900',  chevron: 'text-violet-300',  dot: 'bg-violet-400'  },
   '연습·게임':    { header: 'text-orange-500',  active: 'border-orange-400  bg-orange-50  text-orange-700',  hover: 'hover:bg-orange-50  hover:text-orange-900',  chevron: 'text-orange-300',  dot: 'bg-orange-400'  },
   '내 기록':      { header: 'text-teal-600',    active: 'border-teal-400    bg-teal-50    text-teal-700',    hover: 'hover:bg-teal-50    hover:text-teal-900',    chevron: 'text-teal-300',    dot: 'bg-teal-400'    },
   '공부':         { header: 'text-blue-600',    active: 'border-blue-400    bg-blue-50    text-blue-700',    hover: 'hover:bg-blue-50    hover:text-blue-900',    chevron: 'text-blue-300',    dot: 'bg-blue-400'    },

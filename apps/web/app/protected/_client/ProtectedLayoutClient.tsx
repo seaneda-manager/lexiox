@@ -4,6 +4,7 @@ import { ReactNode, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import TopbarClient from '@/components/dashboard/TopbarClient';
 import SidebarClient from '@/components/dashboard/SidebarClient';
+import StudentTopNav from '@/components/dashboard/StudentTopNav';
 import SidebarProfile from '@/components/dashboard/SidebarProfile';
 import MobileLexioxTabBar from '@/components/dashboard/MobileLexioxTabBar';
 import PWAInstallBanner from '@/components/PWAInstallBanner';
@@ -74,16 +75,29 @@ export default function ProtectedLayoutClient({
     return <>{children}</>;
   }
 
+  // 학생 계정은 사이드바 대신 상단 메뉴를 쓴다 (선생님·관리자는 그대로)
+  const studentTopNav = role === 'student';
+
   const asideWidthClass = collapsed
     ? examRoute ? 'w-0 border-0 overflow-hidden' : 'w-14'
     : 'w-60';
 
   return (
     <div className="h-screen overflow-hidden grid grid-rows-[auto_1fr] bg-neutral-50 text-neutral-900" suppressHydrationWarning>
-      <div>
-        <TopbarClient email={email} role={actualRole} viewAs={viewAs} />
+      <div className="relative z-30">
+        <TopbarClient
+          email={email}
+          role={actualRole}
+          viewAs={viewAs}
+          navSlot={
+            studentTopNav ? (
+              <StudentTopNav program={program} track={track} hasToefl={hasToefl} hasHiNaesin={hasHiNaesin} hasMiddleNaesin={hasMiddleNaesin} />
+            ) : undefined
+          }
+        />
       </div>
-      <div className="grid grid-cols-[auto_1fr] min-h-0">
+      <div className={studentTopNav ? 'grid grid-cols-1 min-h-0' : 'grid grid-cols-[auto_1fr] min-h-0'}>
+        {!studentTopNav && (
         <aside
           className={[
             'hidden md:flex md:flex-col h-full min-h-0 bg-neutral-50 border-r border-neutral-200/70 transition-all duration-300',
@@ -98,11 +112,12 @@ export default function ProtectedLayoutClient({
               <SidebarProfile
                 name={fullName ?? email}
                 avatarUrl={avatarUrl}
-                guideHref={role === 'student' ? '/student?tour=1' : undefined}
+                guideHref={undefined /* 학생 이용 안내는 상단 메뉴(기록·연습)에 있다 */}
               />
             </div>
           )}
         </aside>
+        )}
         <main
           className={[
             'min-h-0 overflow-y-auto p-4 md:p-6',
