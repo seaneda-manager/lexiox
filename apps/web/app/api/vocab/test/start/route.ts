@@ -290,10 +290,10 @@ export async function POST(req: NextRequest) {
     // "시험만" 방식: 뜻 시험 N개 + 스펠링 시험 M개 + 전날 오답 복습(최대 20단어)
     let testOnlyPlan: TestOnlyPlan | null = null;
     if (configResult.test_only && !use_wrong_only) {
-      const prevWrong = await getPreviousWrong(admin, user.id);
+      const prevWrong = await getPreviousWrong(admin, user.id, configResult.review_sessions);
       const composed = composeTestOnly(
         wordIds,
-        { meaning: configResult.meaning_count, spelling: configResult.spelling_count },
+        { meaning: configResult.meaning_count, spelling: configResult.spelling_count, review: configResult.review_count },
         prevWrong
       );
       testOnlyPlan = composed.plan;

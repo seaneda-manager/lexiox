@@ -15,6 +15,8 @@ interface Config {
   test_only?: boolean;
   meaning_count?: number | null;
   spelling_count?: number | null;
+  review_count?: number | null;
+  review_sessions?: number | null;
   hints_enabled: boolean;
   max_hint_level: number;
   /** 출제 단어 수. null/없음 = 자동(약점 단어 위주) */
@@ -430,6 +432,8 @@ function ConfigControls({
 }: any) {
   const [meaningInput, setMeaningInput] = useState<string>(config.meaning_count != null ? String(config.meaning_count) : "");
   const [spellingInput, setSpellingInput] = useState<string>(config.spelling_count != null ? String(config.spelling_count) : "");
+  const [reviewSessInput, setReviewSessInput] = useState<string>(config.review_sessions != null ? String(config.review_sessions) : "");
+  const [reviewInput, setReviewInput] = useState<string>(config.review_count != null ? String(config.review_count) : "");
   const [totalIntervalInput, setTotalIntervalInput] = useState<string>(
     config.total_exam_interval_days != null ? String(config.total_exam_interval_days) : "",
   );
@@ -534,11 +538,17 @@ function ConfigControls({
           <input type="number" min={1} max={300} placeholder="50" value={meaningInput} onChange={(e) => setMeaningInput(e.target.value)} className="w-20 px-2 py-1 border border-gray-300 rounded" />
           <span className="text-gray-700">개 · 스펠링 시험</span>
           <input type="number" min={1} max={300} placeholder="25" value={spellingInput} onChange={(e) => setSpellingInput(e.target.value)} className="w-20 px-2 py-1 border border-gray-300 rounded" />
-          <span className="text-gray-700">개 (비우면 50 / 25)</span>
+          <span className="text-gray-700">개 · 복습(전날 오답) 최대</span>
+          <input type="number" min={0} max={200} placeholder="20" value={reviewInput} onChange={(e) => setReviewInput(e.target.value)} className="w-20 px-2 py-1 border border-gray-300 rounded" />
+          <span className="text-gray-700">단어 · 최근</span>
+          <input type="number" min={1} max={10} placeholder="1" value={reviewSessInput} onChange={(e) => setReviewSessInput(e.target.value)} className="w-16 px-2 py-1 border border-gray-300 rounded" />
+          <span className="text-gray-700">회 시험의 오답 (비우면 50 / 25 / 20 / 1회, 복습 0=없음)</span>
           <button
             onClick={() => {
               onFieldUpdate?.("meaning_count", meaningInput.trim() === "" ? null : Number(meaningInput));
               onFieldUpdate?.("spelling_count", spellingInput.trim() === "" ? null : Number(spellingInput));
+              onFieldUpdate?.("review_count", reviewInput.trim() === "" ? null : Number(reviewInput));
+              onFieldUpdate?.("review_sessions", reviewSessInput.trim() === "" ? null : Number(reviewSessInput));
             }}
             className="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded"
           >

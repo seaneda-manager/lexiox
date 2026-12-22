@@ -21,9 +21,13 @@ function startOfTodayKstISO(now: Date = new Date()): string {
 }
 
 /** 오늘 이전에 마지막으로 채점된 Day 시험에서 틀린 문제 → 유형별 단어 id. 없으면 비어 있다. */
-export async function getPreviousWrong(admin: any, userId: string): Promise<{ meaning: string[]; spelling: string[] }> {
+export async function getPreviousWrong(
+  admin: any,
+  userId: string,
+  sessionCount = 1,
+): Promise<{ meaning: string[]; spelling: string[] }> {
   const empty = { meaning: [] as string[], spelling: [] as string[] };
-  const { data: prev } = await admin
+  const { data: prevList } = await admin
     .from("vocab_test_sessions")
     .select("id")
     .eq("student_id", userId)
@@ -31,14 +35,14 @@ export async function getPreviousWrong(admin: any, userId: string): Promise<{ me
     .eq("mode", "day")
     .lt("submitted_at", startOfTodayKstISO())
     .order("submitted_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  if (!prev?.id) return empty;
+    .limit(Math.max(1, Math.min(10, sessionCount)));
+  const ids = ((prevList as any[]) ?? []).map((s) => s.id);
+  if (ids.length === 0) return empty;
 
   const { data: wrong } = await admin
     .from("vocab_test_questions")
     .select("word_id, question_type")
-    .eq("session_id", prev.id)
+    .in("session_id", ids)
     .eq("is_correct", false);
   const meaning = new Set<string>();
   const spelling = new Set<string>();
@@ -52,7 +56,7 @@ export async function getPreviousWrong(admin: any, userId: string): Promise<{ me
 /** 오늘의 시험 구성. 복습(전날 오답)은 단어 기준으로 TEST_ONLY_REVIEW_CAP 개까지, 새 단어 뒤에 붙인다. */
 export function composeTestOnly(
   dayWordIds: string[],
-  counts: { meaning: number; spelling: number },
+  counts: { meaning: number; spelling: number; review?: number },
   prevWrong: { meaning: string[]; spelling: string[] },
 ): { plan: TestOnlyPlan; wordIds: string[]; reviewWordCount: number } {
   const meaningNew = shuffle(dayWordIds).slice(0, counts.meaning);
@@ -61,7 +65,7 @@ export function composeTestOnly(
   // 복습 단어: 전날 오답 단어를 섞어서 최대 20개. 새 단어와 겹치면 이미 나가므로 복습에서 뺀다.
   const inNew = new Set(meaningNew);
   const wrongWords = shuffle([...new Set([...prevWrong.meaning, ...prevWrong.spelling])]).filter((id) => !inNew.has(id));
-  const reviewWords = wrongWords.slice(0, TEST_ONLY_REVIEW_CAP);
+  const reviewWords = wrongWords.slice(0, counts.review ?? TEST_ONLY_REVIEW_CAP);
   const rm = new Set(prevWrong.meaning);
   const rs = new Set(prevWrong.spelling);
 

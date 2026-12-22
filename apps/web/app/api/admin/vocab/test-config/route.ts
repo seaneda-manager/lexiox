@@ -31,6 +31,8 @@ const EDITABLE_FIELDS = new Set([
   "test_only",
   "meaning_count",
   "spelling_count",
+  "review_count",
+  "review_sessions",
   "hints_enabled",
   "max_hint_level",
   "max_words",
@@ -124,6 +126,18 @@ export async function PUT(req: NextRequest) {
       const n = Number(value);
       if (!Number.isInteger(n) || n < 1 || n > 300) {
         return NextResponse.json({ error: field + " must be 1~300 or null" }, { status: 400 });
+      }
+    }
+    if (field === "review_sessions" && value !== null) {
+      const n = Number(value);
+      if (!Number.isInteger(n) || n < 1 || n > 10) {
+        return NextResponse.json({ error: "review_sessions must be 1~10 or null" }, { status: 400 });
+      }
+    }
+    if (field === "review_count" && value !== null) {
+      const n = Number(value);
+      if (!Number.isInteger(n) || n < 0 || n > 200) {
+        return NextResponse.json({ error: "review_count must be 0~200 or null" }, { status: 400 });
       }
     }
     if (field === "total_exam_interval_days" && value !== null) {

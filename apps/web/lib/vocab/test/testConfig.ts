@@ -23,6 +23,10 @@ export type VocabTestConfig = {
   /** 시험만 방식의 뜻 시험 단어 수 / 스펠링 시험 단어 수 */
   meaning_count: number;
   spelling_count: number;
+  /** 시험만 방식의 복습 분량(전날 틀린 단어 최대 개수). 0 이면 복습 없음 */
+  review_count: number;
+  /** 복습에 모을 과거 시험 회차 수 (기본 1 = 직전 시험만) */
+  review_sessions: number;
 };
 
 export const DEFAULT_MEANING_COUNT = 50;
@@ -59,6 +63,8 @@ export async function getTestConfig(
   let test_only = global_config?.test_only === true;
   let meaning_count: number | null = global_config?.meaning_count ?? null;
   let spelling_count: number | null = global_config?.spelling_count ?? null;
+  let review_count: number | null = global_config?.review_count ?? null;
+  let review_sessions: number | null = global_config?.review_sessions ?? null;
 
   for (const c of [class_config, student_config]) {
     if (!c) continue;
@@ -71,6 +77,8 @@ export async function getTestConfig(
     if (c.test_only === true) test_only = true;
     if (c.meaning_count != null) meaning_count = c.meaning_count;
     if (c.spelling_count != null) spelling_count = c.spelling_count;
+    if (c.review_count != null) review_count = c.review_count;
+    if (c.review_sessions != null) review_sessions = c.review_sessions;
   }
 
   return {
@@ -83,5 +91,7 @@ export async function getTestConfig(
     test_only,
     meaning_count: meaning_count != null ? Number(meaning_count) : DEFAULT_MEANING_COUNT,
     spelling_count: spelling_count != null ? Number(spelling_count) : DEFAULT_SPELLING_COUNT,
+    review_count: review_count != null ? Number(review_count) : TEST_ONLY_REVIEW_CAP,
+    review_sessions: review_sessions != null ? Number(review_sessions) : 1,
   };
 }
