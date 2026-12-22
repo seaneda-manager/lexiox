@@ -161,7 +161,7 @@ export async function POST(req: Request) {
     if (action === "lecture-audio") {
       const voiceId = (typeof body?.voiceId === "string" && body.voiceId.trim()) || process.env.LESSON_VOICE_ID || "";
       const enVoiceId = process.env.LESSON_VOICE_ID_EN || undefined;
-      const modelId = process.env.LESSON_TTS_MODEL_ID || "eleven_multilingual_v2";
+      const modelId = process.env.LESSON_TTS_MODEL_ID || "eleven_v3";
       if (!voiceId) return NextResponse.json({ ok: false, error: "LESSON_VOICE_ID(클론 목소리)가 서버 환경변수에 없습니다. Vercel 환경변수에 추가한 뒤 다시 배포하세요." }, { status: 422 });
       if (!/^[A-Za-z0-9]{8,40}$/.test(voiceId)) return NextResponse.json({ ok: false, error: "Voice ID 형식이 올바르지 않습니다." }, { status: 400 });
 
@@ -176,9 +176,10 @@ export async function POST(req: Request) {
         const tagged = String(segs[i].narration ?? "").trim();
         if (!tagged || (segs[i].audioUrl && !force)) continue;
         try {
-          // speech 가 있으면(영어 단어를 한글 발음으로 바꿔 쓴 문장) 조각내지 않고 한 번에 합성한다 → 끊김 없음
-          const speech = String(segs[i].speech ?? "").trim() || toSpeech(tagged);
+          // 원문(narration) 그대로 한 번에 합성한다. 저장돼 있던 옛 speech(한글 발음 치환본)는 쓰지 않는다.
+          const speech = toSpeech(tagged);
           if (speech) {
+            segs[i].speech = speech;
             // 글자별 시간도 같이 받아, 영어가 들어간 자막 문장을 음성과 맞춘다(문장 수가 다르면 timings 없이 저장)
             const r = await synthesizeWithTimestamps(speech, voiceId, modelId);
             segs[i].audioUrl = (await saveSpeechAudio(r.audio)).url;
