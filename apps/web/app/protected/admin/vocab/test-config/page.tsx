@@ -11,6 +11,10 @@ interface Config {
   coverage_ratio: number;
   arrangement: string;
   skip_learning_check: boolean;
+  /** "시험만": 학습 없이 뜻 시험 + 스펠링 시험 + 전날 오답 복습 */
+  test_only?: boolean;
+  meaning_count?: number | null;
+  spelling_count?: number | null;
   hints_enabled: boolean;
   max_hint_level: number;
   /** 출제 단어 수. null/없음 = 자동(약점 단어 위주) */
@@ -42,6 +46,20 @@ export default function VocabTestConfigPage() {
   useEffect(() => {
     loadAllConfigs();
   }, []);
+
+  // 학생 탭: 이름 검색 → 선택한 학생의 설정 만들기. 학생 id→이름 표시용 목록도 함께 불러온다.
+  useEffect(() => {
+    if (tab !== "student") return;
+    const t = setTimeout(async () => {
+      try {
+        const r = await fetch(`/api/admin/vocab/test-config/students?q=${encodeURIComponent(studentSearch.trim())}`);
+        if (r.ok) setStudents(await r.json());
+      } catch {
+        /* non-fatal */
+      }
+    }, 250);
+    return () => clearTimeout(t);
+  }, [tab, studentSearch]);
 
   const loadAllConfigs = async () => {
     try {
@@ -243,6 +261,35 @@ export default function VocabTestConfigPage() {
               />
             </div>
 
+            {studentSearch.trim() !== "" && (
+              <div className="bg-white rounded-lg border divide-y">
+                {students.length === 0 ? (
+                  <p className="p-3 text-sm text-gray-500">검색 결과가 없습니다.</p>
+                ) : (
+                  students.slice(0, 20).map((s: any) => {
+                    const has = studentConfigs.some((c) => c.scope_id === s.authId);
+                    return (
+                      <div key={s.authId} className="flex items-center justify-between p-3">
+                        <span className="text-sm text-gray-900">
+                          {s.name} <span className="text-xs text-gray-500">{[s.grade, s.school].filter(Boolean).join(" · ")}</span>
+                        </span>
+                        {has ? (
+                          <span className="text-xs text-gray-500">설정 있음 (아래)</span>
+                        ) : (
+                          <button
+                            onClick={() => createConfigForScope("student", s.authId)}
+                            className="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white text-sm rounded"
+                          >
+                            설정 만들기
+                          </button>
+                        )}
+                      </div>
+                    );
+                  })
+                )}
+              </div>
+            )}
+
             {studentConfigs.length === 0 ? (
               <div className="text-center p-6 bg-white rounded-lg">
                 <p className="text-gray-600">설정된 학생이 없습니다.</p>
@@ -250,7 +297,9 @@ export default function VocabTestConfigPage() {
             ) : (
               studentConfigs.map((config) => (
                 <div key={config.id} className="bg-white rounded-lg p-6 border">
-                  <p className="text-sm text-gray-600">학생 ID: {config.scope_id}</p>
+                  <p className="text-sm text-gray-600">
+                    학생: {students.find((s: any) => s.authId === config.scope_id)?.name ?? config.scope_id}
+                  </p>
                   <ConfigControls
                     config={config}
                     onSkipUpdate={() =>
@@ -270,6 +319,7 @@ export default function VocabTestConfigPage() {
                     }
                     onMaxWordsUpdate={(value) => updateConfig(config.id, "max_words", value)}
                     onTotalIntervalUpdate={(value) => updateConfig(config.id, "total_exam_interval_days", value)}
+                    onFieldUpdate={(field, value) => updateConfig(config.id, field, value)}
                   />
                 </div>
               ))
@@ -325,6 +375,7 @@ function ConfigSection({
         onMaxHintLevelUpdate={(value) => onMaxHintLevelUpdate(config.id, value)}
         onMaxWordsUpdate={(value) => onMaxWordsUpdate(config.id, value)}
         onTotalIntervalUpdate={(value) => onTotalIntervalUpdate(config.id, value)}
+        onFieldUpdate={(field, value) => onUpdate(config.id, field, value)}
       />
     </div>
   );
@@ -360,6 +411,7 @@ function ClassConfigSection({ className, classId, config, onUpdate, onCreate }: 
         onMaxHintLevelUpdate={(value) => onUpdate(config.id, "max_hint_level", value)}
         onMaxWordsUpdate={(value) => onUpdate(config.id, "max_words", value)}
         onTotalIntervalUpdate={(value) => onUpdate(config.id, "total_exam_interval_days", value)}
+        onFieldUpdate={(field, value) => onUpdate(config.id, field, value)}
       />
     </div>
   );
@@ -374,7 +426,10 @@ function ConfigControls({
   onMaxHintLevelUpdate,
   onMaxWordsUpdate,
   onTotalIntervalUpdate,
+  onFieldUpdate,
 }: any) {
+  const [meaningInput, setMeaningInput] = useState<string>(config.meaning_count != null ? String(config.meaning_count) : "");
+  const [spellingInput, setSpellingInput] = useState<string>(config.spelling_count != null ? String(config.spelling_count) : "");
   const [totalIntervalInput, setTotalIntervalInput] = useState<string>(
     config.total_exam_interval_days != null ? String(config.total_exam_interval_days) : "",
   );
@@ -452,6 +507,40 @@ function ConfigControls({
               onTotalIntervalUpdate(n);
             }}
             className="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-lg transition"
+          >
+            저장
+          </button>
+        </div>
+      </div>
+
+      {/* 시험만 방식 */}
+      <div className="p-3 bg-indigo-50 rounded-lg">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="font-medium text-gray-900">시험만 보기 (고등 등)</p>
+            <p className="text-xs text-gray-600 mt-1">
+              켜면 학습(깜지 등) 없이 단어책 Day 시험만 봅니다. 뜻 시험 + 스펠링 시험 + 전날 틀린 문제 복습(최대 20단어). 제출하면 그 Day가 완료되고 진도가 넘어갑니다.
+            </p>
+          </div>
+          <button
+            onClick={() => onFieldUpdate?.("test_only", !config.test_only)}
+            className={`px-4 py-2 rounded-lg font-medium transition shrink-0 ml-3 ${config.test_only ? "bg-indigo-600 hover:bg-indigo-700 text-white" : "bg-gray-300 hover:bg-gray-400 text-gray-900"}`}
+          >
+            {config.test_only ? "✓ 시험만" : "끔"}
+          </button>
+        </div>
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span className="text-gray-700">뜻 시험</span>
+          <input type="number" min={1} max={300} placeholder="50" value={meaningInput} onChange={(e) => setMeaningInput(e.target.value)} className="w-20 px-2 py-1 border border-gray-300 rounded" />
+          <span className="text-gray-700">개 · 스펠링 시험</span>
+          <input type="number" min={1} max={300} placeholder="25" value={spellingInput} onChange={(e) => setSpellingInput(e.target.value)} className="w-20 px-2 py-1 border border-gray-300 rounded" />
+          <span className="text-gray-700">개 (비우면 50 / 25)</span>
+          <button
+            onClick={() => {
+              onFieldUpdate?.("meaning_count", meaningInput.trim() === "" ? null : Number(meaningInput));
+              onFieldUpdate?.("spelling_count", spellingInput.trim() === "" ? null : Number(spellingInput));
+            }}
+            className="px-3 py-1 bg-blue-500 hover:bg-blue-600 text-white rounded"
           >
             저장
           </button>

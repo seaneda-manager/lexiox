@@ -54,6 +54,8 @@ export default function VocabHubNewPage() {
 
   const [todayData, setTodayData] = useState<ProgressData | null>(null);
   const [reviewData, setReviewData] = useState<ReviewData | null>(null);
+  // "시험만" 학생(고등 등): 학습 카드 없이 오늘 Day 시험만 보여 준다
+  const [testOnly, setTestOnly] = useState(false);
   const [activeTab, setActiveTab] = useState<"today" | "review" | "games">("today");
 
   // 단어 시험 자격 (해당 Day 학습을 깜지까지 완료해야 학원에서 시험 가능)
@@ -133,6 +135,7 @@ export default function VocabHubNewPage() {
           score: typeof d.score === "number" ? d.score : null,
           day: typeof d.day === "number" ? d.day : null,
         });
+        setTestOnly(d.testOnly === true);
       }
     } catch {
       /* non-fatal */
@@ -282,7 +285,7 @@ export default function VocabHubNewPage() {
             onClick={() => setActiveTab("today")}
             className="rounded-xl border border-blue-200 bg-white p-4 text-left shadow-sm hover:bg-blue-50"
           >
-            <p className="text-xs font-semibold text-blue-700">📖 오늘 학습</p>
+            <p className="text-xs font-semibold text-blue-700">{testOnly ? "📝 오늘 시험" : "📖 오늘 학습"}</p>
             <p className="mt-1 text-lg font-bold text-gray-900">
               {todayData?.blocked
                 ? "오늘 완료"
@@ -385,6 +388,27 @@ export default function VocabHubNewPage() {
                   </div>
                 </div>
 
+                {testOnly ? (
+                  <div className="border-t pt-6">
+                    <p className="text-gray-600 mb-4">
+                      오늘의 단어 시험 <span className="text-xs text-gray-400">· 학습 없이 시험만 봅니다</span>
+                    </p>
+                    <div className="bg-amber-50 rounded-lg p-6">
+                      <h3 className="text-2xl font-bold text-gray-900 mb-1">Day {todayData.nextChapter.dayNumber}</h3>
+                      <p className="mb-4 text-xs text-gray-500">
+                        뜻 시험 + 스펠링 시험 + 전날 틀린 문제 복습 · 제출하면 이 Day가 완료됩니다
+                      </p>
+                      <button
+                        onClick={() => {
+                          window.location.href = `/vocab/test?track_id=${bookId}&day=${todayData.nextChapter!.dayNumber}`;
+                        }}
+                        className="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 rounded-lg transition"
+                      >
+                        시험 시작
+                      </button>
+                    </div>
+                  </div>
+                ) : (
                 <div className="border-t pt-6">
                   <p className="text-gray-600 mb-4">
                     다음 학습 <span className="text-xs text-gray-400">· 집에서 하는 단어 숙제</span>
@@ -443,6 +467,8 @@ export default function VocabHubNewPage() {
                     )}
                   </div>
                 </div>
+
+                )}
 
                 {/* 오늘의 작문 섹션 */}
                 <div className="border-t pt-6 mt-6">

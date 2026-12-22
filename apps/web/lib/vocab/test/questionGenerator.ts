@@ -24,7 +24,9 @@ export async function generateTestQuestions(
   sessionId: string,
   wordIds: string[],
   wordDataMap: Map<string, WordData>,
-  arrangement: "grouped" | "random"
+  arrangement: "grouped" | "random",
+  // "시험만" 방식: 뜻 시험/스펠링 시험에 낼 단어를 따로 정한다(동의어·듣기 문제는 내지 않는다)
+  plan?: { meaning: string[]; spelling: string[] }
 ): Promise<VocabTestQuestion[]> {
   let questionNumber = 1;
   const nextId = () => `q-${sessionId}-${questionNumber++}`;
@@ -206,6 +208,15 @@ export async function generateTestQuestions(
         created_at: new Date().toISOString(),
       });
     }
+  }
+
+  if (plan) {
+    const m = new Set(plan.meaning);
+    const s = new Set(plan.spelling);
+    byType.word_to_meaning = byType.word_to_meaning.filter((q) => m.has(q.word_id));
+    byType.meaning_to_word = byType.meaning_to_word.filter((q) => s.has(q.word_id));
+    byType.synonym = [];
+    byType.listening = [];
   }
 
   // 2. 배열 방식에 따라 정렬

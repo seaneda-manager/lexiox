@@ -7,6 +7,8 @@ import { type TestSubmitRequest, type TestSubmitResponse } from "@/models/vocab/
 import { NextRequest, NextResponse } from "next/server";
 import { POINTS_BASE } from "@/lib/vocab/test/scoring";
 import { applyReviewResults } from "@/lib/vocab/review/reviewItems";
+import { getTestConfig } from "@/lib/vocab/test/testConfig";
+import { completeTestOnlyDay } from "@/lib/vocab/test/testOnly";
 import { applyTotalExamResults } from "@/lib/vocab/review/totalExam";
 
 /**
@@ -155,6 +157,31 @@ export async function POST(req: NextRequest) {
         console.warn("Failed to apply review results:", e);
         // non-fatal: 시험 결과는 이미 저장됨
       }
+    }
+
+    // 4.6. "시험만" 학생: Day 시험을 제출하면 그 Day 를 완료로 기록하고 진도를 넘긴다 (학습 완료와 같은 신호)
+    try {
+      const sMode = (session as any).mode;
+      if ((sMode == null || sMode === "day") && (session as any).day_number > 0) {
+        const cfg = await getTestConfig(admin, user.id, (session as any).class_id || null);
+        if (cfg.test_only) {
+          const { data: studentRow } = await admin
+            .from("academy_students")
+            .select("id")
+            .or(`user_id.eq.${user.id},auth_user_id.eq.${user.id},profile_id.eq.${user.id}`)
+            .maybeSingle();
+          if (studentRow?.id) {
+            await completeTestOnlyDay(admin, {
+              academyStudentId: studentRow.id,
+              trackId: String((session as any).track_id),
+              dayNumber: Number((session as any).day_number),
+            });
+          }
+        }
+      }
+    } catch (e) {
+      console.warn("Failed to complete test-only day:", e);
+      // non-fatal: 시험 결과는 이미 저장됨
     }
 
     // 5. Gamification: 포인트 지급

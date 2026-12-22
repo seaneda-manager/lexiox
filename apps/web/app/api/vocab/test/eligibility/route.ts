@@ -133,6 +133,8 @@ export async function GET(req: NextRequest) {
         score,
         testDate,
         skipLearningCheck,
+        // "시험만" 학생: 학습 없이 Day 시험만 본다 (단어 허브가 학습 카드를 숨긴다)
+        testOnly: testConfig.test_only,
       },
       { headers: { "Cache-Control": "no-store" } }
     );

@@ -28,6 +28,9 @@ const EDITABLE_FIELDS = new Set([
   "coverage_ratio",
   "arrangement",
   "skip_learning_check",
+  "test_only",
+  "meaning_count",
+  "spelling_count",
   "hints_enabled",
   "max_hint_level",
   "max_words",
@@ -115,6 +118,12 @@ export async function PUT(req: NextRequest) {
       const n = Number(value);
       if (!Number.isInteger(n) || n < 1 || n > 500) {
         return NextResponse.json({ error: "max_words must be 1~500 or null" }, { status: 400 });
+      }
+    }
+    if ((field === "meaning_count" || field === "spelling_count") && value !== null) {
+      const n = Number(value);
+      if (!Number.isInteger(n) || n < 1 || n > 300) {
+        return NextResponse.json({ error: field + " must be 1~300 or null" }, { status: 400 });
       }
     }
     if (field === "total_exam_interval_days" && value !== null) {

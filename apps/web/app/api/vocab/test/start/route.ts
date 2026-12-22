@@ -7,6 +7,7 @@ import { type TestStartRequest, type TestStartResponse } from "@/models/vocab/te
 import { NextRequest, NextResponse } from "next/server";
 import { getDueReviewItems } from "@/lib/vocab/review/reviewItems";
 import { getTestConfig } from "@/lib/vocab/test/testConfig";
+import { composeTestOnly, getPreviousWrong, type TestOnlyPlan } from "@/lib/vocab/test/testOnly";
 import {
   DEFAULT_TOTAL_EXAM_WORDS,
   getTotalExamStatus,
@@ -286,7 +287,19 @@ export async function POST(req: NextRequest) {
     // 예전엔 계산식(max)이 항상 Day의 전체 단어를 고르게 해서 Day 단어가 100개 넘는 교재는
     // 한 번에 300문제 이상 나왔다.
     let words_count: number;
-    if (use_wrong_only) {
+    // "시험만" 방식: 뜻 시험 N개 + 스펠링 시험 M개 + 전날 오답 복습(최대 20단어)
+    let testOnlyPlan: TestOnlyPlan | null = null;
+    if (configResult.test_only && !use_wrong_only) {
+      const prevWrong = await getPreviousWrong(admin, user.id);
+      const composed = composeTestOnly(
+        wordIds,
+        { meaning: configResult.meaning_count, spelling: configResult.spelling_count },
+        prevWrong
+      );
+      testOnlyPlan = composed.plan;
+      wordIds = composed.wordIds;
+      words_count = wordIds.length;
+    } else if (use_wrong_only) {
       words_count = Math.min(wordIds.length, dayWords.length);
     } else {
       const weakIds = await getWeakWordIds(admin, studentId, dayAssignment.set_id, wordIds);
@@ -337,7 +350,8 @@ export async function POST(req: NextRequest) {
       admin,
       session.id,
       wordIds.slice(0, words_count),
-      arrangement
+      arrangement,
+      testOnlyPlan
     );
 
     return NextResponse.json({
@@ -466,7 +480,8 @@ async function generateQuestions(
   admin: any,
   sessionId: string,
   wordIds: string[],
-  arrangement: string
+  arrangement: string,
+  plan?: TestOnlyPlan | null
 ): Promise<any[]> {
   try {
     const { generateTestQuestions } = await import("@/lib/vocab/test/questionGenerator");
@@ -518,7 +533,8 @@ async function generateQuestions(
       sessionId,
       wordIds,
       wordDataMap,
-      arrangement as "grouped" | "random"
+      arrangement as "grouped" | "random",
+      plan ?? undefined
     );
 
     // 3. DB에 저장

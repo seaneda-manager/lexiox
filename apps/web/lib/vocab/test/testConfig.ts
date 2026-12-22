@@ -18,7 +18,17 @@ export type VocabTestConfig = {
    * 그래서 전역·반·학생 중 하나라도 true 면 면제한다(OR). 반/학생에서 끄는 것으로는 전역 면제를 취소하지 못한다.
    */
   skip_learning_check: boolean;
+  /** "시험만" 학생/반: 학습 없이 뜻 시험 + 스펠링 시험 + 전날 오답 복습으로 본다. true 면 학습 확인도 면제. */
+  test_only: boolean;
+  /** 시험만 방식의 뜻 시험 단어 수 / 스펠링 시험 단어 수 */
+  meaning_count: number;
+  spelling_count: number;
 };
+
+export const DEFAULT_MEANING_COUNT = 50;
+export const DEFAULT_SPELLING_COUNT = 25;
+/** 시험만 방식에서 전날 틀린 단어를 복습으로 붙이는 최대 개수 */
+export const TEST_ONLY_REVIEW_CAP = 20;
 
 export async function getTestConfig(
   admin: any,
@@ -46,6 +56,9 @@ export async function getTestConfig(
   let max_words: number | null = global_config?.max_words ?? null;
   let interval: number | null = global_config?.total_exam_interval_days ?? null;
   let skip_learning_check = global_config?.skip_learning_check === true;
+  let test_only = global_config?.test_only === true;
+  let meaning_count: number | null = global_config?.meaning_count ?? null;
+  let spelling_count: number | null = global_config?.spelling_count ?? null;
 
   for (const c of [class_config, student_config]) {
     if (!c) continue;
@@ -55,6 +68,9 @@ export async function getTestConfig(
     if (c.max_words != null) max_words = c.max_words;
     if (c.total_exam_interval_days != null) interval = c.total_exam_interval_days;
     if (c.skip_learning_check === true) skip_learning_check = true;
+    if (c.test_only === true) test_only = true;
+    if (c.meaning_count != null) meaning_count = c.meaning_count;
+    if (c.spelling_count != null) spelling_count = c.spelling_count;
   }
 
   return {
@@ -62,6 +78,10 @@ export async function getTestConfig(
     arrangement,
     max_words: max_words != null ? Number(max_words) : null,
     total_exam_interval_days: interval != null ? Number(interval) : DEFAULT_TOTAL_EXAM_INTERVAL_DAYS,
-    skip_learning_check,
+    // 시험만이면 학습 확인은 자동으로 면제
+    skip_learning_check: skip_learning_check || test_only,
+    test_only,
+    meaning_count: meaning_count != null ? Number(meaning_count) : DEFAULT_MEANING_COUNT,
+    spelling_count: spelling_count != null ? Number(spelling_count) : DEFAULT_SPELLING_COUNT,
   };
 }
