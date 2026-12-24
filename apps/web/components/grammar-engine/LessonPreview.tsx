@@ -145,7 +145,7 @@ export default function LessonPreview({ lesson }: { lesson: GrammarLesson }) {
                     return (
                       <div key={k}>
                         {marked
-                          ? marked.map((x, j) => <span key={j} className={x.bad ? "rounded bg-rose-100 px-0.5 font-bold text-rose-700 underline decoration-wavy" : x.gap ? "font-bold text-rose-600" : undefined}>{x.text}</span>)
+                          ? marked.map((x, j) => <span key={j} className={x.bad ? "rounded bg-rose-100 px-0.5 font-bold text-rose-700 underline decoration-wavy" : x.gap ? "font-bold text-rose-600" : undefined}>{x.gap && x.fill ? `∨${x.fill}` : x.bad && x.fill !== undefined ? `${x.text}→${x.fill || "삭제"}` : x.text}</span>)
                           : <T>{l}</T>}
                       </div>
                     );

@@ -151,21 +151,43 @@ function Question({ q, n }: { q: GrammarLesson["questions"][number]; n: number }
 }
 
 // 칠판 한 줄: [b]…[/b] 는 노란 분필로 강조
-function ChalkLine({ text, fix }: { text: string; fix?: Corrections }) {
+function ChalkLine({ text, fix, timings, t = 0 }: { text: string; fix?: Corrections; timings?: { text: string; start: number }[] | null; t?: number }) {
   const marked = fix ? markWrongLine(text, fix) : null;
+  // 시간 정보가 없는 장면은 틀린 모습을 먼저 보여 준 뒤 잠시 후에 고친다
+  const [late, setLate] = useState<string | null>(null);
+  useEffect(() => {
+    if (timings) return;
+    const id = window.setTimeout(() => setLate(text), 4000);
+    return () => window.clearTimeout(id);
+  }, [text, timings]);
   if (marked) {
+    const fixed = timings ? t >= fillAt(marked[0].right, timings) : late === text; // 음성이 바른 문장을 읽으면 고친 모습으로 바꾼다
+    const after = "rounded bg-sky-300 px-1 font-bold text-emerald-950";
     return (
       <>
-        {marked.map((x, i) =>
-          x.bad ? <span key={i} className="rounded bg-rose-500 px-1 font-bold text-white underline decoration-wavy underline-offset-4">{x.text}</span>
-          : x.gap ? <span key={i} className="font-bold text-rose-300">{x.text}</span>
-          : <span key={i}>{x.text}</span>,
-        )}
+        {marked.map((x, i) => {
+          if (x.gap) return <span key={i} className={fixed && x.fill ? after : "font-bold text-rose-300"}>{(fixed && x.fill) || x.text}</span>;
+          if (!x.bad) return <span key={i}>{x.text}</span>;
+          if (!fixed || x.fill === undefined) return <span key={i} className="rounded bg-rose-500 px-1 font-bold text-white underline decoration-wavy underline-offset-4">{x.text}</span>;
+          return (
+            <span key={i}>
+              <span className="text-rose-300 line-through decoration-2 opacity-70">{x.text}</span>
+              {x.fill && <> <span className={after}>{x.fill}</span></>}
+            </span>
+          );
+        })}
       </>
     );
   }
   const parts = String(text ?? "").split(/\[b\](.+?)\[\/b\]/g);
   return <>{parts.map((x, i) => (i % 2 ? <span key={i} className="rounded bg-yellow-300/90 px-1 font-bold text-emerald-950">{x}</span> : <span key={i}>{x}</span>))}</>;
+}
+
+// 고친 모습으로 바꾸는 시각: 음성이 바른 문장을 읽기 시작할 때. 그런 문장이 없으면 마지막 문장.
+function fillAt(right: string | undefined, timings: { text: string; start: number }[]) {
+  const flat = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
+  const hit = right ? timings.find((x) => flat(x.text).includes(flat(right))) : undefined;
+  return (hit ?? timings[timings.length - 1]).start + 0.3;
 }
 
 // 강의: 음성이 있으면 자동 재생 → 칠판이 한 줄씩 써지고 → 끝나면 다음 장면으로 저절로 넘어간다.
@@ -293,7 +315,7 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
           <ul className="space-y-3.5 text-[18px] font-medium leading-relaxed sm:text-[20px]">
             {lines.map((l, k) => (
               <li key={k} className={`transition-all duration-500 ${k < shownEff ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
-                <ChalkLine text={l} fix={corrections} />
+                <ChalkLine text={l} fix={corrections} timings={timings} t={t} />
               </li>
             ))}
           </ul>
