@@ -16,6 +16,8 @@ export function toSpeech(narration: string): string {
   return String(narration ?? "")
     .replace(/\[en\]([\s\S]*?)\[\/en\]/gi, (_m, content: string) => fixAcronymLike(content))
     .replace(/\[\/?en\]/gi, "")
+    // that 에 조사가 바로 붙으면 "데/덧"처럼 읽혀 띄어서 읽힌다(자막은 대본을 쓰므로 그대로 보인다).
+    .replace(/\bthat(?=[가-힣])/gi, "$& ")
     .replace(/\s+/g, " ")
     .trim();
 }
