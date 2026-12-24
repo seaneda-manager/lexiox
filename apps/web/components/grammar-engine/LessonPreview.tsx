@@ -7,6 +7,7 @@ import {
   type GrammarLesson,
   type GrammarLessonLevel,
 } from "@/models/middle-naesin/grammar-lesson";
+import { buildCorrections, markWrongLine } from "@/lib/grammar-engine/wrong-highlight";
 
 const LEVEL_STYLE: Record<GrammarLessonLevel, string> = {
   basic: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -139,7 +140,16 @@ export default function LessonPreview({ lesson }: { lesson: GrammarLesson }) {
               {s.type === "board" ? (
                 <>
                   {s.title && <div className="font-medium"><T>{s.title}</T></div>}
-                  {(s.lines ?? []).map((l, k) => <div key={k}><T>{l}</T></div>)}
+                  {(s.lines ?? []).map((l, k) => {
+                    const marked = markWrongLine(l, buildCorrections(lesson, s));
+                    return (
+                      <div key={k}>
+                        {marked
+                          ? marked.map((x, j) => <span key={j} className={x.bad ? "rounded bg-rose-100 px-0.5 font-bold text-rose-700 underline decoration-wavy" : x.gap ? "font-bold text-rose-600" : undefined}>{x.text}</span>)
+                          : <T>{l}</T>}
+                      </div>
+                    );
+                  })}
                 </>
               ) : (
                 <div><T>{s.text}</T></div>

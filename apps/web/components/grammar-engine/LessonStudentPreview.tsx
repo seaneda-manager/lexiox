@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_LABEL, findWrongTokenIndex, type GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
+import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
 import { stripTags } from "@/lib/elevenlabs/mixedText";
 import { acceptedAnswers, buildOptions, isCorrectAnswer } from "@/lib/grammar/gate";
 
@@ -150,7 +151,19 @@ function Question({ q, n }: { q: GrammarLesson["questions"][number]; n: number }
 }
 
 // 칠판 한 줄: [b]…[/b] 는 노란 분필로 강조
-function ChalkLine({ text }: { text: string }) {
+function ChalkLine({ text, fix }: { text: string; fix?: Corrections }) {
+  const marked = fix ? markWrongLine(text, fix) : null;
+  if (marked) {
+    return (
+      <>
+        {marked.map((x, i) =>
+          x.bad ? <span key={i} className="rounded bg-rose-500 px-1 font-bold text-white underline decoration-wavy underline-offset-4">{x.text}</span>
+          : x.gap ? <span key={i} className="font-bold text-rose-300">{x.text}</span>
+          : <span key={i}>{x.text}</span>,
+        )}
+      </>
+    );
+  }
   const parts = String(text ?? "").split(/\[b\](.+?)\[\/b\]/g);
   return <>{parts.map((x, i) => (i % 2 ? <span key={i} className="rounded bg-yellow-300/90 px-1 font-bold text-emerald-950">{x}</span> : <span key={i}>{x}</span>))}</>;
 }
@@ -161,7 +174,8 @@ function ChalkLine({ text }: { text: string }) {
 const SENTENCE_GAP_MS = 600;
 const SCENE_GAP_MS = 1000;
 
-function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
+function Lecture({ lesson }: { lesson: GrammarLesson }) {
+  const segs = lesson.lecture!;
   const [c, setC] = useState(0);
   const [shown, setShown] = useState(0); // 칠판에 써진 줄 수
   const [playing, setPlaying] = useState(false);
@@ -180,6 +194,7 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
   };
   const seg = segs[c];
   const lines = seg.type === "board" ? seg.lines ?? [] : [];
+  const corrections = buildCorrections(lesson, seg);
   const hasAudioAny = segs.some((x) => x.audioUrl);
   const timings = seg.audioUrl && seg.timings && seg.timings.length > 0 ? seg.timings : null;
   // 칠판 줄은 문장 수에 비례해 문장 시작 시각에 나타난다. 시간 정보가 없으면 위의 일정 간격 방식을 쓴다.
@@ -278,7 +293,7 @@ function Lecture({ segs }: { segs: NonNullable<GrammarLesson["lecture"]> }) {
           <ul className="space-y-3.5 text-[18px] font-medium leading-relaxed sm:text-[20px]">
             {lines.map((l, k) => (
               <li key={k} className={`transition-all duration-500 ${k < shownEff ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
-                <ChalkLine text={l} />
+                <ChalkLine text={l} fix={corrections} />
               </li>
             ))}
           </ul>
@@ -520,7 +535,7 @@ export default function LessonStudentPreview({ lesson }: { lesson: GrammarLesson
           </Box>
         )}
 
-        {cur.key === "lecture" && <Lecture segs={lesson.lecture!} />}
+        {cur.key === "lecture" && <Lecture lesson={lesson} />}
         {cur.key === "popup" && lesson.popupQuiz!.map((q, k) => <Popup key={k} q={q} n={k + 1} />)}
         {cur.key === "written" && lesson.writtenTasks!.map((t, k) => <Written key={k} t={t} n={k + 1} />)}
         {cur.key === "blanks" && lesson.blanks.map((b, k) => <Blank key={k} {...b} />)}
