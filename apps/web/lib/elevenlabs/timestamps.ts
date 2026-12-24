@@ -5,17 +5,23 @@ import "server-only";
 
 export type SentenceTiming = { text: string; start: number; end: number };
 
-/** 문장 끝(. ? !)에서 나눈다. 앞뒤 공백을 뺀 조각과 원문에서의 위치를 돌려준다. */
+/**
+ * 문장 끝(. ? !)에서 나눈다. 앞뒤 공백을 뺀 조각과 원문에서의 위치를 돌려준다.
+ * 뒤에 공백이나 글 끝이 올 때만 끝으로 보고, p.p. 같은 약자의 마침표에서는 나누지 않는다
+ * (나누면 재생기가 낱말 중간에서 멈춰 소리가 끊긴다).
+ */
 export function splitSentences(text: string): { text: string; from: number; to: number }[] {
   const out: { text: string; from: number; to: number }[] = [];
-  const re = /[^.?!]*[.?!]+|[^.?!]+$/g;
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(text))) {
-    const raw = m[0];
-    const lead = raw.length - raw.trimStart().length;
+  const ends = [...text.matchAll(/(?<!(?<![A-Za-z])(?:p\.p|a\.m|p\.m|e\.g|i\.e|etc|vs|Mr|Mrs|Ms|Dr))[.?!]+["'”’)\]]*(?=\s|$)/g)].map((m) => m.index! + m[0].length);
+  let start = 0;
+  for (const end of [...ends, text.length]) {
+    const raw = text.slice(start, end);
     const body = raw.trim();
-    if (!body) continue;
-    out.push({ text: body, from: m.index + lead, to: m.index + lead + body.length });
+    if (body) {
+      const from = start + raw.length - raw.trimStart().length;
+      out.push({ text: body, from, to: from + body.length });
+    }
+    start = end;
   }
   return out;
 }
