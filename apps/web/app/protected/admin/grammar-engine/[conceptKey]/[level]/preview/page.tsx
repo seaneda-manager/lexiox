@@ -33,7 +33,7 @@ export default async function GrammarStudentPreviewPage({ params }: Props) {
           {row.status === "final" ? "확정된 레슨입니다." : "초안입니다. 학생에게는 보이지 않습니다."} 미리보기는 점수와 기록을 저장하지 않습니다.
         </div>
       </header>
-      <LessonStudentPreview lesson={lesson} />
+      <LessonStudentPreview lesson={lesson} gate={false} />
     </main>
   );
 }

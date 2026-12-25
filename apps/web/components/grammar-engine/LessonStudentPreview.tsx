@@ -5,6 +5,7 @@ import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_
 import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
 import MorphLine from "@/components/grammar-engine/MorphLine";
 import { parseMorph } from "@/lib/grammar-engine/morph";
+import { cramKey, cramRequired, type CramItem } from "@/lib/grammar-engine/cram";
 import { padSamples, toWav } from "@/lib/grammar-engine/pad-audio";
 import { findSilences, snapTimings, type Timing } from "@/lib/grammar-engine/snap-timings";
 import { stripTags } from "@/lib/elevenlabs/mixedText";
@@ -455,7 +456,37 @@ function Written({ t, n }: { t: NonNullable<GrammarLesson["writtenTasks"]>[numbe
   );
 }
 
-export default function LessonStudentPreview({ lesson }: { lesson: GrammarLesson }) {
+// 깜지: 원문을 보고, ★ 항목은 직접 써서 맞아야 다음 단계가 열린다.
+function Cram({ text, items, values, onChange }: { text: string; items: CramItem[]; values: string[]; onChange: (k: number, v: string) => void }) {
+  const done = items.filter((x, k) => cramKey(values[k] ?? "") === cramKey(x.en)).length;
+  return (
+    <Box>
+      <pre className="whitespace-pre-wrap rounded-lg bg-neutral-50 p-3 font-sans"><T>{text}</T></pre>
+      {items.length > 0 && (
+        <div className="space-y-3 rounded-lg border-2 border-amber-300 bg-amber-50 p-3">
+          <div className="flex justify-between text-sm font-bold text-amber-800">
+            <span>★ 꼭 써야 하는 것 (다 써야 다음으로 넘어가요)</span>
+            <span>{done} / {items.length}</span>
+          </div>
+          {items.map((x, k) => {
+            const good = cramKey(values[k] ?? "") === cramKey(x.en);
+            return (
+              <div key={k} className="space-y-1">
+                <div className="text-sm font-medium">★ {x.en} <span className="font-normal text-neutral-500">{x.ko}</span></div>
+                <div className="flex items-center gap-2">
+                  <input value={values[k] ?? ""} onChange={(e) => onChange(k, e.target.value)} onPaste={(e) => e.preventDefault()} autoComplete="off" spellCheck={false} placeholder="똑같이 따라 쓰기" className={`w-full rounded-lg border p-2 text-sm ${good ? "border-emerald-500 bg-emerald-50" : "bg-white"}`} />
+                  <span className="w-5 font-bold text-emerald-600">{good ? "✓" : ""}</span>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </Box>
+  );
+}
+
+export default function LessonStudentPreview({ lesson, gate = true }: { lesson: GrammarLesson; gate?: boolean }) {
   const ex = lesson.explanation;
   const hasLecture = (lesson.lecture?.length ?? 0) > 0;
   const steps = [
@@ -472,13 +503,19 @@ export default function LessonStudentPreview({ lesson }: { lesson: GrammarLesson
   ].filter((s) => s.show);
   const [i, setI] = useState(0);
   const cur = steps[i];
+  const required = useMemo(() => cramRequired(lesson), [lesson]);
+  const [typed, setTyped] = useState<string[]>([]);
+  // 깜지를 마치기 전에는 그 뒤 단계를 열지 않는다. 관리자 미리보기(gate=false)는 막지 않는다.
+  const cramAt = steps.findIndex((s) => s.key === "cram");
+  const cramLeft = gate && required.some((x, k) => cramKey(typed[k] ?? "") !== cramKey(x.en));
+  const locked = (k: number) => cramLeft && cramAt >= 0 && k > cramAt;
   if (!cur) return <div className="rounded-xl border bg-white p-6 text-sm text-neutral-500">미리볼 내용이 없습니다. 섹션을 먼저 채워 주세요.</div>;
 
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-1.5">
         {steps.map((s, k) => (
-          <button key={s.key} onClick={() => setI(k)} className={`rounded-full border px-3 py-1 text-xs font-medium ${k === i ? "border-violet-500 bg-violet-50 text-violet-700" : "bg-white hover:bg-neutral-50"}`}>
+          <button key={s.key} disabled={locked(k)} onClick={() => setI(k)} className={`rounded-full border px-3 py-1 text-xs font-medium disabled:opacity-40 ${k === i ? "border-violet-500 bg-violet-50 text-violet-700" : "bg-white hover:bg-neutral-50"}`}>
             {k + 1}. {s.label}
           </button>
         ))}
@@ -564,11 +601,7 @@ export default function LessonStudentPreview({ lesson }: { lesson: GrammarLesson
         )}
 
         {cur.key === "cram" && (
-          <Box>
-            <div className="text-xs text-neutral-500">아래 문장을 그대로 따라 쓰세요. (미리보기는 입력을 저장하지 않습니다)</div>
-            <pre className="whitespace-pre-wrap rounded-lg bg-neutral-50 p-3 font-sans"><T>{lesson.cramText}</T></pre>
-            <textarea rows={5} placeholder="여기에 따라 쓰기" className="w-full rounded-lg border p-2" />
-          </Box>
+          <Cram text={lesson.cramText} items={required} values={typed} onChange={(k, v) => setTyped((old) => { const next = [...old]; next[k] = v; return next; })} />
         )}
 
         {cur.key === "lecture" && <Lecture lesson={lesson} />}
@@ -582,7 +615,7 @@ export default function LessonStudentPreview({ lesson }: { lesson: GrammarLesson
 
       <div className="flex justify-between pt-2">
         <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-xl border bg-white px-4 py-2 text-sm font-semibold disabled:opacity-40">← 이전</button>
-        <button disabled={i === steps.length - 1} onClick={() => setI(i + 1)} className="rounded-xl bg-violet-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">다음 →</button>
+        <button disabled={i === steps.length - 1 || locked(i + 1)} onClick={() => setI(i + 1)} className="rounded-xl bg-violet-700 px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">다음 →</button>
       </div>
     </div>
   );
