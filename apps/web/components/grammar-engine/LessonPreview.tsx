@@ -7,6 +7,7 @@ import {
   type GrammarLesson,
   type GrammarLessonLevel,
 } from "@/models/middle-naesin/grammar-lesson";
+import { parseMorph } from "@/lib/grammar-engine/morph";
 import { buildCorrections, markWrongLine } from "@/lib/grammar-engine/wrong-highlight";
 
 const LEVEL_STYLE: Record<GrammarLessonLevel, string> = {
@@ -141,6 +142,8 @@ export default function LessonPreview({ lesson }: { lesson: GrammarLesson }) {
                 <>
                   {s.title && <div className="font-medium"><T>{s.title}</T></div>}
                   {(s.lines ?? []).map((l, k) => {
+                    const morph = parseMorph(l);
+                    if (morph) return <div key={k}>{morph.before.map((x) => x.text).join(" ")} → {morph.after.map((x) => x.text).join(" ")}</div>;
                     const marked = markWrongLine(l, buildCorrections(lesson, s));
                     return (
                       <div key={k}>

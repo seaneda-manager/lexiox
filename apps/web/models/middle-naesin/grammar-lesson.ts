@@ -82,7 +82,8 @@ export type GrammarLectureSegment = {
   type: 'text' | 'board';
   text?: string; // type=text
   title?: string; // type=board
-  lines?: string[]; // type=board
+  lines?: string[]; // type=board. "⇄ 앞 => 뒤" 줄은 문장 변환(lib/grammar-engine/morph.ts)
+  pauseMs?: number; // 문장 사이에 쉬는 시간. 학생이 따라 읽어야 하는 장면에서 늘린다
   speech?: string; // 있으면 음성은 narration 대신 이 문장으로 한 번에 합성한다(영어 단어를 한글 발음으로 바꿔 쓴 버전). 자막은 narration 을 보여 준다
   narration: string; // TTS 로 읽을 대본. 한국어 문장 속 영어는 [en]…[/en] 로 감싼다 (lib/elevenlabs 와 같은 규칙)
   timings?: GrammarLectureTiming[]; // 음성에서 문장별 시작/끝(초). 자막·칠판을 음성과 맞추는 데 쓴다. 음성을 다시 만들면 같이 바뀐다

@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_LABEL, findWrongTokenIndex, type GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
 import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
+import MorphLine from "@/components/grammar-engine/MorphLine";
+import { parseMorph } from "@/lib/grammar-engine/morph";
 import { findSilences, snapTimings, type Snapped } from "@/lib/grammar-engine/snap-timings";
 import { stripTags } from "@/lib/elevenlabs/mixedText";
 import { acceptedAnswers, buildOptions, isCorrectAnswer } from "@/lib/grammar/gate";
@@ -154,6 +156,8 @@ function Question({ q, n }: { q: GrammarLesson["questions"][number]; n: number }
 // 칠판 한 줄: [b]…[/b] 는 노란 분필로 강조
 function ChalkLine({ text, fix, timings, t = 0 }: { text: string; fix?: Corrections; timings?: { text: string; start: number }[] | null; t?: number }) {
   const marked = fix ? markWrongLine(text, fix) : null;
+  const morph = parseMorph(text);
+  const right = morph?.right ?? marked?.[0].right;
   // 시간 정보가 없는 장면은 틀린 모습을 먼저 보여 준 뒤 잠시 후에 고친다
   const [late, setLate] = useState<string | null>(null);
   useEffect(() => {
@@ -161,8 +165,9 @@ function ChalkLine({ text, fix, timings, t = 0 }: { text: string; fix?: Correcti
     const id = window.setTimeout(() => setLate(text), 4000);
     return () => window.clearTimeout(id);
   }, [text, timings]);
+  const fixed = timings ? t >= fillAt(right, timings) : late === text; // 음성이 바른 문장을 읽으면 고친 모습으로 바꾼다
+  if (morph) return <MorphLine key={text} morph={morph} done={fixed} />;
   if (marked) {
-    const fixed = timings ? t >= fillAt(marked[0].right, timings) : late === text; // 음성이 바른 문장을 읽으면 고친 모습으로 바꾼다
     const after = "rounded bg-sky-300 px-1 font-bold text-emerald-950";
     return (
       <>
@@ -188,7 +193,7 @@ function ChalkLine({ text, fix, timings, t = 0 }: { text: string; fix?: Correcti
 function fillAt(right: string | undefined, timings: { text: string; start: number }[]) {
   const flat = (s: string) => s.toLowerCase().replace(/[^a-z]/g, "");
   const hit = right ? timings.find((x) => flat(x.text).includes(flat(right))) : undefined;
-  return (hit ?? timings[timings.length - 1]).start + 0.3;
+  return (hit ?? timings[timings.length - 1]).start + 1.2; // 틀린(바꾸기 전) 모습을 볼 틈을 둔다
 }
 
 // 강의: 음성이 있으면 자동 재생 → 칠판이 한 줄씩 써지고 → 끝나면 다음 장면으로 저절로 넘어간다.
@@ -310,7 +315,7 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
           gapRef.current = window.setTimeout(() => {
             gapRef.current = null;
             el.play().catch(() => setPlaying(false));
-          }, SENTENCE_GAP_MS);
+          }, seg.pauseMs ?? SENTENCE_GAP_MS);
         }
       }
       raf = window.requestAnimationFrame(watch);
@@ -321,7 +326,7 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
 
   const onEnded = () => {
     setShown(lines.length);
-    gapRef.current = window.setTimeout(() => { gapRef.current = null; setPlaying(false); next(); }, SCENE_GAP_MS);
+    gapRef.current = window.setTimeout(() => { gapRef.current = null; setPlaying(false); next(); }, Math.max(SCENE_GAP_MS, seg.pauseMs ?? 0));
   };
 
   return (
