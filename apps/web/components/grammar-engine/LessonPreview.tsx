@@ -188,6 +188,7 @@ export default function LessonPreview({ lesson }: { lesson: GrammarLesson }) {
             <div key={i} className="rounded-lg border p-3 text-sm">
               {i + 1}. {p.prompt.replace("___", `[ ${[p.answer, ...(p.answers ?? []).filter((a) => a !== p.answer)].join(" / ")} ]`)}
               <span className="ml-2 text-xs text-neutral-400">오답 보기: {(p.options ?? []).join(" / ") || "(없음)"}</span>
+              {p.ko && <div className="text-xs text-neutral-600">뜻 {p.ko}</div>}
               {p.hint_ko && <div className="text-xs text-neutral-500">힌트 {p.hint_ko}</div>}
             </div>
           ))}

@@ -92,7 +92,7 @@ export type GrammarLectureSegment = {
 export type GrammarTopPoint = { text: string; example?: GrammarLessonBilingual };
 export type GrammarDeepDive = { title: string; ko: string; examples?: GrammarLessonBilingual[] };
 // 팝업 퀴즈: 문법 관문 퀴즈와 같은 형태 (models/grammar/types.ts BlankSegmentContent)
-export type GrammarPopupQuiz = { prompt: string; answer: string; answers?: string[]; options?: string[]; hint_ko?: string };
+export type GrammarPopupQuiz = { prompt: string; answer: string; answers?: string[]; options?: string[]; hint_ko?: string; ko?: string };
 export const GRAMMAR_WRITTEN_KINDS = ['rewrite', 'order', 'fix_write'] as const;
 export type GrammarWrittenKind = (typeof GRAMMAR_WRITTEN_KINDS)[number];
 export const GRAMMAR_WRITTEN_KIND_LABEL: Record<GrammarWrittenKind, string> = {

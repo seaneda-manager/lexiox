@@ -394,6 +394,7 @@ function Popup({ q, n }: { q: NonNullable<GrammarLesson["popupQuiz"]>[number]; n
         <span className={`mx-1 inline-block min-w-[4rem] rounded border px-2 ${done ? ok : ""}`}>{done ? answer : "＿＿"}</span>
         <T>{b}</T>
       </div>
+      {q.ko && <div className="text-sm text-neutral-600">{q.ko}</div>}
       {q.hint_ko && <div className="text-xs text-neutral-400">힌트: {q.hint_ko}</div>}
       {!done && stage === 0 && (
         <div className="flex gap-2">
