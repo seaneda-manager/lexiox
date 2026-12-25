@@ -3,12 +3,19 @@
 
 import type { GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
 
+const RULE = "[규칙]";
+
 export type CramItem = { en: string; ko: string };
 
-export const cramKey = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+// 한글이 있는 규칙은 띄어쓰기·문장부호를 보지 않고, 영어 문장은 낱말 띄어쓰기만 본다.
+export const cramKey = (s: string) => {
+  const low = s.toLowerCase().replace(/[’‘]/g, "'");
+  return /[가-힣]/.test(low) ? low.replace(/[^a-z0-9가-힣]/g, "") : low.replace(/[^a-z0-9' ]/g, " ").replace(/\s+/g, " ").trim();
+};
 
 // "영어 — 뜻" 또는 "영어 (뜻)" 한 줄을 나눈다. 영어 쪽의 (that) 같은 괄호는 쓰지 않아도 된다.
 function split(line: string): CramItem {
+  if (line.startsWith(RULE)) return { en: line.slice(RULE.length).trim(), ko: "" }; // 규칙은 통째로 쓴다
   const m = line.match(/^(.*?)\s*(?:—|\((?=[^)]*[가-힣]))\s*(.*?)\)?$/);
   const [en, ko] = m ? [m[1], m[2]] : [line, ""];
   return { en: en.replace(/\[\/?b\]/g, "").replace(/\([^)]*\)/g, "").replace(/\s*\+[^+]*[가-힣].*$/, "").trim(), ko: ko.trim() };
