@@ -16,6 +16,8 @@ export function toSpeech(narration: string): string {
   return String(narration ?? "")
     .replace(/\[en\]([\s\S]*?)\[\/en\]/gi, (_m, content: string) => fixAcronymLike(content))
     .replace(/\[\/?en\]/gi, "")
+    // "5형식"은 "4형식"처럼, "2형식"은 "두 형식"처럼 들려 숫자를 한자어로 적어 보낸다(자막은 그대로).
+    .replace(/[1-5](?=형식)/g, (d) => "일이삼사오"[Number(d) - 1])
     // that 에 조사가 바로 붙으면 "데/덧"처럼 읽혀 띄어서 읽힌다(자막은 대본을 쓰므로 그대로 보인다).
     .replace(/\bthat(?=[가-힣])/gi, "$& ")
     .replace(/\s+/g, " ")
