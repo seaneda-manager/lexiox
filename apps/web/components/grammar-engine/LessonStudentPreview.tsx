@@ -5,7 +5,8 @@ import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_
 import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
 import MorphLine from "@/components/grammar-engine/MorphLine";
 import { parseMorph } from "@/lib/grammar-engine/morph";
-import { findSilences, snapTimings, type Snapped } from "@/lib/grammar-engine/snap-timings";
+import { padSamples, toWav } from "@/lib/grammar-engine/pad-audio";
+import { findSilences, snapTimings, type Timing } from "@/lib/grammar-engine/snap-timings";
 import { stripTags } from "@/lib/elevenlabs/mixedText";
 import { acceptedAnswers, buildOptions, isCorrectAnswer } from "@/lib/grammar/gate";
 
@@ -198,7 +199,7 @@ function fillAt(right: string | undefined, timings: { text: string; start: numbe
 
 // 강의: 음성이 있으면 자동 재생 → 칠판이 한 줄씩 써지고 → 끝나면 다음 장면으로 저절로 넘어간다.
 // 음성이 없으면 판서만 한 줄씩 써지고 "다음"으로 직접 넘긴다.
-// 문장 사이·장면 사이에 두는 쉼(밀리초). 음성 파일은 그대로 두고 재생을 잠깐 멈춘다.
+// 문장 사이·장면 사이에 두는 쉼(밀리초). 문장 사이의 쉼은 재생 전에 음성에 무음으로 끼워 넣는다.
 const SENTENCE_GAP_MS = 600;
 const SCENE_GAP_MS = 1000;
 
@@ -212,8 +213,7 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
   const [finished, setFinished] = useState(false);
   const [t, setT] = useState(0); // 현재 재생 시간(초) — 음성에 문장별 시간(timings)이 있으면 자막·칠판을 이걸로 맞춘다
   const audioRef = useRef<HTMLAudioElement>(null);
-  const gapRef = useRef<number | null>(null); // 쉬는 중이면 다시 시작할 타이머
-  const passedRef = useRef(0); // 이미 쉼을 넣은 문장 수
+  const gapRef = useRef<number | null>(null); // 장면 사이에 쉬는 중이면 다음 장면으로 넘길 타이머
   const clearGap = () => {
     if (gapRef.current === null) return false;
     window.clearTimeout(gapRef.current);
@@ -225,22 +225,9 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
   const corrections = buildCorrections(lesson, seg);
   const hasAudioAny = segs.some((x) => x.audioUrl);
   const rawTimings = seg.audioUrl && seg.timings && seg.timings.length > 0 ? seg.timings : null;
-  // 파형에서 찾은 실제 문장 경계. 음성을 분석하기 전이나 실패하면 저장된 시간을 쓴다.
-  const [snapped, setSnapped] = useState<(Snapped & { url: string }) | null>(null);
-  const snap = snapped && snapped.url === seg.audioUrl ? snapped : null;
-  const timings = rawTimings && (snap?.timings ?? rawTimings);
-  useEffect(() => {
-    const url = seg.audioUrl;
-    if (!url || !rawTimings) return;
-    let live = true;
-    (async () => {
-      const data = await (await fetch(url)).arrayBuffer();
-      const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(data);
-      const next = snapTimings(rawTimings, findSilences(audio.getChannelData(0), audio.sampleRate));
-      if (live) setSnapped({ url, ...next });
-    })().catch(() => {});
-    return () => { live = false; };
-  }, [seg.audioUrl, rawTimings]);
+  // 쉼을 끼워 넣은 음성과 그에 맞춘 문장 시간. 준비하기 전에는 저장된 시간을 쓴다.
+  const [ready, setReady] = useState<{ url: string; timings: Timing[] } | null>(null);
+  const timings = rawTimings && (ready && ready.url === seg.audioUrl ? ready.timings : rawTimings);
   // 칠판 줄은 문장 수에 비례해 문장 시작 시각에 나타난다. 시간 정보가 없으면 위의 일정 간격 방식을 쓴다.
   const lineStart = (k: number) => (timings ? timings[Math.min(timings.length - 1, Math.floor((k * timings.length) / Math.max(1, lines.length)))].start : 0);
   const shownEff = timings ? lines.filter((_, k) => lineStart(k) <= t + 0.05).length : shown;
@@ -252,7 +239,6 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
     setT(0);
     setFinished(false);
     setNeedTap(false);
-    passedRef.current = 0;
     clearGap();
     const el = audioRef.current;
     let timer: number | undefined;
@@ -268,15 +254,37 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
       timer = window.setTimeout(tick, 300);
     };
     if (seg.audioUrl && el) {
-      el.src = seg.audioUrl;
-      el.currentTime = 0;
+      const url = seg.audioUrl;
+      let live = true;
+      let blobUrl: string | undefined;
+      let fb: number | undefined;
       let started = false;
       const onMeta = () => { if (!started) { started = true; startWriting((el.duration || 0) * 1000 || lines.length * 1400); } };
+      el.removeAttribute("src");
       el.addEventListener("loadedmetadata", onMeta);
-      el.play().then(() => setPlaying(true)).catch(() => { setPlaying(false); setNeedTap(true); });
-      // 메타데이터가 안 오는 경우 대비
-      const fb = window.setTimeout(onMeta, 1500);
-      return () => { el.removeEventListener("loadedmetadata", onMeta); window.clearTimeout(fb); if (timer) window.clearTimeout(timer); clearGap(); el.pause(); };
+      (async () => {
+        let src = url;
+        if (rawTimings) {
+          try {
+            const data = await (await fetch(url)).arrayBuffer();
+            const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(data);
+            const samples = audio.getChannelData(0);
+            const snapped = snapTimings(rawTimings, findSilences(samples, audio.sampleRate));
+            const padded = padSamples(samples, audio.sampleRate, snapped, (seg.pauseMs ?? SENTENCE_GAP_MS) / 1000);
+            if (!live) return;
+            blobUrl = URL.createObjectURL(new Blob([toWav(padded.samples, audio.sampleRate)], { type: "audio/wav" }));
+            src = blobUrl;
+            setReady({ url, timings: padded.timings });
+          } catch {
+            // 분석에 실패하면 원래 음성을 쉼 없이 튼다
+          }
+        }
+        if (!live) return;
+        el.src = src;
+        el.play().then(() => setPlaying(true)).catch(() => { setPlaying(false); setNeedTap(true); });
+        fb = window.setTimeout(onMeta, 1500); // 메타데이터가 안 오는 경우 대비
+      })();
+      return () => { live = false; el.removeEventListener("loadedmetadata", onMeta); window.clearTimeout(fb); if (timer) window.clearTimeout(timer); clearGap(); el.pause(); setReady(null); if (blobUrl) URL.revokeObjectURL(blobUrl); };
     }
     setPlaying(false);
     startWriting(lines.length * 1400);
@@ -287,42 +295,11 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
   const next = () => (c + 1 < segs.length ? setC(c + 1) : setFinished(true));
   const toggle = () => {
     const el = audioRef.current;
-    if (!el || !seg.audioUrl) return;
+    if (!el || !seg.audioUrl || !el.getAttribute("src")) return;
     if (clearGap()) return setPlaying(false); // 쉬는 중에 누르면 일시정지
-    if (el.ended) passedRef.current = 0;
     if (el.paused) el.play().then(() => { setPlaying(true); setNeedTap(false); }).catch(() => {});
     else { el.pause(); setPlaying(false); }
   };
-
-  // 문장이 끝나는 지점(다음 문장 시작과의 중간)에서 잠깐 멈췄다가 이어 읽는다.
-  useEffect(() => {
-    if (!playing || !timings) return;
-    let raf = 0;
-    const watch = () => {
-      const el = audioRef.current;
-      const k = passedRef.current;
-      // 분석 전에는 저장된 시간 사이에 틈이 있을 때만 쉰다
-      const at = k >= timings.length - 1 ? null
-        : snap ? snap.pauseAt[k]
-        : (timings[k].end + timings[k + 1].start) / 2;
-      const reliable = !!snap || (k < timings.length - 1 && timings[k + 1].start - timings[k].end >= 0.03);
-      const next = timings[k + 1];
-      if (el && !el.paused && next && el.currentTime >= (at ?? next.start)) {
-        passedRef.current = k + 1;
-        // 무음을 못 찾았거나 이미 지나쳤으면 낱말이 끊기지 않게 그냥 넘어간다
-        if (at !== null && reliable && el.currentTime - at < 0.25) {
-          el.pause();
-          gapRef.current = window.setTimeout(() => {
-            gapRef.current = null;
-            el.play().catch(() => setPlaying(false));
-          }, seg.pauseMs ?? SENTENCE_GAP_MS);
-        }
-      }
-      raf = window.requestAnimationFrame(watch);
-    };
-    raf = window.requestAnimationFrame(watch);
-    return () => window.cancelAnimationFrame(raf);
-  }, [playing, timings, snap]);
 
   const onEnded = () => {
     setShown(lines.length);
