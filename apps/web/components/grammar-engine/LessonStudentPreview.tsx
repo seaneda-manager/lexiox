@@ -206,12 +206,13 @@ const SCENE_GAP_MS = 1000;
 function Lecture({ lesson }: { lesson: GrammarLesson }) {
   const segs = lesson.lecture!;
   const [c, setC] = useState(0);
-  const [shown, setShown] = useState(0); // 칠판에 써진 줄 수
+  // 장면 번호를 함께 둬서, 장면이 바뀐 첫 화면에 앞 장면의 값으로 줄이 보였다 사라지지 않게 한다
+  const [shownAt, setShownAt] = useState({ c: 0, n: 0 }); // 칠판에 써진 줄 수
   const [playing, setPlaying] = useState(false);
   const [needTap, setNeedTap] = useState(false); // 브라우저가 자동재생을 막았을 때
   const [subs, setSubs] = useState(true);
   const [finished, setFinished] = useState(false);
-  const [t, setT] = useState(0); // 현재 재생 시간(초) — 음성에 문장별 시간(timings)이 있으면 자막·칠판을 이걸로 맞춘다
+  const [time, setTime] = useState({ c: 0, t: 0 }); // 현재 재생 시간(초) — 음성에 문장별 시간(timings)이 있으면 자막·칠판을 이걸로 맞춘다
   const audioRef = useRef<HTMLAudioElement>(null);
   const gapRef = useRef<number | null>(null); // 장면 사이에 쉬는 중이면 다음 장면으로 넘길 타이머
   const clearGap = () => {
@@ -220,6 +221,10 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
     gapRef.current = null;
     return true;
   };
+  const shown = shownAt.c === c ? shownAt.n : 0;
+  const t = time.c === c ? time.t : 0;
+  const setShown = (n: number) => setShownAt({ c, n });
+  const setT = (v: number) => setTime({ c, t: v });
   const seg = segs[c];
   const lines = seg.type === "board" ? seg.lines ?? [] : [];
   const corrections = buildCorrections(lesson, seg);
@@ -322,7 +327,7 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
           {seg.title && <div className="mb-4 border-b border-emerald-50/30 pb-3 text-lg font-bold text-yellow-200 sm:text-xl"><ChalkLine text={seg.title} /></div>}
           <ul className="space-y-3.5 text-[18px] font-medium leading-relaxed sm:text-[20px]">
             {lines.map((l, k) => (
-              <li key={k} className={`transition-all duration-500 ${k < shownEff ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
+              <li key={`${c}-${k}`} className={`transition-all duration-500 ${k < shownEff ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"}`}>
                 <ChalkLine text={l} fix={corrections} timings={timings} t={t} />
               </li>
             ))}
