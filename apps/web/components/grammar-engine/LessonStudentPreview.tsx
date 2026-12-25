@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_LABEL, findWrongTokenIndex, type GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
 import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
+import { findSilences, snapTimings, type Snapped } from "@/lib/grammar-engine/snap-timings";
 import { stripTags } from "@/lib/elevenlabs/mixedText";
 import { acceptedAnswers, buildOptions, isCorrectAnswer } from "@/lib/grammar/gate";
 
@@ -218,7 +219,23 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
   const lines = seg.type === "board" ? seg.lines ?? [] : [];
   const corrections = buildCorrections(lesson, seg);
   const hasAudioAny = segs.some((x) => x.audioUrl);
-  const timings = seg.audioUrl && seg.timings && seg.timings.length > 0 ? seg.timings : null;
+  const rawTimings = seg.audioUrl && seg.timings && seg.timings.length > 0 ? seg.timings : null;
+  // 파형에서 찾은 실제 문장 경계. 음성을 분석하기 전이나 실패하면 저장된 시간을 쓴다.
+  const [snapped, setSnapped] = useState<(Snapped & { url: string }) | null>(null);
+  const snap = snapped && snapped.url === seg.audioUrl ? snapped : null;
+  const timings = rawTimings && (snap?.timings ?? rawTimings);
+  useEffect(() => {
+    const url = seg.audioUrl;
+    if (!url || !rawTimings) return;
+    let live = true;
+    (async () => {
+      const data = await (await fetch(url)).arrayBuffer();
+      const audio = await new OfflineAudioContext(1, 1, 44100).decodeAudioData(data);
+      const next = snapTimings(rawTimings, findSilences(audio.getChannelData(0), audio.sampleRate));
+      if (live) setSnapped({ url, ...next });
+    })().catch(() => {});
+    return () => { live = false; };
+  }, [seg.audioUrl, rawTimings]);
   // 칠판 줄은 문장 수에 비례해 문장 시작 시각에 나타난다. 시간 정보가 없으면 위의 일정 간격 방식을 쓴다.
   const lineStart = (k: number) => (timings ? timings[Math.min(timings.length - 1, Math.floor((k * timings.length) / Math.max(1, lines.length)))].start : 0);
   const shownEff = timings ? lines.filter((_, k) => lineStart(k) <= t + 0.05).length : shown;
@@ -279,19 +296,28 @@ function Lecture({ lesson }: { lesson: GrammarLesson }) {
     const watch = () => {
       const el = audioRef.current;
       const k = passedRef.current;
-      if (el && !el.paused && k < timings.length - 1 && el.currentTime >= (timings[k].end + timings[k + 1].start) / 2) {
+      // 분석 전에는 저장된 시간 사이에 틈이 있을 때만 쉰다
+      const at = k >= timings.length - 1 ? null
+        : snap ? snap.pauseAt[k]
+        : (timings[k].end + timings[k + 1].start) / 2;
+      const reliable = !!snap || (k < timings.length - 1 && timings[k + 1].start - timings[k].end >= 0.03);
+      const next = timings[k + 1];
+      if (el && !el.paused && next && el.currentTime >= (at ?? next.start)) {
         passedRef.current = k + 1;
-        el.pause();
-        gapRef.current = window.setTimeout(() => {
-          gapRef.current = null;
-          el.play().catch(() => setPlaying(false));
-        }, SENTENCE_GAP_MS);
+        // 무음을 못 찾았거나 이미 지나쳤으면 낱말이 끊기지 않게 그냥 넘어간다
+        if (at !== null && reliable && el.currentTime - at < 0.25) {
+          el.pause();
+          gapRef.current = window.setTimeout(() => {
+            gapRef.current = null;
+            el.play().catch(() => setPlaying(false));
+          }, SENTENCE_GAP_MS);
+        }
       }
       raf = window.requestAnimationFrame(watch);
     };
     raf = window.requestAnimationFrame(watch);
     return () => window.cancelAnimationFrame(raf);
-  }, [playing, timings]);
+  }, [playing, timings, snap]);
 
   const onEnded = () => {
     setShown(lines.length);
