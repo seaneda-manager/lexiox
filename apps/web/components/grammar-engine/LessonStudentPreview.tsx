@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { GRAMMAR_LEVEL_LABEL, GRAMMAR_QUESTION_KIND_LABEL, GRAMMAR_WRITTEN_KIND_LABEL, findWrongTokenIndex, type GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
+import { conditionProblems, hasConditions } from "@/lib/grammar-engine/written-check";
 import { buildCorrections, markWrongLine, type Corrections } from "@/lib/grammar-engine/wrong-highlight";
 import MorphLine from "@/components/grammar-engine/MorphLine";
 import { parseMorph } from "@/lib/grammar-engine/morph";
@@ -432,6 +433,13 @@ const sentenceKey = (s: string) => s.toLowerCase().replace(/[^a-z0-9' ]/g, "").r
 function Written({ t, n }: { t: NonNullable<GrammarLesson["writtenTasks"]>[number]; n: number }) {
   const [v, setV] = useState("");
   const [res, setRes] = useState<boolean | null>(null);
+  const [problems, setProblems] = useState<string[]>([]);
+  const check = () => {
+    const right = t.answers.some((a) => sentenceKey(a) === sentenceKey(v));
+    const found = !right && hasConditions(t) ? conditionProblems(t, v) : [];
+    setProblems(found);
+    if (found.length === 0) setRes(right); // 조건을 어기면 정답을 보여 주지 않고 다시 쓰게 한다
+  };
   return (
     <Box>
       <div className="text-xs text-neutral-500">
@@ -444,9 +452,17 @@ function Written({ t, n }: { t: NonNullable<GrammarLesson["writtenTasks"]>[numbe
           {(t.words ?? []).map((w, i) => <span key={i} className="rounded border bg-neutral-50 px-2 py-0.5">{w}</span>)}
         </div>
       )}
-      <textarea value={v} onChange={(e) => setV(e.target.value)} disabled={res !== null} rows={2} className="w-full rounded-lg border p-2" placeholder="문장 전체를 쓰세요" />
+      <textarea value={v} onChange={(e) => { setV(e.target.value); setProblems([]); }} disabled={res !== null} rows={2} className="w-full rounded-lg border p-2" placeholder="문장 전체를 쓰세요" />
+      {problems.length > 0 && res === null && (
+        <ul className="space-y-0.5 rounded-lg border border-amber-300 bg-amber-50 p-2 text-sm text-amber-800">
+          {problems.map((p) => <li key={p}>{p}</li>)}
+        </ul>
+      )}
       {res === null ? (
-        <button onClick={() => setRes(t.answers.some((a) => sentenceKey(a) === sentenceKey(v)))} className="rounded-lg bg-neutral-900 px-3 py-1 text-xs text-white">확인</button>
+        <div className="flex gap-2">
+          <button onClick={check} className="rounded-lg bg-neutral-900 px-3 py-1 text-xs text-white">확인</button>
+          {problems.length > 0 && <button onClick={() => setRes(false)} className="rounded-lg border px-3 py-1 text-xs">정답 보기</button>}
+        </div>
       ) : (
         <div className={res ? "text-emerald-700" : "text-rose-700"}>
           {res ? "정답!" : "오답"} — 정답: {t.answers.join(" / ")} {t.noteKo && <span className="text-neutral-600">· {t.noteKo}</span>}

@@ -1,4 +1,5 @@
 import type { GrammarLesson } from "@/models/middle-naesin/grammar-lesson";
+import { conditionProblems, hasConditions } from "./written-check";
 
 // 확정 전 자동 점검. error 는 확정을 막고, warn 은 눈으로 확인할 것을 알린다.
 // 규칙의 근거: docs/GRAMMAR_STYLE_GUIDE.md, docs/GRAMMAR_BOOK_PRODUCTION_PLAN.md (can/may 파일럿에서 나온 오류들)
@@ -125,6 +126,7 @@ export function lintLesson(lesson: GrammarLesson): LintIssue[] {
     }
     if (t.kind === "fix_write" && t.answers.some((a) => norm(a) === norm(t.prompt))) add("error", w, "정답이 틀린 원문과 같습니다.");
     if (t.kind === "rewrite" && t.answers.some((a) => norm(a) === norm(t.prompt))) add("warn", w, "정답이 원문과 같습니다.");
+    if (hasConditions(t)) for (const a of t.answers) for (const p of conditionProblems(t, a)) add("error", w, `모범답안이 조건을 어깁니다 (${p}): ${a}`);
   });
 
   // 7) 분량

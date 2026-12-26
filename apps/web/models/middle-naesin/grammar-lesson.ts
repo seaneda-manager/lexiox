@@ -108,6 +108,13 @@ export type GrammarWrittenTask = {
   words?: string[]; // order: 섞인 단어들
   answers: string[]; // 허용되는 정답 문장들
   noteKo?: string;
+  // 조건 검사(rewrite/fix_write). 있으면 어긴 조건을 알려 주고 다시 쓰게 한다. lib/grammar-engine/written-check.ts
+  wordCount?: number;
+  given?: string[]; // 꼭 써야 하는 말. 어형 변화는 허용
+  startsWith?: string;
+  perfect?: boolean; // having p.p. 를 써야 함
+  noConjunction?: boolean; // 접속사 금지
+  noContraction?: boolean; // 축약형 금지
 };
 
 export type GrammarLesson = {
@@ -303,6 +310,9 @@ export function validateGrammarLesson(
     }
     if (!Array.isArray(x.answers) || x.answers.length === 0 || !x.answers.every((a) => isStr(a) && a.trim())) return 'answers[] 가 필요합니다.';
     if (x.kind === 'order' && !(Array.isArray(x.words) && x.words.length >= 3 && x.words.every(isStr))) return '(order) 에는 words[] 가 3개 이상 필요합니다.';
+    if (x.given !== undefined && !(Array.isArray(x.given) && x.given.every(isStr))) return 'given 은 문자열 배열이어야 합니다.';
+    if (x.wordCount !== undefined && !(Number.isInteger(x.wordCount) && (x.wordCount as number) > 0)) return 'wordCount 는 양의 정수여야 합니다.';
+    if (x.startsWith !== undefined && !isStr(x.startsWith)) return 'startsWith 는 문자열이어야 합니다.';
     return null;
   });
 
